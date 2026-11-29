@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ENGSE207 Intensive · สถาปัตยกรรมซอฟต์แวร์ · SEC 3</title>
+  <meta name="description" content="ENGSE207 สถาปัตยกรรมซอฟต์แวร์ หลักสูตรเสาร์–อาทิตย์ 6 วัน แผนการเรียน งานนำกลับ ชิ้นงานทีม และการประเมิน">
+  <link rel="icon" href="https://se-rmutl.github.io/assets/se-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #122037; --muted: #4e5f74; --night: #101b2e; --blue: #174aba; --mint: #c9f57a;
+      --line: #d9e1eb; --paper: #f5f7fb;
+      --p1: #2f6fe4; --p2: #7a4fd6; --p3: #0f8f7d; --p4: #d0662b;
+      --thai: "IBM Plex Sans Thai", system-ui, sans-serif;
+      --english: "Space Grotesk", var(--thai);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 4.5rem; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; font: 1rem/1.65 var(--thai); color: var(--ink); background: var(--paper); }
+    h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+    a { color: var(--blue); text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid #4384ff; outline-offset: 3px; }
+    .wrap { width: min(1180px, calc(100% - 3rem)); margin-inline: auto; }
+
+    /* header */
+    .top { position: sticky; top: 0; z-index: 20; background: #0d182ae8; backdrop-filter: blur(6px); color: #fff; border-bottom: 1px solid #334155; }
+    .top-inner { min-height: 64px; display: flex; align-items: center; gap: 1.2rem; }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; line-height: 1.2; white-space: nowrap; }
+    .brand img { width: 36px; height: 36px; padding: 3px; background: #fff; border-radius: 8px; }
+    .brand strong { display: block; font: 700 1rem/1 var(--english); }
+    .brand small { color: #bdcde0; font-size: .76rem; }
+    .top nav { display: flex; gap: 1rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+    .top nav::-webkit-scrollbar { display: none; }
+    .top nav a { color: #e4ebf5; text-decoration: none; font-size: .92rem; white-space: nowrap; padding: .3rem 0; }
+    .top nav a:hover { color: var(--mint); }
+
+    /* hero */
+    .hero { color: #fff; background-color: var(--night);
+      background-image: radial-gradient(ellipse at 80% 10%, #263f6f 0%, transparent 60%), linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+      background-size: auto, 32px 32px, 32px 32px; padding: clamp(2.4rem, 6vw, 4.4rem) 0 2.4rem; }
+    .eyebrow { font: 650 .82rem/1.5 var(--english); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+    .hero .eyebrow { color: var(--mint); }
+    .hero h1 { margin: .5rem 0 .3rem; font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1.08; letter-spacing: -.03em; }
+    .hero .sub { color: #ccdaef; font: 500 clamp(1.02rem, 2vw, 1.3rem) var(--english); }
+    .hero .lead { max-width: 44rem; margin-top: 1rem; color: #e1eaf6; font-size: 1.04rem; }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 2rem; border-top: 1px solid #63728e; }
+    .facts div { padding: .9rem 1rem 0 0; }
+    .facts dt { color: #bdcce2; font-size: .84rem; }
+    .facts dd { font: 700 clamp(1.1rem, 2.2vw, 1.55rem)/1.25 var(--english); margin-top: .2rem; }
+    .facts dd small { display: block; font: 500 .8rem var(--thai); color: #bdcce2; }
+    .draft { display: inline-block; margin-top: 1.2rem; padding: .25rem .7rem; border: 1px dashed #6d84a8; border-radius: 8px; color: #dbe6f7; font-size: .85rem; }
+
+    /* sections */
+    .section { padding-block: clamp(2.6rem, 6vw, 4.4rem); }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section.alt { background: #fff; }
+    h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.2; letter-spacing: -.02em; }
+    h3 { font-size: 1.12rem; line-height: 1.4; }
+    .intro { margin-top: .55rem; max-width: 52rem; color: var(--muted); }
+    .section .eyebrow { margin-bottom: .3rem; }
+
+    /* แนวคิด */
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1.5rem; }
+    .tile { padding: 1.1rem 1.15rem; border-radius: 14px; color: #fff; }
+    .tile:nth-child(1) { background: #1d3a73; }
+    .tile:nth-child(2) { background: #6a3d1f; }
+    .tile:nth-child(3) { background: #1b5e57; }
+    .tile b { display: block; font: 700 2rem/1.1 var(--english); }
+    .tile strong { display: block; margin-top: .3rem; font-size: 1.05rem; }
+    .tile p { margin-top: .3rem; color: #e5edf8; font-size: .92rem; }
+    .core { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; margin-top: 1.6rem; padding: 0; list-style: none; counter-reset: c; }
+    .core li { position: relative; padding: .85rem 1rem .85rem 3.2rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; counter-increment: c; }
+    .core li::before { content: counter(c); position: absolute; left: .95rem; top: .85rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--night); color: var(--mint); font: 700 .85rem var(--english); }
+    .core b { display: block; }
+    .core span { color: var(--muted); font-size: .92rem; }
+    .clo { display: inline-block; margin-left: .25rem; padding: 0 .4rem; border: 1px solid #c6d3e6; border-radius: 6px; background: #f1f6fd; color: #2a4b80; font: 650 .72rem var(--english); vertical-align: 1px; }
+
+    /* เส้นทางรุ่น */
+    .vpath { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+    .vpath li { padding: .75rem .8rem; border-radius: 12px; border: 1px solid var(--line); border-top: 4px solid var(--c); background: #fff; }
+    .vpath b { font: 700 1.15rem var(--english); color: var(--c); }
+    .vpath strong { display: block; font-size: .95rem; line-height: 1.35; }
+    .vpath small { display: block; margin-top: .25rem; color: var(--muted); font: 500 .78rem var(--english); }
+    .vpath .how { display: inline-block; margin-top: .45rem; padding: .05rem .5rem; border-radius: 999px; font-size: .76rem; font-weight: 600; }
+    .how.do { background: #e6f6dc; color: #2f6a12; }
+    .how.see { background: #eef0f5; color: #44536b; }
+
+    /* แผน 6 วัน */
+    .week { margin-top: 1.8rem; }
+    .week-head { display: flex; align-items: baseline; gap: .7rem; margin-bottom: .7rem; }
+    .week-head b { font: 700 .95rem var(--english); color: var(--ink); }
+    .week-head span { color: var(--muted); font-size: .88rem; }
+    .days { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem; }
+    .day { display: grid; align-content: start; gap: .7rem; padding: 1.1rem 1.15rem 1.2rem; border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 14px; background: #fff; }
+    .day-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; }
+    .day-no { font: 700 1.5rem/1 var(--english); color: var(--c); }
+    .day-when { color: var(--muted); font-size: .88rem; }
+    .day-v { margin-left: auto; padding: .08rem .55rem; border-radius: 999px; background: var(--night); color: var(--mint); font: 650 .78rem var(--english); white-space: nowrap; }
+    .day h3 { font-size: 1.2rem; }
+    .day dl { display: grid; grid-template-columns: 5.6rem 1fr; gap: .45rem .8rem; font-size: .93rem; }
+    .day dt { color: var(--c); font-weight: 700; font-size: .85rem; padding-top: .08rem; }
+    .day dd { color: var(--ink); }
+    .day dd.out { font-weight: 600; }
+    .mats { display: flex; flex-wrap: wrap; gap: .35rem; padding-top: .6rem; border-top: 1px dashed var(--line); font-size: .84rem; }
+    .mats a, .mats span { padding: .12rem .55rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
+    .mats a { color: var(--blue); background: #f5f8fe; }
+    .mats a:hover { border-color: var(--blue); }
+    .mats span { color: var(--muted); border-style: dashed; }
+    .gap { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin-top: 1rem; padding: .75rem 1rem; border-radius: 12px; background: #fff7ec; border: 1px solid #f0d7b5; font-size: .92rem; }
+    .gap b { color: #8a4a12; }
+
+    /* ตาราง */
+    .tw { overflow-x: auto; margin-top: 1.3rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+    th, td { padding: .6rem .8rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #f1f5fb; font: 650 .82rem var(--english); color: #33465f; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    td.k { font: 700 .95rem var(--english); white-space: nowrap; }
+    td.n { text-align: right; font: 700 .95rem var(--english); white-space: nowrap; }
+    tfoot td { font-weight: 700; background: #f8fafd; }
+    .tag { display: inline-block; padding: .02rem .45rem; border-radius: 6px; font-size: .76rem; font-weight: 700; white-space: nowrap; }
+    .tag.ind { background: #e6eeff; color: #1d4fb0; }
+    .tag.team { background: #ddf3ee; color: #0f7a6b; }
+
+    /* ชิ้นงาน */
+    .stream { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+    .stream li { padding: 1rem 1.05rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .stream .id { font: 700 .9rem var(--english); color: var(--blue); }
+    .stream strong { display: block; margin-top: .1rem; }
+    .stream p { margin-top: .3rem; color: var(--muted); font-size: .9rem; }
+    .stream small { display: block; margin-top: .45rem; font: 600 .78rem var(--english); color: #33465f; }
+    .note { margin-top: 1.2rem; padding: .9rem 1.1rem; border-radius: 12px; border: 1px solid #ebd29c; background: #fff8e6; font-size: .94rem; }
+    .note b { color: #7a5410; }
+    .note ul { margin-top: .35rem; padding-left: 1.2rem; }
+
+    /* ก่อนวันแรก */
+    .check { display: grid; gap: .55rem; margin-top: 1.3rem; padding: 0; list-style: none; max-width: 52rem; }
+    .check li { display: grid; grid-template-columns: 1.6rem 1fr; gap: .6rem; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .check li::before { content: ""; width: 1.15rem; height: 1.15rem; margin-top: .25rem; border: 2px solid var(--p1); border-radius: 4px; }
+    .check code, td code { padding: .05rem .35rem; border-radius: 5px; background: #eef2f8; font-size: .88em; }
+
+    .footer { padding: 1.6rem 0 2.2rem; background: var(--night); color: #bdcde0; font-size: .9rem; }
+    .footer a { color: #e4ebf5; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+
+    @media (max-width: 980px) {
+      .vpath { grid-template-columns: repeat(3, 1fr); }
+      .stream { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 2rem); }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .tiles, .core, .days, .stream { grid-template-columns: 1fr; }
+      .vpath { grid-template-columns: 1fr 1fr; }
+      .day dl { grid-template-columns: 1fr; gap: .1rem; }
+      .day dd { margin-bottom: .35rem; }
+      .brand small { display: none; }
+    }
+    @media print {
+      .top { position: static; }
+      .hero { background: #fff; color: var(--ink); }
+      .hero .lead, .hero .sub, .facts dd, .facts dt { color: var(--ink); }
+      .day, .stream li, .tw { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top">
+        <img src="https://se-rmutl.github.io/assets/se-logo.png" width="36" height="36" alt="">
+        <span><strong>ENGSE207 Intensive</strong><small>SEC 3 · 2/2569</small></span>
+      </a>
+      <nav aria-label="เมนู">
+        <a href="#idea">แนวคิด</a>
+        <a href="#plan">แผน 6 วัน</a>
+        <a href="#home">งานนำกลับ</a>
+        <a href="#brief">ชิ้นงานทีม</a>
+        <a href="#grade">การประเมิน</a>
+        <a href="#before">ก่อนวันแรก</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">หลักสูตรเสาร์–อาทิตย์ 6 วัน · Intensive</p>
+        <h1>สถาปัตยกรรมซอฟต์แวร์</h1>
+        <p class="sub">ENGSE207 Software Architecture · SEC 3</p>
+        <p class="lead">เรียนหลักการวางโครงสร้างซอฟต์แวร์จากระบบที่รันได้จริงหนึ่งระบบ แล้วนำวิธีคิดเดียวกันไปวิเคราะห์ระบบที่คุ้นเคยในงาน เช่น ระบบรายงานของเสียประจำกะ หรือระบบแจ้งซ่อมเครื่องจักร</p>
+        <dl class="facts">
+          <div><dt>พบผู้สอน</dt><dd>6 วัน<small>เสาร์–อาทิตย์ 3 สัปดาห์</small></dd></div>
+          <div><dt>ในห้อง</dt><dd>48 ชม.<small>วันละ 8 ชม.</small></dd></div>
+          <div><dt>งานนำกลับ</dt><dd>~27 ชม.<small>มีแนวทางและแม่แบบ</small></dd></div>
+          <div><dt>ทีม</dt><dd>3–4 คน<small>ทำงานต่อเนื่องทั้ง 6 วัน</small></dd></div>
+        </dl>
+        <p class="draft" id="date-note">ฉบับร่าง 29 พ.ย. 2569 · วันเรียนจริงจะประกาศเมื่อยืนยันตาราง</p>
+      </div>
+    </section>
+
+    <section class="section alt" id="idea" aria-labelledby="idea-title">
+      <div class="wrap">
+        <p class="eyebrow">แนวคิดและเวลา</p>
+        <h2 id="idea-title">เรียนสั้นในห้อง ลงมือมาก และทำงานต่อที่บ้านทีละชิ้น</h2>
+        <p class="intro">ทุกช่วงในห้องเริ่มด้วยบรรยายสั้นไม่เกิน 45 นาที ตามด้วยการลงมือกับระบบหรือกับงานของทีม งานนำกลับแบ่งเป็นชิ้นละไม่เกิน 2 ชั่วโมง ทำหลังเลิกงานได้</p>
+        <div class="tiles">
+          <div class="tile"><b>48 ชม.</b><strong>เรียนและลงมือในห้อง</strong><p>บรรยายสั้นสลับลงมือ มีจุดตรวจรายคนระหว่างแล็บ ผู้สอนให้คำแนะนำในห้อง</p></div>
+          <div class="tile"><b>~27 ชม.</b><strong>งานนำกลับที่มีแนวทาง</strong><p>เติมเอกสารของทีมตามแม่แบบ และปรับตามคำแนะนำก่อนพบกันครั้งถัดไป</p></div>
+          <div class="tile"><b>2 ระบบ</b><strong>ฝึกมือ และฝึกคิด</strong><p>Task Board ใช้ลงมือรันและแก้ ระบบในโรงงานของทีมใช้วิเคราะห์ เขียนแบบ และตัดสินใจ</p></div>
+        </div>
+        <h3 style="margin-top:2rem">6 เรื่องที่ต้องได้จากวิชานี้</h3>
+        <ol class="core">
+          <li><b>สถาปัตยกรรมคือโครงสร้าง การตัดสินใจ และเหตุผล <span class="clo">CLO1</span></b><span>ต่างจาก requirements และ design อย่างไร และเปลี่ยนทีหลังแล้วแพงเพราะอะไร</span></li>
+          <li><b>คุณภาพที่ระบบต้องมี เขียนให้วัดได้ <span class="clo">CLO1</span><span class="clo">CLO5</span></b><span>quality scenario เช่น เปลี่ยนกะแล้วคนเข้าระบบพร้อมกัน หรือเครือข่ายในไลน์หลุด</span></li>
+          <li><b>รูปแบบหลักและสิ่งที่ต้องแลก <span class="clo">CLO1</span><span class="clo">CLO2</span></b><span>Monolith, Layered, Client–Server/N-Tier, แยกบริการ และ Event-Driven ใช้เมื่อไร</span></li>
+          <li><b>เขียนแบบให้คนอื่นอ่านได้ <span class="clo">CLO3</span></b><span>C4 Context/Container และ Deployment ที่ตรงกับระบบจริง</span></li>
+          <li><b>บันทึกการตัดสินใจด้วย ADR <span class="clo">CLO2</span></b><span>เทียบอย่างน้อยสองทางเลือก บอกว่าเลือกอะไร เพราะอะไร และยอมเสียอะไร</span></li>
+          <li><b>ประเมินแบบจากสถานการณ์และหลักฐาน <span class="clo">CLO5</span></b><span>ความเสี่ยง จุดอ่อนไหว และข้อเสนอปรับที่ตรวจผลได้</span></li>
+        </ol>
+        <p class="intro" style="margin-top:1rem">การลงมือแก้และตรวจผลกับ Task Board วัด CLO4 ส่วนการทำงานทีมและการเรียนรู้จากหลักฐานวัด CLO6 และ CLO7</p>
+      </div>
+    </section>
+
+    <section class="section" id="path" aria-labelledby="path-title">
+      <div class="wrap">
+        <p class="eyebrow">Task Board</p>
+        <h2 id="path-title">ระบบเดียว โตขึ้นทีละรุ่น</h2>
+        <p class="intro">ลงมือเองกับ v1–v3 ซึ่งรันบนเครื่องด้วย Docker Compose ส่วน v4–v6 ผู้สอนสาธิต ทุกคนทายผลก่อน แล้วดูผลจริงด้วยกัน จำนวน container เพิ่มตามสถาปัตยกรรมที่เรียน</p>
+        <ul class="vpath">
+          <li style="--c: var(--p1)"><b>v1</b><strong>Monolith</strong><small>app · db · วันที่ 1–2</small><span class="how do">ลงมือ</span></li>
+          <li style="--c: var(--p1)"><b>v2</b><strong>Layered + Modular</strong><small>app · db · วันที่ 2</small><span class="how do">ลงมือ</span></li>
+          <li style="--c: var(--p2)"><b>v3</b><strong>Client–Server · N-Tier</strong><small>web · api · db · วันที่ 3</small><span class="how do">ลงมือ</span></li>
+          <li style="--c: var(--p2)"><b>v4</b><strong>Cloud</strong><small>ชุดเดิมบน Railway · วันที่ 4</small><span class="how see">สาธิต</span></li>
+          <li style="--c: var(--p3)"><b>v5</b><strong>แยกบริการ</strong><small>+ activity · วันที่ 5</small><span class="how see">สาธิต + ทายผล</span></li>
+          <li style="--c: var(--p3)"><b>v6</b><strong>Event-Driven</strong><small>+ broker · วันที่ 5</small><span class="how see">สาธิต + ทายผล</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section alt" id="plan" aria-labelledby="plan-title">
+      <div class="wrap">
+        <p class="eyebrow">แผนการเรียน</p>
+        <h2 id="plan-title">แผน 6 วัน</h2>
+        <p class="intro">วันละ 8 ชั่วโมง แบ่งเป็นช่วงเช้าและช่วงบ่าย ลิงก์สื่อเปิดเอกสารของรายวิชา ENGSE207 ชุดเดียวกับ SEC 1–2 สื่อที่ยังไม่มีลิงก์จะเผยแพร่ก่อนวันเรียน</p>
+
+        <div class="week">
+          <div class="week-head"><b>สัปดาห์ที่ 1</b><span>อ่านระบบและวางพื้นฐาน</span></div>
+          <div class="days">
+            <article class="day" style="--c: var(--p1)">
+              <div class="day-top"><span class="day-no">วันที่ 1</span><span class="day-when" data-day="0">เสาร์</span><span class="day-v">v1</span></div>
+              <h3>มองระบบเป็นสถาปัตยกรรม</h3>
+              <dl>
+                <dt>เช้า</dt><dd>แนะนำวิชาและการประเมิน · สถาปัตยกรรมคืออะไร ต่างจาก requirements และ design อย่างไร · ตั้งทีม 3–4 คน · แบบวัดพื้นฐาน (ไม่คิดคะแนน)</dd>
+                <dt>บ่าย</dt><dd>สร้าง repo ทีม · รัน Task Board v1 ด้วย <code>docker compose up</code> · ตามคำขอ “สร้างงาน” จากหน้าเว็บถึงฐานข้อมูล · ทายก่อนแก้กฎของชื่องาน</dd>
+                <dt>Workshop</dt><dd>เลือกระบบในโรงงานที่ทีมคุ้นเคย แล้วเขียน brief 1 หน้า</dd>
+                <dt>ส่ง</dt><dd class="out">บันทึกแล็บ L1 · brief ระบบโรงงาน ฉบับร่าง</dd>
+              </dl>
+              <div class="mats">
+                <a href="https://se-rmutl.github.io/engse207/slides/t01-1-course.html">สไลด์ แนะนำรายวิชา</a>
+                <a href="https://se-rmutl.github.io/engse207/slides/t01-2-architecture.html">สไลด์ สถาปนิกและระบบตัวอย่าง</a>
+                <a href="https://se-rmutl.github.io/engse207/notes/t01.html">เอกสาร ครั้งที่ 1</a>
+                <a href="https://se-rmutl.github.io/engse207/notes/t02.html">เอกสาร ครั้งที่ 2 (v1)</a>
+                <a href="https://se-rmutl.github.io/engse207/handouts/t02-worksheet.html">ใบงาน ตามคำขอ v1</a>
+              </div>
+            </article>
+            <article class="day" style="--c: var(--p1)">
+              <div class="day-top"><span class="day-no">วันที่ 2</span><span class="day-when" data-day="1">อาทิตย์</span><span class="day-v">v1 → v2</span></div>
+              <h3>คุณภาพ ข้อขัดข้อง และการแบ่งชั้น</h3>
+              <dl>
+                <dt>เช้า</dt><dd>quality attribute และ quality scenario · ทดลองกับ v1: หยุดฐานข้อมูล คำขอที่ช้า <code>down</code> กับ <code>down -v</code> แล้ววัดผลเป็นตัวเลข</dd>
+                <dt>บ่าย</dt><dd>Layered และ Modular Monolith · layer ไม่ใช่ tier · ดูผู้สอนแยกหนึ่ง flow แล้วทีมแยก route / service / repository เอง และตรวจว่าพฤติกรรมเดิมยังผ่าน</dd>
+                <dt>Workshop</dt><dd>quality scenario 3 ข้อของระบบโรงงาน</dd>
+                <dt>จุดตรวจ</dt><dd>A1 รอบ 1 รายคน: อธิบาย flow และแก้หนึ่งจุด (ระหว่างแล็บบ่าย)</dd>
+                <dt>ส่ง</dt><dd class="out">บันทึกแล็บ L2 · v2 หนึ่ง flow</dd>
+              </dl>
+              <div class="mats">
+                <a href="https://se-rmutl.github.io/engse207/slides/t03-1-quality.html">สไลด์ คุณภาพและข้อขัดข้อง</a>
+                <a href="https://se-rmutl.github.io/engse207/notes/t03.html">เอกสาร ครั้งที่ 3</a>
+                <a href="https://se-rmutl.github.io/engse207/handouts/t03-worksheet.html">ใบงาน ทดลองคุณภาพ</a>
+                <a href="https://se-rmutl.github.io/engse207/notes/docker-guide.html">คู่มือคำสั่ง Docker</a>
+                <span>Layered (ครั้งที่ 4)</span>
+              </div>
+            </article>
+          </div>
+          <p class="gap"><b>ช่วงว่าง 5 วัน</b> งานนำกลับประมาณ 8 ชม. ส่งก่อนวันที่ 3 <a href="#home">ดูงาน</a></p>
+        </div>
+
+        <div class="week">
+          <div class="week-head"><b>สัปดาห์ที่ 2</b><span>จัดโครงสร้าง เขียนแบบ และตัดสินใจ</span></div>
+          <div class="days">
+            <article class="day" style="--c: var(--p2)">
+              <div class="day-top"><span class="day-no">วันที่ 3</span><span class="day-when" data-day="2">เสาร์</span><span class="day-v">v3</span></div>
+              <h3>แยก tier และเขียนแบบให้คนอื่นอ่านได้</h3>
+              <dl>
+                <dt>เช้า</dt><dd>Client–Server และ N-Tier · รัน v3 (web · api · db) · หยุด api ขณะหน้าเว็บยังเปิด · CORS · อ่าน docker-compose.yml แล้วจับคู่ container</dd>
+                <dt>บ่าย</dt><dd>C4 Context / Container และ Deployment · วาด C4 ของ Task Board v3 ให้ตรงกับไฟล์ แล้ววาดของระบบโรงงาน</dd>
+                <dt>Workshop</dt><dd>C4 และ Deployment ของระบบโรงงาน</dd>
+                <dt>จุดตรวจ</dt><dd>A1 รอบ 2 รายคน: จับคู่กล่องใน C4 กับ container และไฟล์</dd>
+                <dt>ส่ง</dt><dd class="out">ARCH-02 ฉบับร่าง</dd>
+              </dl>
+              <div class="mats"><span>N-Tier และ C4 (ครั้งที่ 5)</span></div>
+            </article>
+            <article class="day" style="--c: var(--p2)">
+              <div class="day-top"><span class="day-no">วันที่ 4</span><span class="day-when" data-day="3">อาทิตย์</span><span class="day-v">v4 สาธิต</span></div>
+              <h3>ตัดสินใจอย่างมีเหตุผล · สอบกลางภาค</h3>
+              <dl>
+                <dt>เช้า</dt><dd>A3 สอบกลางภาค 90 นาที (เนื้อหาวันที่ 1–3) · drivers → ทางเลือก → ข้อแลกเปลี่ยน → ADR</dd>
+                <dt>บ่าย</dt><dd>ทีมเขียน ADR 2 เรื่องของระบบโรงงาน แล้วแลกตรวจข้ามทีม · Cloud ในมุมสถาปัตยกรรม ผู้สอนสาธิต v4 บน Railway</dd>
+                <dt>จุดตรวจ</dt><dd>A2 รอบ 1 รายคน: เทียบสองทางเลือก 20 นาที</dd>
+                <dt>ส่ง</dt><dd class="out">ARCH-03 ADR 2 เรื่อง</dd>
+              </dl>
+              <div class="mats"><span>ADD และ ADR (ครั้งที่ 6)</span><span>Cloud (ครั้งที่ 8)</span></div>
+            </article>
+          </div>
+          <p class="gap"><b>ช่วงว่าง 5 วัน</b> งานนำกลับประมาณ 8 ชม. ส่งก่อนวันที่ 5 <a href="#home">ดูงาน</a></p>
+        </div>
+
+        <div class="week">
+          <div class="week-head"><b>สัปดาห์ที่ 3</b><span>ขยายระบบ ประเมิน และส่งมอบ</span></div>
+          <div class="days">
+            <article class="day" style="--c: var(--p3)">
+              <div class="day-top"><span class="day-no">วันที่ 5</span><span class="day-when" data-day="4">เสาร์</span><span class="day-v">v5 → v6 สาธิต</span></div>
+              <h3>แยกบริการและเหตุการณ์: เมื่อไรคุ้ม</h3>
+              <dl>
+                <dt>เช้า</dt><dd>แยกบริการ ความขัดข้องบางส่วน และ timeout · สาธิต v5 ทายก่อนว่าถ้าบริการบันทึกกิจกรรมหยุด ยังสร้างงานได้ไหม · ข้อมูลควรอยู่ที่ไหน (สั้น)</dd>
+                <dt>บ่าย</dt><dd>Event-Driven แบบพร้อมกันกับไม่พร้อมกัน · สาธิต v6 <code>task.status.changed</code> หยุดตัวรับ ส่งซ้ำ · ผู้ใช้บนมือถือ (สั้น)</dd>
+                <dt>Workshop</dt><dd>ระบบโรงงานควรคงไว้ แยกบริการ หรือใช้เหตุการณ์ (เช่น สถานะเครื่องจักร) แล้วเขียนเป็น ADR</dd>
+                <dt>ส่ง</dt><dd class="out">ADR เรื่องที่ 3 · โครงสไลด์นำเสนอ</dd>
+              </dl>
+              <div class="mats"><span>แยกบริการ (ครั้งที่ 10)</span><span>Event-Driven (ครั้งที่ 11)</span></div>
+            </article>
+            <article class="day" style="--c: var(--p4)">
+              <div class="day-top"><span class="day-no">วันที่ 6</span><span class="day-when" data-day="5">อาทิตย์</span><span class="day-v">ส่งมอบ</span></div>
+              <h3>ประเมินจากหลักฐานและนำเสนอ</h3>
+              <dl>
+                <dt>เช้า</dt><dd>ประเมินแบบจากสถานการณ์ (ATAM แบบย่อ): ความเสี่ยง จุดอ่อนไหว ข้อแลกเปลี่ยน · ผู้สอนสาธิตวัด Task Board ก่อนและหลังปรับหนึ่งจุด · ทีมประเมินระบบโรงงาน 2 สถานการณ์</dd>
+                <dt>บ่าย</dt><dd>นำเสนอทีม 10 นาที ถามตอบ 5 นาที · A4 สอบปลายภาค 75 นาที · สะท้อนการเรียนรู้</dd>
+                <dt>จุดตรวจ</dt><dd>A2 รอบ 2 รายคน: อ่านผลการประเมิน 20 นาที</dd>
+                <dt>ส่ง</dt><dd class="out">ARCH-05 · สไลด์นำเสนอ · เล่มรวมภายใน 7 วัน</dd>
+              </dl>
+              <div class="mats"><span>ประเมินจากหลักฐาน (ครั้งที่ 13)</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="home" aria-labelledby="home-title">
+      <div class="wrap">
+        <p class="eyebrow">งานนำกลับ</p>
+        <h2 id="home-title">งานนำกลับประมาณ 27 ชั่วโมง</h2>
+        <p class="intro">ส่งใน repo ทีม ทุกงานมีแม่แบบ งานคืนวันเสาร์สั้นเพื่อให้พักก่อนเรียนวันอาทิตย์ งานหนักอยู่ในช่วงว่าง 5 วัน</p>
+        <div class="tw"><table>
+          <thead><tr><th>ช่วง</th><th>งาน</th><th>ส่งก่อน</th><th>ชม.</th></tr></thead>
+          <tbody>
+            <tr><td class="k">ก่อนวันที่ 1</td><td>ติดตั้ง Docker และสมัคร GitHub ตาม <a href="#before">รายการก่อนวันแรก</a></td><td>วันที่ 1</td><td class="n">2</td></tr>
+            <tr><td class="k">คืนวันที่ 1</td><td>เติมบันทึกแล็บ L1 ให้ครบ · อ่านตัวอย่าง quality scenario</td><td>วันที่ 2</td><td class="n">1</td></tr>
+            <tr><td class="k">ช่วงว่าง 1</td><td><span class="tag team">ทีม</span> ARCH-01: brief ฉบับเต็ม + quality scenario 3 ข้อ · ทำ v2 อีกหนึ่ง flow พร้อมผลตรวจ<br><span class="tag ind">รายคน</span> แบบฝึกตามคำขอและแก้หนึ่งจุด · อ่านเรื่อง N-Tier และ C4</td><td>วันที่ 3</td><td class="n">8</td></tr>
+            <tr><td class="k">คืนวันที่ 3</td><td>ทบทวนก่อนสอบกลางภาคด้วยชุดฝึก</td><td>วันที่ 4</td><td class="n">1.5</td></tr>
+            <tr><td class="k">ช่วงว่าง 2</td><td><span class="tag team">ทีม</span> ARCH-02: C4 และ Deployment ของระบบโรงงานฉบับปรับ · ARCH-03: ADR 2 เรื่องปรับตามคำแนะนำ<br><span class="tag ind">รายคน</span> อ่านเรื่องแยกบริการและ Event-Driven · บันทึกการเรียนรู้</td><td>วันที่ 5</td><td class="n">8</td></tr>
+            <tr><td class="k">คืนวันที่ 5</td><td>สไลด์นำเสนอตามแม่แบบ</td><td>วันที่ 6</td><td class="n">2</td></tr>
+            <tr><td class="k">หลังวันที่ 6</td><td>เล่มรวม Architecture Brief ฉบับส่ง · สะท้อนการเรียนรู้รายคน</td><td>7 วันหลังวันที่ 6</td><td class="n">4</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="3">รวม</td><td class="n">26.5</td></tr></tfoot>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="brief" aria-labelledby="brief-title">
+      <div class="wrap">
+        <p class="eyebrow">ชิ้นงานทีม</p>
+        <h2 id="brief-title">Architecture Brief ของระบบในโรงงาน</h2>
+        <p class="intro">ทีมเลือกระบบหนึ่งที่สมาชิกคุ้นเคยจากงาน แล้วเติมทีละส่วนตลอด 6 วัน ใช้ชื่อชุดเอกสารเดียวกับรายวิชา (ARCH-01 ถึง 06) ส่วน ARCH-04 เป็นหลักฐานแล็บจาก Task Board</p>
+        <ul class="stream">
+          <li><span class="id">ARCH-01</span><strong>บริบทและคุณภาพ</strong><p>ผู้ใช้ งานหลัก ข้อจำกัด และ quality scenario 3 ข้อที่วัดได้</p><small>วันที่ 1–2 · ฉบับเต็มก่อนวันที่ 3</small></li>
+          <li><span class="id">ARCH-02</span><strong>แผนภาพ</strong><p>C4 Context, Container และ Deployment ที่บอกว่าแต่ละส่วนรันที่ไหน</p><small>วันที่ 3 · ฉบับปรับก่อนวันที่ 5</small></li>
+          <li><span class="id">ARCH-03</span><strong>การตัดสินใจ</strong><p>ADR 3 เรื่อง แต่ละเรื่องเทียบอย่างน้อยสองทางเลือก</p><small>วันที่ 4–5</small></li>
+          <li><span class="id">ARCH-04</span><strong>หลักฐานแล็บ Task Board</strong><p>บันทึกแล็บ v1–v3 สิ่งที่ทาย สิ่งที่เห็น และสิ่งที่แก้</p><small>วันที่ 1–3</small></li>
+          <li><span class="id">ARCH-05</span><strong>ผลประเมิน</strong><p>2 สถานการณ์ ความเสี่ยง และข้อเสนอปรับหนึ่งจุดที่ตรวจผลได้</p><small>วันที่ 6</small></li>
+          <li><span class="id">ARCH-06</span><strong>สรุปและนำเสนอ</strong><p>สรุปหนึ่งหน้าสำหรับคนที่จะดูแลระบบต่อ และสไลด์นำเสนอ</p><small>วันที่ 6 · เล่มรวมภายใน 7 วัน</small></li>
+        </ul>
+        <div class="note"><b>ระบบในโรงงานใช้เป็นโจทย์ได้ แต่ไม่ใช้ข้อมูลจริงของบริษัท</b>
+          <ul>
+            <li>เขียนเป็นระบบจำลองที่คล้ายงานจริง ไม่ใส่ชื่อลูกค้า ตัวเลขการผลิต รหัสผ่าน ที่อยู่เครื่อง หรือภาพหน้าจอระบบจริง</li>
+            <li>ตั้ง repo ทีมเป็น private และเพิ่มผู้สอนเป็นผู้ร่วมงาน</li>
+            <li>ถ้าไม่แน่ใจว่าเรื่องใดเปิดเผยได้ ใช้ระบบตัวอย่างที่ผู้สอนเตรียมไว้แทน</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="grade" aria-labelledby="grade-title">
+      <div class="wrap">
+        <p class="eyebrow">การประเมินผล</p>
+        <h2 id="grade-title">คะแนน 100: รายคน 60 · ทีม 40</h2>
+        <p class="intro">ใช้รหัสงานและน้ำหนักเดียวกับรายวิชา ENGSE207 แต่ปรับขนาดงานให้ทำได้ใน 6 วัน งาน A1, A3 และ A4 ทำด้วยตนเอง ไม่ใช้ Generative AI</p>
+        <div class="tw"><table>
+          <thead><tr><th>รหัส</th><th>งานใน SEC 3</th><th>ประเภท</th><th>วัน</th><th>คะแนน</th></tr></thead>
+          <tbody>
+            <tr><td class="k">A1</td><td>จุดตรวจรายคน 2 รอบ อธิบาย flow แล้วแก้หรือจับคู่หนึ่งจุด</td><td><span class="tag ind">รายคน</span></td><td>2 · 3</td><td class="n">10</td></tr>
+            <tr><td class="k">A2</td><td>วิเคราะห์สั้น 2 ครั้ง เทียบทางเลือก และอ่านผลประเมิน</td><td><span class="tag ind">รายคน</span></td><td>4 · 6</td><td class="n">5</td></tr>
+            <tr><td class="k">A3</td><td>สอบกลางภาค กรณีศึกษา 90 นาที</td><td><span class="tag ind">รายคน</span></td><td>4</td><td class="n">20</td></tr>
+            <tr><td class="k">A4</td><td>สอบปลายภาค กรณีศึกษา 75 นาที</td><td><span class="tag ind">รายคน</span></td><td>6</td><td class="n">15</td></tr>
+            <tr><td class="k">A9</td><td>บันทึกการเรียนรู้ บทบาทในทีม และสะท้อนท้ายวิชา</td><td><span class="tag ind">รายคน</span></td><td>สะสม</td><td class="n">10</td></tr>
+            <tr><td class="k">A5</td><td>ARCH-01 ถึง 03 ของระบบโรงงาน</td><td><span class="tag team">ทีม</span></td><td>สะสม → 6</td><td class="n">15</td></tr>
+            <tr><td class="k">A6</td><td>ARCH-04 หลักฐานแล็บ Task Board v1–v3</td><td><span class="tag team">ทีม</span></td><td>1–3</td><td class="n">10</td></tr>
+            <tr><td class="k">A7</td><td>ARCH-05 ประเมินและข้อเสนอปรับ</td><td><span class="tag team">ทีม</span></td><td>6</td><td class="n">10</td></tr>
+            <tr><td class="k">A8</td><td>นำเสนอและตอบคำถาม (ARCH-06)</td><td><span class="tag team">ทีม</span></td><td>6</td><td class="n">5</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="4">รวม</td><td class="n">100</td></tr></tfoot>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="before" aria-labelledby="before-title">
+      <div class="wrap">
+        <p class="eyebrow">ก่อนวันแรก</p>
+        <h2 id="before-title">เตรียมเครื่องให้พร้อมก่อนวันที่ 1</h2>
+        <p class="intro">ใช้เวลาประมาณ 2 ชั่วโมง ถ้าติดปัญหาให้แจ้งผู้สอนล่วงหน้า วันแรกจะได้เริ่มลงมือพร้อมกัน</p>
+        <ul class="check">
+          <li><span>ติดตั้ง Docker Desktop ตาม <a href="https://se-rmutl.github.io/engse207/docker.html">คู่มือติดตั้ง (Windows/macOS)</a> แล้วรัน <code>docker version</code> และ <code>docker run hello-world</code> ให้ผ่าน</span></li>
+          <li><span>ถ้าเป็นเครื่องของบริษัทที่ติดตั้งโปรแกรมเองไม่ได้ แจ้งผู้สอนก่อนวันที่ 1 จะใช้เครื่องในห้องปฏิบัติการแทน</span></li>
+          <li><span>สมัครหรือเข้าบัญชี GitHub และส่งชื่อผู้ใช้ให้ผู้สอน</span></li>
+          <li><span>ติดตั้ง Git และ VS Code (หรือ editor ที่ถนัด)</span></li>
+          <li><span>คิดไว้หนึ่งระบบในงานที่อยากใช้เป็นโจทย์ทีม เช่น ระบบเบิกอะไหล่ ระบบรายงานของเสีย หรือหน้าจอสถานะไลน์ผลิต</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>ENGSE207 สถาปัตยกรรมซอฟต์แวร์ · SEC 3 · ภาค 2/2569 · สาขาวิศวกรรมซอฟต์แวร์ มทร.ล้านนา</span>
+      <a href="https://se-rmutl.github.io/engse207/">หน้ารายวิชา ENGSE207</a>
+    </div>
+  </footer>
+
+  <script>
+    /* วันเรียนจริง: ใส่เป็น YYYY-MM-DD เรียงวันที่ 1–6 เมื่อยืนยันตารางแล้ว */
+    var DATES = ["", "", "", "", "", ""];
+    (function () {
+      var TH = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+      var any = false;
+      document.querySelectorAll("[data-day]").forEach(function (el) {
+        var d = DATES[+el.getAttribute("data-day")];
+        if (!d) return;
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+        if (!m) return;
+        any = true;
+        el.textContent += " " + (+m[3]) + " " + TH[+m[2] - 1] + " " + (+m[1] + 543);
+      });
+      if (any) document.getElementById("date-note").textContent = "ภาค 2/2569 · วันเรียนตามแผน 6 วันด้านล่าง";
+    })();
+  </script>
+</body>
+</html>
