@@ -316,19 +316,19 @@
                 <td><span class="lbl">ช่วงเช้า</span>แนะนำรายวิชาและการวัดผล แล้วเริ่มจากคำถามว่าสถาปัตยกรรมต่างจาก requirements และ design ตรงไหน ทีมที่ยังไม่ได้ลงทะเบียนจัดทีม 2–3 คนและลงทะเบียนในช่วงนี้ และทำแบบวัดพื้นฐาน (ไม่คิดคะแนน)</td>
                 <td><span class="lbl">ช่วงบ่ายถึงค่ำ</span>นำโค้ด Task Board v1 เข้า repo ทีม รันด้วย Docker Compose แล้วตามคำขอ “สร้างงาน” จากหน้าเว็บไปถึงฐานข้อมูล ทายก่อนว่าถ้าจะแก้กฎของชื่องานต้องแก้ที่ไหน ปิดท้ายด้วยการเลือกระบบในโรงงานที่ทีมจะใช้เป็นโจทย์</td>
                 <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่งในวันนี้: ลงทะเบียนทีม และโค้ด v1 ใน repo<br>ส่งก่อนเริ่มวันที่ 2: team charter บันทึกแล็บ L1 และ ARCH-01 (ร่าง)<br>
-                  <a href="https://se-rmutl.github.io/engse207/slides/t01-1-course.html">สไลด์แนะนำรายวิชา</a><br>
+                  <span data-gate="D1"><a href="https://se-rmutl.github.io/engse207/slides/t01-1-course.html">สไลด์แนะนำรายวิชา</a><br>
                   <a href="https://se-rmutl.github.io/engse207/notes/t01.html">เอกสารครั้งที่ 1</a><br>
                   <a href="https://se-rmutl.github.io/engse207/notes/t02.html">เอกสารครั้งที่ 2 (v1)</a><br>
-                  <a href="https://se-rmutl.github.io/engse207/handouts/t02-worksheet.html">ใบงานตามคำขอ v1</a></td>
+                  <a href="https://se-rmutl.github.io/engse207/handouts/t02-worksheet.html">ใบงานตามคำขอ v1</a></span><span class="muted" data-gate-note="D1" hidden>สื่อจะเผยแพร่ก่อนวันเรียน</span></td>
               </tr>
               <tr style="--c: var(--p1)">
                 <td><b>วันที่ 2</b><small data-day="1">อาทิตย์</small><span>คุณภาพของระบบและการแบ่งชั้น</span></td>
                 <td><span class="lbl">ช่วงเช้า</span>quality attribute และวิธีเขียน quality scenario ให้วัดได้ ทดลองกับ v1 เช่น หยุดฐานข้อมูล ส่งคำขอที่ช้า และสั่ง <code>down -v</code> แล้วจดตัวเลขที่วัดได้</td>
                 <td><span class="lbl">ช่วงบ่ายถึงค่ำ</span>Layered และ Modular Monolith ดูผู้สอนแยกโค้ดหนึ่ง flow ก่อน แล้วทีมแยก route, service และ repository เอง ระหว่างนี้ผู้สอนเรียกตรวจรายคน (A1 รอบที่ 1)</td>
                 <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่งก่อนเริ่มวันที่ 3: บันทึกแล็บ L2 ARCH-01 ฉบับเต็ม (quality scenario 3 ข้อ) และแบบฝึกรายคน<br>
-                  <a href="https://se-rmutl.github.io/engse207/slides/t03-1-quality.html">สไลด์คุณภาพและข้อขัดข้อง</a><br>
+                  <span data-gate="D2"><a href="https://se-rmutl.github.io/engse207/slides/t03-1-quality.html">สไลด์คุณภาพและข้อขัดข้อง</a><br>
                   <a href="https://se-rmutl.github.io/engse207/notes/t03.html">เอกสารครั้งที่ 3</a><br>
-                  <a href="https://se-rmutl.github.io/engse207/handouts/t03-worksheet.html">ใบงานทดลองคุณภาพ</a></td>
+                  <a href="https://se-rmutl.github.io/engse207/handouts/t03-worksheet.html">ใบงานทดลองคุณภาพ</a></span><span class="muted" data-gate-note="D2" hidden>สื่อจะเผยแพร่ก่อนวันเรียน</span></td>
               </tr>
               <tr class="gap"><td colspan="4">ระหว่างสัปดาห์ (5 วัน): งานนำกลับประมาณ 8 ชั่วโมง ส่งก่อนเริ่มวันที่ 3 <a href="#homework">ดูรายการงาน</a></td></tr>
 
@@ -545,6 +545,10 @@ docker run hello-world: ผ่าน / ยังไม่ผ่าน</pre>
   <script>
     /* วันเรียน: YYYY-MM-DD เรียงวันที่ 1–6 (ต้องตรงกับแท็บ กำหนดการ ในชีตผู้สอน) · เล่มรวมส่ง 7 วันหลังวันที่ 6 */
     var DATES = ["2026-12-19", "2026-12-20", "2026-12-26", "2026-12-27", "2027-01-02", "2027-01-03"], FINAL_DAYS = 7;
+    /* เปิดสื่อรายวัน: ช่องติ๊ก "เปิดสื่อ" (คอลัมน์ L ตารางคาบเรียน แท็บกำหนดการ ชีต SEC3) อ่านผ่านเว็บแอปของชีต
+       SCHEDULE_URL = URL เว็บแอปของชีต SEC3 (ลงท้าย /exec) · ลิงก์ที่ซ่อนได้อยู่ใน <span data-gate="D1"> ของแต่ละวัน
+       OPEN = ค่าที่ใช้ก่อนโหลดเสร็จ ตอนยังไม่ใส่ URL หรือโหลดไม่ได้ (ตรงกับชีตตอนตั้งค่า) · ซ่อนแค่ลิงก์ ไฟล์ยังเปิดได้ถ้ารู้ URL */
+    var SCHEDULE_URL = "", OPEN = { D1: true };
 
     document.addEventListener("DOMContentLoaded", function () {
       var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -563,6 +567,24 @@ docker run hello-world: ผ่าน / ยังไม่ผ่าน</pre>
         var fin = new Date(last.getFullYear(), last.getMonth(), last.getDate() + FINAL_DAYS);
         Array.prototype.forEach.call(document.querySelectorAll("[data-final]"), function (el) { el.textContent = thai(fin, 1) + " 23:59"; });
         $("date-note").textContent = "เรียน " + thai(first, 1) + " ถึง " + thai(last, 1) + " ถ้าวันเรียนเปลี่ยน ผู้สอนจะแจ้งในกลุ่มของ SEC และแก้ในหน้านี้";
+      }
+
+      /* เปิดสื่อรายวัน */
+      var gate = function (open) {
+        Array.prototype.forEach.call(document.querySelectorAll("[data-gate]"), function (el) { el.hidden = open[el.getAttribute("data-gate")] !== true; });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-gate-note]"), function (el) { el.hidden = open[el.getAttribute("data-gate-note")] === true; });
+      };
+      var OPEN_KEY = "engse207-hana.open", saved = null;
+      try { saved = JSON.parse(localStorage.getItem(OPEN_KEY) || "null"); } catch (e) { saved = null; }
+      gate(SCHEDULE_URL && saved ? saved : OPEN);
+      if (SCHEDULE_URL && /^https:\/\/script\.google\.com\//.test(SCHEDULE_URL) && window.fetch) {
+        fetch(SCHEDULE_URL, { cache: "no-store", credentials: "omit" }).then(function (r) { return r.json(); }).then(function (d) {
+          if (!d || !d.ok || !Array.isArray(d.sessions)) return;
+          var open = {};
+          d.sessions.forEach(function (x) { open[x.id] = x.open !== false; });
+          try { localStorage.setItem(OPEN_KEY, JSON.stringify(open)); } catch (e) { /* โหมดส่วนตัว */ }
+          gate(open);
+        }).catch(function () { /* ใช้ค่าเดิม */ });
       }
 
       /* ภาพระบบ Task Board v1–v6 */
