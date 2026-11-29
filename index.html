@@ -153,6 +153,23 @@
     .sched tr.gap td { padding: .55rem .85rem; background: #fff7ec; color: #6b3f10; font-size: .9rem; }
     .sched .lbl { display: none; }
 
+    .btn { display: inline-block; padding: .55rem 1.05rem; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; }
+    .btn:hover { background: #123b96; }
+    .btn.light { background: #fff; color: var(--blue); border: 1px solid #b9c7da; }
+    .hero .cta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.3rem; }
+    .hero .btn { background: var(--mint); color: var(--night); }
+    .hero .btn.light { background: transparent; color: #fff; border-color: #6b7f9f; }
+    .reg { counter-reset: reg; margin-top: 1.2rem; padding: 0; list-style: none; display: grid; gap: .9rem; }
+    .reg > li { position: relative; min-width: 0; padding: 1rem 1.1rem 1rem 3.4rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .reg > li::before { counter-increment: reg; content: counter(reg); position: absolute; left: 1rem; top: 1rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--night); color: #fff; font: 700 .9rem var(--english); }
+    .reg h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; }
+    .reg h3 small { font-size: .78rem; font-weight: 600; color: var(--muted); padding: .02rem .55rem; border-radius: 999px; background: #eef2f8; }
+    .reg ul { margin-top: .45rem; padding-left: 1.2rem; }
+    .reg ul li { margin-top: .3rem; }
+    .reg .btn { margin-top: .7rem; }
+    pre.term { margin: .6rem 0 0; padding: .75rem 1rem; border-radius: 10px; background: var(--night); color: #e4ebf5; font: .86rem/1.6 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; }
+    .paths td:first-child { font: .84rem ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+    .paths td:last-child { white-space: nowrap; }
     .confid { margin-top: 1.2rem; padding: .9rem 1.1rem; border-left: 4px solid #d5a43a; background: #fff8e6; border-radius: 0 10px 10px 0; }
     .steps { margin-top: 1rem; padding-left: 1.4rem; max-width: 46rem; }
     .steps li { margin-top: .5rem; }
@@ -171,6 +188,14 @@
       .brand small { display: none; }
       .vinfo div { grid-template-columns: 1fr; }
       .rail button { font-size: .7rem; }
+      .reg > li { padding: .9rem .9rem .9rem 3rem; }
+      .reg > li::before { left: .75rem; }
+      .paths thead { display: none; }
+      .paths, .paths tbody, .paths tr, .paths td { display: block; width: auto; }
+      .paths tr { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+      .paths tr:last-child { border-bottom: 0; }
+      .paths td { border: 0; padding: .1rem .9rem; }
+      .paths td:last-child { white-space: normal; color: var(--muted); font-size: .86rem; }
       /* ตารางเรียน: แถวละหนึ่งการ์ดบนจอแคบ */
       .sched thead { display: none; }
       .sched, .sched tbody, .sched tr, .sched td { display: block; width: auto !important; }
@@ -203,6 +228,7 @@
         <a href="#project">งานกลุ่ม</a>
         <a href="#grading">การวัดผล</a>
         <a href="#before">ก่อนวันแรก</a>
+        <a href="#register">ลงทะเบียนทีม</a>
       </nav>
     </div>
   </header>
@@ -216,6 +242,7 @@
             <h1>สถาปัตยกรรมซอฟต์แวร์</h1>
             <p class="sub">ENGSE207 Software Architecture</p>
             <p class="lead">วิชานี้ฝึกมองระบบซอฟต์แวร์ทั้งระบบ ว่าแบ่งเป็นส่วนอะไร แต่ละส่วนคุยกันอย่างไร และทำไมจึงเลือกแบบนั้น เราใช้ระบบตัวอย่างที่รันได้จริงหนึ่งระบบเป็นที่ฝึกมือ แล้วนำวิธีคิดเดียวกันไปใช้กับระบบที่แต่ละทีมคุ้นเคยในโรงงาน</p>
+            <p class="cta"><a class="btn" href="#register">ลงทะเบียนทีม</a><a class="btn light" href="#before">เตรียมตัวก่อนวันแรก</a></p>
           </div>
           <figure>
             <img src="https://se-rmutl.github.io/assets/course-art/engse207.webp" width="960" height="640" alt="ภาพประกอบทีมทบทวนแผนภาพระบบบนกระดาน">
@@ -286,9 +313,9 @@
               <tr class="wk"><td colspan="4">สัปดาห์ที่ 1 · อ่านระบบและวางพื้นฐาน</td></tr>
               <tr style="--c: var(--p1)">
                 <td><b>วันที่ 1</b><small data-day="0">เสาร์</small><span>มองระบบเป็นสถาปัตยกรรม</span></td>
-                <td><span class="lbl">ช่วงเช้า</span>แนะนำรายวิชาและการวัดผล แล้วเริ่มจากคำถามว่าสถาปัตยกรรมต่างจาก requirements และ design ตรงไหน จัดทีม 2–3 คน และทำแบบวัดพื้นฐาน (ไม่คิดคะแนน)</td>
-                <td><span class="lbl">ช่วงบ่าย</span>สร้าง repo ทีม รัน Task Board v1 ด้วย Docker Compose แล้วตามคำขอ “สร้างงาน” จากหน้าเว็บไปถึงฐานข้อมูล ทายก่อนว่าถ้าจะแก้กฎของชื่องานต้องแก้ที่ไหน ปิดท้ายด้วยการเลือกระบบในโรงงานที่ทีมจะใช้เป็นโจทย์</td>
-                <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่ง: บันทึกแล็บ L1 และ brief ระบบโรงงาน (ร่าง)<br>
+                <td><span class="lbl">ช่วงเช้า</span>แนะนำรายวิชาและการวัดผล แล้วเริ่มจากคำถามว่าสถาปัตยกรรมต่างจาก requirements และ design ตรงไหน ทีมที่ยังไม่ได้ลงทะเบียนจัดทีม 2–3 คนและลงทะเบียนในช่วงนี้ และทำแบบวัดพื้นฐาน (ไม่คิดคะแนน)</td>
+                <td><span class="lbl">ช่วงบ่าย</span>นำโค้ด Task Board v1 เข้า repo ทีม รันด้วย Docker Compose แล้วตามคำขอ “สร้างงาน” จากหน้าเว็บไปถึงฐานข้อมูล ทายก่อนว่าถ้าจะแก้กฎของชื่องานต้องแก้ที่ไหน ปิดท้ายด้วยการเลือกระบบในโรงงานที่ทีมจะใช้เป็นโจทย์</td>
+                <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่งในวันนี้: ลงทะเบียนทีม และโค้ด v1 ใน repo<br>ส่งก่อนเริ่มวันที่ 2: team charter บันทึกแล็บ L1 และ ARCH-01 (ร่าง)<br>
                   <a href="https://se-rmutl.github.io/engse207/slides/t01-1-course.html">สไลด์แนะนำรายวิชา</a><br>
                   <a href="https://se-rmutl.github.io/engse207/notes/t01.html">เอกสารครั้งที่ 1</a><br>
                   <a href="https://se-rmutl.github.io/engse207/notes/t02.html">เอกสารครั้งที่ 2 (v1)</a><br>
@@ -298,7 +325,7 @@
                 <td><b>วันที่ 2</b><small data-day="1">อาทิตย์</small><span>คุณภาพของระบบและการแบ่งชั้น</span></td>
                 <td><span class="lbl">ช่วงเช้า</span>quality attribute และวิธีเขียน quality scenario ให้วัดได้ ทดลองกับ v1 เช่น หยุดฐานข้อมูล ส่งคำขอที่ช้า และสั่ง <code>down -v</code> แล้วจดตัวเลขที่วัดได้</td>
                 <td><span class="lbl">ช่วงบ่าย</span>Layered และ Modular Monolith ดูผู้สอนแยกโค้ดหนึ่ง flow ก่อน แล้วทีมแยก route, service และ repository เอง ระหว่างนี้ผู้สอนเรียกตรวจรายคน (A1 รอบที่ 1)</td>
-                <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่ง: บันทึกแล็บ L2 และ quality scenario 3 ข้อของระบบโรงงาน<br>
+                <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่งก่อนเริ่มวันที่ 3: บันทึกแล็บ L2 ARCH-01 ฉบับเต็ม (quality scenario 3 ข้อ) และแบบฝึกรายคน<br>
                   <a href="https://se-rmutl.github.io/engse207/slides/t03-1-quality.html">สไลด์คุณภาพและข้อขัดข้อง</a><br>
                   <a href="https://se-rmutl.github.io/engse207/notes/t03.html">เอกสารครั้งที่ 3</a><br>
                   <a href="https://se-rmutl.github.io/engse207/handouts/t03-worksheet.html">ใบงานทดลองคุณภาพ</a></td>
@@ -310,28 +337,28 @@
                 <td><b>วันที่ 3</b><small data-day="2">เสาร์</small><span>แยก tier และเขียนแบบด้วย C4</span></td>
                 <td><span class="lbl">ช่วงเช้า</span>Client–Server และ N-Tier รัน v3 ที่แยกเป็น web, api และ db ลองหยุด api ขณะหน้าเว็บยังเปิดอยู่ และดูว่าทำไม browser จึงบล็อกคำขอข้าม origin (CORS)</td>
                 <td><span class="lbl">ช่วงบ่าย</span>C4 แบบ Context, Container และ Deployment วาดของ Task Board ให้ตรงกับไฟล์จริงก่อน แล้ววาดของระบบโรงงาน ผู้สอนเรียกตรวจรายคน (A1 รอบที่ 2)</td>
-                <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่ง: ARCH-02 แผนภาพ (ร่าง)<br><span class="muted">สื่อเรื่อง N-Tier และ C4 จะเผยแพร่ก่อนวันเรียน</span></td>
+                <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่งก่อนเริ่มวันที่ 4: บันทึกแล็บ L3 และ ARCH-02 แผนภาพ (ร่าง)<br><span class="muted">สื่อเรื่อง N-Tier และ C4 จะเผยแพร่ก่อนวันเรียน</span></td>
               </tr>
               <tr style="--c: var(--p2)">
                 <td><b>วันที่ 4</b><small data-day="3">อาทิตย์</small><span>ตัดสินใจอย่างมีเหตุผล และสอบกลางภาค</span></td>
                 <td><span class="lbl">ช่วงเช้า</span>สอบกลางภาค 90 นาที (เนื้อหาวันที่ 1–3) จากนั้นเรียนวิธีตัดสินใจ ตั้งแต่ drivers ทางเลือก ข้อแลกเปลี่ยน ไปจนถึงการเขียน ADR</td>
                 <td><span class="lbl">ช่วงบ่าย</span>ทีมเขียน ADR 2 เรื่องของระบบโรงงาน แล้วแลกกันตรวจ ทำงานสั้นรายคน 20 นาที (A2 รอบที่ 1) ปิดท้ายด้วยเรื่อง Cloud ผู้สอนสาธิต v4 บน Railway</td>
-                <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่ง: ARCH-03 ADR 2 เรื่อง<br><span class="muted">สื่อเรื่อง ADR และ Cloud จะเผยแพร่ก่อนวันเรียน</span></td>
+                <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่งภายใน 23:59 คืนนี้: ADR-001 ADR-002 และติด tag <code>d4-a5a</code> (เอกสารรอบแรก A5a)<br><span class="muted">สื่อเรื่อง ADR และ Cloud จะเผยแพร่ก่อนวันเรียน</span></td>
               </tr>
-              <tr class="gap"><td colspan="4">ระหว่างสัปดาห์ (5 วัน): งานนำกลับประมาณ 8 ชั่วโมง ส่งก่อนเริ่มวันที่ 5 <a href="#homework">ดูรายการงาน</a></td></tr>
+              <tr class="gap"><td colspan="4">ระหว่างสัปดาห์ (5 วัน มีวันหยุดปีใหม่อยู่ในช่วงนี้): งานนำกลับประมาณ 8 ชั่วโมง ส่งก่อนเริ่มวันที่ 5 <a href="#homework">ดูรายการงาน</a></td></tr>
 
               <tr class="wk"><td colspan="4">สัปดาห์ที่ 3 · ขยายระบบ ประเมิน และนำเสนอ</td></tr>
               <tr style="--c: var(--p3)">
                 <td><b>วันที่ 5</b><small data-day="4">เสาร์</small><span>แยกบริการและเหตุการณ์ คุ้มเมื่อไร</span></td>
                 <td><span class="lbl">ช่วงเช้า</span>การแยกบริการ ความขัดข้องบางส่วน และ timeout ผู้สอนสาธิต v5 ให้ทุกคนทายก่อนว่าถ้าบริการบันทึกกิจกรรมหยุด ยังสร้างงานได้ไหม แล้วคุยสั้น ๆ ว่าข้อมูลควรเก็บที่ไหน</td>
                 <td><span class="lbl">ช่วงบ่าย</span>Event-Driven ผู้สอนสาธิต v6 ส่งเหตุการณ์ <code>task.status.changed</code> ลองหยุดตัวรับและส่งซ้ำ จากนั้นทีมตัดสินใจว่าระบบโรงงานควรคงไว้ แยกบริการ หรือใช้เหตุการณ์</td>
-                <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่ง: ADR เรื่องที่ 3 และโครงสไลด์นำเสนอ<br><span class="muted">สื่อจะเผยแพร่ก่อนวันเรียน</span></td>
+                <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่งภายใน 23:59 คืนนี้: ADR-003<br>เตรียมสไลด์นำเสนอให้เสร็จก่อนวันที่ 6<br><span class="muted">สื่อจะเผยแพร่ก่อนวันเรียน</span></td>
               </tr>
               <tr style="--c: var(--p4)">
                 <td><b>วันที่ 6</b><small data-day="5">อาทิตย์</small><span>ประเมินและนำเสนอ</span></td>
                 <td><span class="lbl">ช่วงเช้า</span>ประเมินแบบจากสถานการณ์ (ATAM แบบย่อ) ดูผู้สอนวัด Task Board ก่อนและหลังปรับหนึ่งจุด แล้วทีมประเมินระบบโรงงาน 2 สถานการณ์ ทำงานสั้นรายคน (A2 รอบที่ 2)</td>
-                <td><span class="lbl">ช่วงบ่าย</span>นำเสนอทีมละ 7 นาที ถามตอบ 3 นาที สอบปลายภาค 75 นาที และเขียนสะท้อนการเรียนรู้</td>
-                <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่ง: ARCH-05 และสไลด์นำเสนอ เล่มรวมส่งภายใน 7 วันหลังวันที่ 6</td>
+                <td><span class="lbl">ช่วงบ่าย</span>นำเสนอทีมละ 10 นาที ถามตอบ 5 นาที สอบปลายภาค 75 นาที และเริ่มเขียนสะท้อนการเรียนรู้</td>
+                <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่งก่อน 13:00: สไลด์นำเสนอ<br>ส่งในวันนี้: ARCH-05<br>เล่มรวม ARCH-06 และ A9 ส่งภายใน <span data-final>7 วันหลังวันที่ 6</span> ติด tag <code>final-submit</code></td>
               </tr>
             </tbody>
           </table>
@@ -346,13 +373,13 @@
         <div class="tw"><table>
           <thead><tr><th>เมื่อไร</th><th>งาน</th><th>ส่งก่อน</th><th style="text-align:right">ชั่วโมง</th></tr></thead>
           <tbody>
-            <tr><td>ก่อนวันที่ 1</td><td>ติดตั้ง Docker และสมัคร GitHub ตาม<a href="#before">รายการก่อนวันแรก</a></td><td>วันที่ 1</td><td class="n">2</td></tr>
-            <tr><td>คืนวันที่ 1</td><td>เติมบันทึกแล็บ L1 ให้ครบ และอ่านตัวอย่าง quality scenario</td><td>วันที่ 2</td><td class="n">1</td></tr>
+            <tr><td>ก่อนวันที่ 1</td><td>ติดตั้ง Docker และสมัคร GitHub ตาม<a href="#before">รายการก่อนวันแรก</a> แล้ว<a href="#register">ลงทะเบียนทีม</a> (ถ้ายังไม่พร้อม ทำในเช้าวันที่ 1)</td><td>วันที่ 1</td><td class="n">2</td></tr>
+            <tr><td>คืนวันที่ 1</td><td>เติมบันทึกแล็บ L1 และ team charter ให้ครบ และอ่านตัวอย่าง quality scenario</td><td>วันที่ 2</td><td class="n">1</td></tr>
             <tr><td>ระหว่างสัปดาห์ที่ 1</td><td>งานทีม: ARCH-01 brief ฉบับเต็มพร้อม quality scenario 3 ข้อ และแยกชั้นใน v2 เพิ่มอีกหนึ่ง flow พร้อมผลตรวจ<br>งานรายคน: แบบฝึกตามคำขอและแก้หนึ่งจุด แล้วอ่านเรื่อง N-Tier และ C4</td><td>วันที่ 3</td><td class="n">8</td></tr>
             <tr><td>คืนวันที่ 3</td><td>ทบทวนก่อนสอบกลางภาคด้วยชุดฝึก</td><td>วันที่ 4</td><td class="n">1.5</td></tr>
             <tr><td>ระหว่างสัปดาห์ที่ 2</td><td>งานทีม: ปรับ ARCH-02 แผนภาพ C4 และ Deployment กับ ARCH-03 ADR 2 เรื่อง ตามคำแนะนำ<br>งานรายคน: อ่านเรื่องการแยกบริการและ Event-Driven แล้วเขียนบันทึกการเรียนรู้</td><td>วันที่ 5</td><td class="n">8</td></tr>
             <tr><td>คืนวันที่ 5</td><td>ทำสไลด์นำเสนอตามแม่แบบ</td><td>วันที่ 6</td><td class="n">2</td></tr>
-            <tr><td>หลังวันที่ 6</td><td>รวมเล่ม Architecture Brief ฉบับส่ง และเขียนสะท้อนการเรียนรู้รายคน</td><td>7 วันหลังวันที่ 6</td><td class="n">4</td></tr>
+            <tr><td>หลังวันที่ 6</td><td>รวมเล่ม Architecture Brief ฉบับส่ง (ติด tag <code>final-submit</code>) และเขียนสะท้อนการเรียนรู้รายคน</td><td data-final>7 วันหลังวันที่ 6</td><td class="n">4</td></tr>
           </tbody>
           <tfoot><tr><td colspan="3">รวม</td><td class="n">26.5</td></tr></tfoot>
         </table></div>
@@ -390,7 +417,7 @@
         <div class="tw"><table>
           <thead><tr><th>รหัส</th><th>งาน</th><th>รายคน/ทีม</th><th>วัน</th><th style="text-align:right">คะแนน</th></tr></thead>
           <tbody>
-            <tr><td><b>A1</b></td><td>ตรวจรายคนในห้อง 2 รอบ: อธิบาย flow แล้วแก้หรือจับคู่หนึ่งจุด</td><td>รายคน</td><td>2 และ 3</td><td class="n">10</td></tr>
+            <tr><td><b>A1</b></td><td>ตรวจรายคนในห้อง 2 รอบ: รอบแรกตามคำขอ แก้ และอธิบาย flow · รอบสองจับคู่ C4 กับระบบ แก้และตรวจผล</td><td>รายคน</td><td>2 และ 3</td><td class="n">10</td></tr>
             <tr><td><b>A2</b></td><td>งานสั้น 2 ครั้ง: เทียบทางเลือก และอ่านผลประเมิน</td><td>รายคน</td><td>4 และ 6</td><td class="n">5</td></tr>
             <tr><td><b>A3</b></td><td>สอบกลางภาค แบบกรณีศึกษา 90 นาที</td><td>รายคน</td><td>4</td><td class="n">20</td></tr>
             <tr><td><b>A4</b></td><td>สอบปลายภาค แบบกรณีศึกษา 75 นาที</td><td>รายคน</td><td>6</td><td class="n">15</td></tr>
@@ -412,10 +439,98 @@
         <ol class="steps">
           <li>ติดตั้ง Docker Desktop ตาม<a href="https://se-rmutl.github.io/engse207/docker.html">คู่มือติดตั้ง (Windows/macOS)</a> แล้วลองสั่ง <code>docker version</code> และ <code>docker run hello-world</code> ให้ผ่าน</li>
           <li>ถ้าเป็นเครื่องของบริษัทที่ติดตั้งโปรแกรมเองไม่ได้ แจ้งผู้สอนก่อน จะได้เตรียมเครื่องในห้องปฏิบัติการให้</li>
-          <li>สมัครหรือเข้าบัญชี GitHub แล้วส่งชื่อผู้ใช้ให้ผู้สอน</li>
+          <li>สมัครหรือเข้าบัญชี GitHub และเตรียม Gmail ส่วนตัวไว้หนึ่งบัญชี (ใช้รับไฟล์สถานะทีม)</li>
           <li>ติดตั้ง Git และ VS Code (หรือ editor ที่ถนัด)</li>
           <li>คิดไว้หนึ่งระบบในงานที่อยากใช้เป็นโจทย์ของทีม</li>
+          <li>รวมทีม 2–3 คนแล้ว<a href="#register">ลงทะเบียนทีม</a> ถ้ายังไม่มีทีม มาจัดทีมในเช้าวันที่ 1 ได้</li>
         </ol>
+      </div>
+    </section>
+
+    <section class="section" id="register" aria-labelledby="register-title">
+      <div class="wrap">
+        <div class="text">
+          <h2 id="register-title">ลงทะเบียนทีม</h2>
+          <p>ลงทะเบียนได้ตั้งแต่วันนี้ และต้องเสร็จภายในวันที่ 1 ทีมละ 2–3 คน ขั้นที่ 1 ทุกคนทำ ขั้นที่ 2–4 ตัวแทนทีมทำคนเดียวแทนทั้งทีม เสร็จแล้วทุกคนในทีมจะได้รหัสทีม เช่น <code>S3-T01</code> ทางอีเมล</p>
+        </div>
+        <ol class="reg">
+          <li>
+            <h3>เตรียมเครื่องและบัญชี <small>ทุกคน</small></h3>
+            <ul>
+              <li>ติดตั้ง Docker แล้วลองสั่ง <code>docker run hello-world</code> ตาม<a href="#before">รายการก่อนวันแรก</a> ถ้าใช้เครื่องบริษัทที่ติดตั้งเองไม่ได้ ให้แจ้งว่า ใช้เครื่องในห้อง</li>
+              <li>บัญชี GitHub และ Gmail ส่วนตัว อีเมลบริษัทและอีเมล @rmutl.ac.th มักเปิดไฟล์ Google ที่แชร์ให้ไม่ได้</li>
+              <li>ส่งข้อมูลของตัวเองให้ตัวแทนทีมตามแบบนี้</li>
+            </ul>
+<pre class="term">รหัสนักศึกษา:
+Gmail:
+GitHub:
+เครื่อง: Windows / Mac ชิป M / Mac Intel / ใช้เครื่องในห้อง
+docker run hello-world: ผ่าน / ยังไม่ผ่าน</pre>
+          </li>
+          <li>
+            <h3>สร้าง repo ของทีมจากแม่แบบ <small>ตัวแทนทีม</small></h3>
+            <ul>
+              <li>ล็อกอิน GitHub แล้วกดปุ่มด้านล่าง (หรือเปิด <code>se-rmutl/engse207-team-template</code> แล้วกด Use this template)</li>
+              <li>ตั้งชื่อ <code>engse207-2569-s3-&lt;ชื่อทีม&gt;</code> ตัวพิมพ์เล็ก ภาษาอังกฤษ ตัวเลข หรือขีด เช่น <code>engse207-2569-s3-linecheck</code> แล้วเลือก <b>Private</b></li>
+              <li>Settings &gt; Collaborators &gt; Add people เพิ่ม <code>tkeatkaew</code> และเพื่อนในทีมทุกคน เพื่อนต้องกดรับคำเชิญในอีเมลของตัวเอง</li>
+              <li>คัดลอกลิงก์ repo จากแถบที่อยู่ของเบราว์เซอร์ เช่น <code>https://github.com/somchai-dev/engse207-2569-s3-linecheck</code></li>
+            </ul>
+            <a class="btn" href="https://github.com/se-rmutl/engse207-team-template/generate" target="_blank" rel="noopener">สร้าง repo จากแม่แบบ</a>
+          </li>
+          <li>
+            <h3>กรอกแบบลงทะเบียนทีม <small>ตัวแทนทีม · ประมาณ 10 นาที</small></h3>
+            <ul>
+              <li>รหัสนักศึกษาของผู้กรอก และติ๊กสมาชิกทุกคน รวมตัวเองด้วย</li>
+              <li>ชื่อทีม ชื่อเดียวกับที่ใช้ในชื่อ repo</li>
+              <li>GitHub, Gmail และเครื่อง ช่องละหลายบรรทัด บรรทัดละคน ขึ้นต้นด้วยรหัสนักศึกษา เช่น <code>68543210000-0 · somchai-dev</code></li>
+              <li>ลิงก์ repo จากขั้นที่ 2 และตอบว่าเพิ่ม <code>tkeatkaew</code> แล้วหรือยัง</li>
+            </ul>
+            <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfW5gDfQcQnBqsoGk8SK_oBmtoHk-8q2GhOKwRrRLM_lGt_cg/viewform" target="_blank" rel="noopener">เปิดแบบลงทะเบียนทีม SEC 3</a>
+          </li>
+          <li>
+            <h3>หลังกดส่ง <small>ตัวแทนทีม</small></h3>
+            <ul>
+              <li>คัดลอกลิงก์ “แก้ไขคำตอบ” ในหน้าหลังส่งเก็บไว้ ใช้เมื่อต้องแก้ข้อมูลทีม ไม่ต้องกรอกใหม่</li>
+              <li>ภายในไม่กี่นาที ทุกคนในทีมได้อีเมลแชร์ไฟล์ “ENGSE207 2/2569 · สถานะทีม S3-Txx” เลข Txx คือรหัสทีม ไฟล์นี้บอกกำหนดส่งและคะแนนทีม</li>
+              <li>แก้ <code>README.md</code> ของ repo บรรทัดแรกเป็น <code># ENGSE207 · S3-T01 · linecheck</code> (ใช้รหัสและชื่อทีมของตัวเอง) เติมตารางข้อมูลทีม และเปลี่ยนลิงก์ “กำหนดส่งของ SEC” กับ “สถานะการส่งของทีม” เป็นลิงก์หน้านี้ แล้ว commit ระบบตรวจว่า README มีรหัสทีม</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="text" style="margin-top:2rem">
+          <h3>แม่แบบใช้ร่วมกับ SEC 1–2</h3>
+          <ul class="steps">
+            <li>ในแม่แบบเขียนเป็นครั้งสอน T01–T15 ให้อ่านเป็นวันที่ 1–6 ของ SEC 3 และข้ามข้อ 6 (ผล T01) ในส่วนเริ่มต้นของ README</li>
+            <li>ตารางบทบาทรายช่วงใน team charter ให้คงคำว่า ช่วง 1–4 ไว้ ช่วง 1 คือวันที่ 1–2 ช่วง 2 คือวันที่ 3–4 ช่วง 3 คือวันที่ 5 ช่วง 4 คือวันที่ 6 ช่อง deploy owner ใส่ – เพราะ SEC 3 ไม่ได้นำระบบขึ้น Cloud เอง</li>
+            <li>บันทึกแล็บตั้งชื่อ <code>docs/labs/d1.md</code> <code>d2.md</code> <code>d3.md</code> ตามวันที่ทำ คัดลอกจาก <code>templates/lab-note.md</code> และคงหัวข้อเดิมไว้</li>
+          </ul>
+        </div>
+
+        <h3 style="margin-top:2rem">ส่งงานโดย push ไฟล์ตาม path เข้า branch main</h3>
+        <p class="muted" style="margin-top:.4rem;max-width:46rem">ระบบอ่าน repo ทุกชั่วโมง แล้วบอกในไฟล์สถานะทีมว่าไฟล์ของแต่ละงานอยู่ถูกที่หรือยัง ชื่อไฟล์ต้องตรงทุกตัวอักษร ระบบไม่ได้ตรวจคุณภาพของเนื้อหา ผู้สอนให้คะแนนแยก</p>
+        <div class="tw"><table class="paths">
+          <thead><tr><th>ไฟล์หรือโฟลเดอร์ใน repo</th><th>งาน</th><th>ส่งก่อน</th></tr></thead>
+          <tbody>
+            <tr><td>README.md</td><td>รหัสทีมบรรทัดแรก</td><td>สิ้นวันที่ 1</td></tr>
+            <tr><td>docker-compose.yml · app/ · db/</td><td>Task Board v1 จาก repo กลาง ยังไม่แก้โค้ด</td><td>สิ้นวันที่ 1</td></tr>
+            <tr><td>docs/team-charter.md</td><td>สมาชิก บทบาท และกติกาทีม</td><td>เริ่มวันที่ 2</td></tr>
+            <tr><td>docs/labs/d1.md · d2.md · d3.md</td><td>บันทึกแล็บ L1–L3 (A6)</td><td>เริ่มวันถัดไป</td></tr>
+            <tr><td>docs/arch-01-context.md</td><td>ARCH-01 ร่าง แล้วเป็นฉบับเต็ม</td><td>วันที่ 2 · วันที่ 3</td></tr>
+            <tr><td>docs/arch-02-diagrams/</td><td>ARCH-02 ไฟล์ .drawio และภาพ</td><td>วันที่ 4 · วันที่ 5</td></tr>
+            <tr><td>docs/arch-03-adr/ADR-001-&lt;เรื่อง&gt;.md ถึง ADR-003</td><td>ARCH-03 ADR 3 เรื่อง</td><td>คืนวันที่ 4 · คืนวันที่ 5</td></tr>
+            <tr><td>docs/presentation/slides.pdf</td><td>สไลด์นำเสนอ (A8)</td><td>13:00 วันที่ 6</td></tr>
+            <tr><td>docs/arch-05-evaluation.md</td><td>ARCH-05 ผลประเมิน (A7)</td><td>สิ้นวันที่ 6</td></tr>
+            <tr><td>docs/arch-06-handover.md</td><td>ARCH-06 สรุปส่งต่อหนึ่งหน้า</td><td data-final>7 วันหลังวันที่ 6</td></tr>
+            <tr><td>individual/A1a-&lt;รหัส&gt;.md · A1b-&lt;รหัส&gt;.md</td><td>จุดตรวจรายคน A1 ทำในห้อง</td><td>วันที่ 2 · วันที่ 3</td></tr>
+            <tr><td>individual/practice-&lt;รหัส&gt;.md</td><td>แบบฝึกรายคน (ไม่คิดคะแนน)</td><td>เริ่มวันที่ 3</td></tr>
+            <tr><td>individual/A2a-&lt;รหัส&gt;.md · A2b-&lt;รหัส&gt;.md</td><td>งานสั้นรายคน A2 ทำในห้อง</td><td>วันที่ 4 · วันที่ 6</td></tr>
+            <tr><td>individual/A9-log-&lt;รหัส&gt;.md</td><td>บันทึกบทบาท แหล่งอ้างอิง และการใช้ AI</td><td>เพิ่มทุกวันเรียน</td></tr>
+            <tr><td>individual/A9-reflection-&lt;รหัส&gt;.md</td><td>สะท้อนการเรียนรู้ (A9)</td><td data-final>7 วันหลังวันที่ 6</td></tr>
+            <tr><td>tag d4-a5a</td><td>เอกสารรอบแรก ARCH-01 ถึง 03 (A5a)</td><td>23:59 วันที่ 4</td></tr>
+            <tr><td>tag final-submit</td><td>เล่มรวม (A5b · A6) ณ commit ที่ติด tag</td><td data-final>7 วันหลังวันที่ 6</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted" style="margin-top:.7rem;font-size:.9rem">ติด tag แล้ว push ขึ้น GitHub ด้วย <code>git tag d4-a5a</code> แล้ว <code>git push origin d4-a5a</code> (ใช้ชื่อ tag ของงานนั้น) · <code>&lt;รหัส&gt;</code> คือรหัสนักศึกษาของเจ้าของไฟล์</p>
       </div>
     </section>
   </main>
@@ -428,22 +543,27 @@
   </footer>
 
   <script>
-    /* วันเรียนจริง: ใส่เป็น YYYY-MM-DD เรียงวันที่ 1–6 เมื่อตารางยืนยันแล้ว */
-    var DATES = ["", "", "", "", "", ""];
+    /* วันเรียน: YYYY-MM-DD เรียงวันที่ 1–6 (ต้องตรงกับแท็บ กำหนดการ ในชีตผู้สอน) · เล่มรวมส่ง 7 วันหลังวันที่ 6 */
+    var DATES = ["2026-12-19", "2026-12-20", "2026-12-26", "2026-12-27", "2027-01-02", "2027-01-03"], FINAL_DAYS = 7;
 
     document.addEventListener("DOMContentLoaded", function () {
       var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
       var $ = function (id) { return document.getElementById(id); };
 
       /* วันเรียน */
-      var TH = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."], hasDate = false;
+      var TH = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."], WD = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."];
+      var day = function (s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+      var thai = function (d, wd) { return (wd ? WD[d.getDay()] + " " : "") + d.getDate() + " " + TH[d.getMonth()] + " " + (d.getFullYear() + 543); };
       Array.prototype.forEach.call(document.querySelectorAll("[data-day]"), function (el) {
-        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(DATES[+el.getAttribute("data-day")] || "");
-        if (!m) return;
-        hasDate = true;
-        el.textContent += " " + (+m[3]) + " " + TH[+m[2] - 1] + " " + (+m[1] + 543);
+        var d = day(DATES[+el.getAttribute("data-day")]);
+        if (d) el.textContent += " " + thai(d);
       });
-      if (hasDate) $("date-note").textContent = "ภาค 2/2569 วันเรียนตามตารางด้านล่าง";
+      var first = day(DATES[0]), last = day(DATES[5]);
+      if (first && last) {
+        var fin = new Date(last.getFullYear(), last.getMonth(), last.getDate() + FINAL_DAYS);
+        Array.prototype.forEach.call(document.querySelectorAll("[data-final]"), function (el) { el.textContent = thai(fin, 1) + " 23:59"; });
+        $("date-note").textContent = "เรียน " + thai(first, 1) + " ถึง " + thai(last, 1) + " ถ้าวันเรียนเปลี่ยน ผู้สอนจะแจ้งในกลุ่มของ SEC และแก้ในหน้านี้";
+      }
 
       /* ภาพระบบ Task Board v1–v6 */
       var U = { b: "Browser", s: "ผู้ใช้กดสร้างงาน", user: 1 }, LOCAL = "Docker Compose บนเครื่อง";
