@@ -548,7 +548,7 @@ docker run hello-world: ผ่าน / ยังไม่ผ่าน</pre>
     /* เปิดสื่อรายวัน: ช่องติ๊ก "เปิดสื่อ" (คอลัมน์ L ตารางคาบเรียน แท็บกำหนดการ ชีต SEC3) อ่านผ่านเว็บแอปของชีต
        SCHEDULE_URL = URL เว็บแอปของชีต SEC3 (ลงท้าย /exec) · ลิงก์ที่ซ่อนได้อยู่ใน <span data-gate="D1"> ของแต่ละวัน
        OPEN = ค่าที่ใช้ก่อนโหลดเสร็จ ตอนยังไม่ใส่ URL หรือโหลดไม่ได้ (ตรงกับชีตตอนตั้งค่า) · ซ่อนแค่ลิงก์ ไฟล์ยังเปิดได้ถ้ารู้ URL */
-    var SCHEDULE_URL = "", OPEN = { D1: true };
+    var SCHEDULE_URL = "https://script.google.com/macros/s/AKfycbxffZtH21obKij4RzFgsZ_c4uWdDffVVzpKdmPekQT1jvPPE1HZUBuysruCFiiUOhTZ/exec", OPEN = { D1: true };
 
     document.addEventListener("DOMContentLoaded", function () {
       var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -581,7 +581,7 @@ docker run hello-world: ผ่าน / ยังไม่ผ่าน</pre>
         fetch(SCHEDULE_URL, { cache: "no-store", credentials: "omit" }).then(function (r) { return r.json(); }).then(function (d) {
           if (!d || !d.ok || !Array.isArray(d.sessions)) return;
           var open = {};
-          d.sessions.forEach(function (x) { open[x.id] = x.open !== false; });
+          d.sessions.forEach(function (x) { open[x.id] = x.open === undefined ? OPEN[x.id] === true : x.open !== false; }); /* สคริปต์รุ่นก่อน 1.8.1 ไม่มี open ใช้ OPEN */
           try { localStorage.setItem(OPEN_KEY, JSON.stringify(open)); } catch (e) { /* โหมดส่วนตัว */ }
           gate(open);
         }).catch(function () { /* ใช้ค่าเดิม */ });
