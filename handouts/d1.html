@@ -344,7 +344,7 @@ curl -s -w "  status %{http_code}\n" http://localhost:3000/api/health     <span 
 <text x="340" y="132" text-anchor="middle" class="s">คำตอบย้อนกลับจากขั้นที่คำขอหยุด · status + body (JSON) · ดูที่ Network และ log</text>
 </svg><figcaption><b>รูปที่ 2</b> เส้นทางของคำขอหนึ่งเส้น ใช้เติมคอลัมน์สุดท้ายของตาราง 3.2 (เทียบรูปลำดับของคำขอในเอกสารหัวข้อ 4.2)</figcaption></figure>
   <div class="q"><b><span>3a</span>E3 อนุมัติแล้วทำไมยังจ่ายของไม่ได้ และคงเหลือของสายพานเปลี่ยนไหม</b><small>อ้างบรรทัดใน server.js ส่วน 5.4 ที่อธิบายได้</small><div class="fill" data-k="q3a" style="--h:76px" contenteditable="true"></div></div>
-  <div class="q"><b><span>3b</span>E4 ได้ status อะไรบ้าง และบอกอะไรเราว่าปัญหาอยู่ฝั่งไหน</b><small>เทียบ <code>/api/health</code> กับคำขอสร้างใบเบิก · ตารางที่ 1.3 ในเอกสาร</small><div class="fill" data-k="q3b" style="--h:76px" contenteditable="true"></div></div>
+  <div class="q"><b><span>3b</span>E4 ได้ status อะไรบ้าง และบอกอะไรเราว่าปัญหาอยู่ฝั่งไหน</b><small>เทียบ <code>/api/health</code> กับคำขอสร้างใบเบิก · ตารางที่ 1.4 ในเอกสาร</small><div class="fill" data-k="q3b" style="--h:76px" contenteditable="true"></div></div>
   <p class="cp"><b>✓ ผ่านหมวด 3 เมื่อ</b> E1–E4 มีคำทายที่เขียนก่อนกด ผลจริงจาก Network กับ log และคอลัมน์หยุดที่ · ตอบจาก ครบทุกข้อ · ฐานข้อมูลกลับมาทำงาน (<code>/api/health</code> ได้ 200)</p>
 </div>
 
@@ -463,7 +463,7 @@ git push -u origin d1-lab</pre></div>
   <div class="row"><b>ระบบที่เลือก และเหตุผล</b><div class="fill" data-k="sys" style="--h:52px" contenteditable="true" data-ph="ชื่อระบบจำลอง · เพราะ …"></div></div>
 
   <h3 class="st" id="s-7-2"><span class="no">7.2</span>ARCH-01 ข้อ 1 · ระบบนี้คืออะไร<span class="who">เจ้าของเอกสาร ARCH</span></h3>
-  <details class="key"><summary>ดูตัวอย่าง ARCH-01 ข้อ 1–2 จากระบบเบิกอะไหล่ (ตารางที่ 1.6 ในเอกสาร)</summary>
+  <details class="key"><summary>ดูตัวอย่าง ARCH-01 ข้อ 1–2 จากระบบเบิกอะไหล่ (ตารางที่ 1.7 ในเอกสาร)</summary>
   <p><b>1. ระบบนี้คืออะไร</b> ระบบเบิกอะไหล่ของฝ่ายซ่อมบำรุง ในโรงงานประกอบแผงวงจรที่มีสี่ไลน์ผลิต ช่างสร้างใบเบิกอะไหล่ที่ต้องใช้กับเครื่องจักร หัวหน้ากะอนุมัติ แล้วสโตร์จ่ายของพร้อมตัดยอดคงเหลือในคลัง ใช้แทนใบเบิกกระดาษ ซึ่งตามไม่ได้ว่าใบไหนค้างอยู่ที่ใคร และยอดในคลังมักไม่ตรงกับของจริง</p>
   <p><b>2. ผู้ใช้และงานหลัก</b></p>
   <table>
