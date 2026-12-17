@@ -803,13 +803,12 @@ table.tb.sm{font-size:1.08rem}
    <div class="col" data-s="1"><span class="k">ส่วนที่ 2 · ก่อนแล็บ</span><h3>รู้จักระบบที่จะรัน</h3>
     <p class="li"><b>3</b>ระบบเบิกอะไหล่ v1</p>
     <p class="li"><b>4</b>อ่านระบบจากคำขอ</p>
-    <p class="li"><b>5</b>cohesion และ coupling</p>
     <p class="li"><b>6</b>Docker Compose</p>
    </div>
    <div class="col lab" data-s="2"><span class="k">แล็บ</span><h3>นำ v1 เข้า repo ทีมแล้วรัน</h3>
     <p class="li">ทายก่อน แล้วดูผลจริง</p>
     <p class="li">ตามคำขอสร้างใบเบิก</p>
-    <p class="li">วัด cohesion และ coupling ของ v1</p>
+    <p class="li">วัดและลองแก้กฎใน v1 แล้วฟัง <b>5</b> cohesion และ coupling</p>
    </div>
    <div class="col" data-s="3"><span class="k">ส่วนที่ 3 · ระบบของทีม</span><h3>เริ่มเอกสารของทีม</h3>
     <p class="li"><b>7</b>จากแล็บสู่ระบบโรงงานของทีม</p>
@@ -1231,7 +1230,7 @@ table.tb.sm{font-size:1.08rem}
    </div>
    <div class="col" data-s="1"><span class="k" style="color:var(--hot)">จุดที่ควรสังเกต · ใช้ในวันที่ 2</span>
     <div class="rows">
-     <div class="row"><span class="n">1</span><div><b>กฎจำนวนเบิกเขียนซ้ำสองที่</b><span>ตอนสร้าง และตอนแก้จำนวน ถ้ากฎเปลี่ยนต้องจำให้ได้ว่าแก้ครบหรือยัง</span></div></div>
+     <div class="row"><span class="n">1</span><div><b>กฎจำนวนเบิกต้องตรวจทั้งตอนสร้างและตอนแก้จำนวน</b><span>ถ้ากฎเปลี่ยน ต้องหาให้ครบว่าโค้ดตรวจไว้กี่ที่ · เรานับและลองแก้กันในแล็บ</span></div></div>
      <div class="row" data-s="2"><span class="n">2</span><div><b>รายงานหนักใช้ process เดียวกับทุกคำขอ</b><span>ระหว่างคำนวณ คนอื่นต้องรอ</span></div></div>
      <div class="row" data-s="3"><span class="n">3</span><div><b>ฐานข้อมูลหยุด ทุกฟังก์ชันหยุดตาม</b><span>เพราะทุกอย่างพึ่งฐานข้อมูลตัวเดียว</span></div></div>
     </div>
@@ -1395,7 +1394,7 @@ table.tb.sm{font-size:1.08rem}
   <div class="rows">
    <div class="row" data-s="1"><span class="n">1</span><div><b>ทายก่อน</b><span>จดคำทายลงบันทึกแล็บ <code>docs/labs/d1.md</code> ว่าไฟล์ ส่วน และจำนวนที่</span></div></div>
    <div class="row" data-s="2"><span class="n">2</span><div><b>ตรวจคำทายด้วยคำสั่งค้นหา</b><span><code>grep -n "qty" app/server.js</code> แล้วเทียบกับที่ทายไว้</span></div></div>
-   <div class="row" data-s="3"><span class="n">3</span><div><b>ลองแก้ใน branch ทิ้ง แล้วคืนค่า</b><span>main ต้องตรงกับต้นฉบับ v1 จึงไม่ commit · เรื่องที่ 5 อธิบายว่าทำไมแก้ที่เดียวไม่พอ</span></div></div>
+   <div class="row" data-s="3"><span class="n">3</span><div><b>ลองแก้ใน branch ทิ้ง แล้วคืนค่า</b><span>main ต้องตรงกับต้นฉบับ v1 จึงไม่ commit · หลังทดลอง เรื่องที่ 5 อธิบายตัวเลขที่ทีมได้</span></div></div>
   </div>
  </div>
 </section>
@@ -1427,14 +1426,128 @@ table.tb.sm{font-size:1.08rem}
 </div>
  </div>
 </section>
+
+<!-- ===================================================== เรื่องที่ 6 หน้าคั่น -->
+<section class="slide dv" id="d6" data-topic="6" data-section="Docker Compose" data-title="หน้าเปิดเรื่องที่ 6">
+ <div class="slide-inner">
+  <div class="dvk">เรื่องที่ <b>6</b></div>
+  <h2 class="dvt">Docker Compose เท่าที่ใช้วันนี้</h2>
+  <p class="dvq">ทำไมคำสั่งเดียวจึงเปิดทั้งแอปและฐานข้อมูลบนเครื่องของทุกคนได้เหมือนกัน</p>
+  <div class="dvgoal"><span>จบเรื่องนี้ ทำได้</span><b>อ่านไฟล์ Compose ของ v1 ได้ และใช้คำสั่งเปิด ปิด ดู log และล้างข้อมูลได้</b><i>CLO4</i></div>
+  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="done"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class="done"><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class=""><i>5</i><span>cohesion และ coupling</span></li><li class="cur"><i>6</i><span>Docker Compose</span></li><li class=""><i>7</i><span>ระบบโรงงานของทีม</span></li></ol>
+ </div>
+</section>
+
+<!-- ===================================================== 5.1 ทำไมใช้ Docker -->
+<section class="slide" id="why" data-topic="6" data-section="Docker Compose" data-title="ทำไมใช้ Docker">
+ <div class="slide-inner">
+  <div class="ttag"><i>6</i>Docker Compose</div>
+  <header>
+   <p class="eyebrow">6.1 ทำไมใช้ Docker</p>
+   <h2 class="title">Windows หรือ macOS ก็ได้ Node.js และ PostgreSQL รุ่นเดียวกัน</h2>
+  </header>
+  <div class="cols" style="--n:3;align-self:start">
+   <div class="col"><span class="k">ปัญหา</span><h3>ติดตั้งเองทุกเครื่อง</h3>
+    <p class="li">แต่ละเครื่องได้รุ่นและค่าตั้งต่างกัน</p>
+    <p class="li">“เครื่องผมรันได้” แต่เครื่องเพื่อนรันไม่ได้</p>
+   </div>
+   <div class="col" data-s="1"><span class="k">Docker</span><h3>รันใน container</h3>
+    <p class="li">แต่ละโปรแกรมรันใน container ที่สร้างจาก image เดียวกันทุกเครื่อง</p>
+    <p class="li">ไม่ต้องติดตั้ง Node.js หรือ PostgreSQL ลงเครื่องเอง</p>
+   </div>
+   <div class="col" data-s="2"><span class="k">Docker Compose</span><h3>หลาย container ในคำสั่งเดียว</h3>
+    <p class="li">อ่านไฟล์ <code>docker-compose.yml</code></p>
+    <p class="li">เปิดทุก container พร้อมกันด้วยค่าที่เขียนไว้ในไฟล์</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================================================== 5.2 ไฟล์ Compose ของ v1 -->
+<section class="slide" id="compose" data-topic="6" data-section="Docker Compose" data-title="อ่านไฟล์ Compose ของ v1">
+ <div class="slide-inner">
+  <div class="ttag"><i>6</i>Docker Compose</div>
+  <header>
+   <p class="eyebrow">6.2 อ่านไฟล์ Compose ของ v1</p>
+   <h2 class="title">สอง service คุยกันด้วยชื่อ และเก็บข้อมูลไว้ใน volume</h2>
+  </header>
+  <figure class="fig">
+   <svg viewBox="0 0 1200 350" id="composeFig" role="img" aria-label="ไฟล์ Compose ของ v1 มีสอง service app สร้างจากโฟลเดอร์ app เปิด port 3000 ให้เบราว์เซอร์ db ใช้ image postgres 16 เปิด port 5433 ฝั่งเครื่องเรา แอปเรียกฐานข้อมูลด้วยชื่อ db ข้อมูลอยู่ใน volume pgdata"></svg>
+  </figure>
+  <p class="take" data-s="4">container ไม่จำเป็นต้องตรงกับกล่องในแผนภาพสถาปัตยกรรมหนึ่งต่อหนึ่ง เราจะกลับมาเรื่องนี้ในวันที่ 3 ตอนวาดแผนภาพ <b>C4</b></p>
+ </div>
+</section>
+
+<!-- ===================================================== 5.3 คำสั่ง -->
+<section class="slide" id="cmd" data-topic="6" data-section="Docker Compose" data-title="คำสั่งที่ใช้ในห้อง">
+ <div class="slide-inner">
+  <div class="ttag"><i>6</i>Docker Compose</div>
+  <header>
+   <p class="eyebrow">6.3 คำสั่งที่ใช้ในห้อง · พิมพ์ที่โฟลเดอร์ราก repo ทีม · ฉบับเต็มอยู่ใน RUN.md</p>
+   <h2 class="title">วันนี้ใช้แค่หกคำสั่ง</h2>
+  </header>
+  <table class="tb">
+   <thead><tr><th>คำสั่ง</th><th>ใช้เมื่อ</th></tr></thead>
+   <tbody>
+    <tr><th><code>docker compose up -d --build</code></th><td>เปิดระบบครั้งแรก หรือหลังแก้ Dockerfile และ package.json</td></tr>
+    <tr><th><code>docker compose ps</code></th><td>ดูว่า container ใดทำงาน และเปิด port อะไร</td></tr>
+    <tr data-s="1"><th><code>docker compose logs -f app</code></th><td>ดู log ของแอปแบบสด คู่กับแท็บ Network</td></tr>
+    <tr data-s="1"><th><code>docker compose stop db</code> · <code>start db</code></th><td>ทดลองว่าระบบตอบอย่างไรเมื่อฐานข้อมูลหยุด</td></tr>
+    <tr data-s="2"><th><code>docker compose down</code></th><td>ปิดระบบ ข้อมูลยังอยู่ใน volume</td></tr>
+    <tr data-s="2"><th><code>docker compose down -v</code></th><td>ปิดระบบและ<b style="color:var(--danger)">ล้างข้อมูล</b> กลับเป็นข้อมูลตั้งต้น</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<!-- ===================================================== คำถามท้ายเรื่องที่ 6 -->
+<section class="slide" id="q6" data-topic="6" data-section="Docker Compose" data-title="คำถามท้ายเรื่องที่ 6">
+ <div class="slide-inner">
+  <div class="ttag"><i>6</i>Docker Compose</div>
+  <header>
+   <p class="eyebrow">คำถามท้ายเรื่องที่ 6 · คิดคำตอบก่อน แล้วดูแนวคำตอบ</p>
+   <h2 class="title">ลองตอบสองข้อนี้</h2>
+  </header>
+  <div class="qz">
+ <div class="qi" data-h="2">
+  <span class="qno">ข้อ 1 จาก 2</span>
+  <p class="qs">ทำไมแอปเชื่อมฐานข้อมูลด้วยชื่อ db แทน localhost</p>
+  <p class="qa" data-s="1"><b>แอปกับฐานข้อมูลอยู่คนละ container</b>สำหรับ container ของแอป localhost คือตัวมันเอง Compose ให้ใช้ชื่อ service เป็นชื่อเครื่องในเครือข่ายเดียวกัน</p>
+ </div>
+ <div class="qi" data-s="2">
+  <span class="qno">ข้อ 2 จาก 2</span>
+  <p class="qs long">สั่ง docker compose down แล้ว up ใหม่ ใบเบิกที่สร้างไว้ยังอยู่ไหม และถ้าใช้ down -v ล่ะ</p>
+  <p class="qa" data-s="3"><b>down แล้ว up ยังอยู่ ส่วน down -v ไม่อยู่</b>ข้อมูลอยู่ใน volume ซึ่ง down ไม่ลบ แต่ down -v ลบ volume ด้วย เมื่อ up ใหม่จึงได้ข้อมูลตั้งต้น</p>
+ </div>
+</div>
+ </div>
+</section>
+
 <!-- ===================================================== เรื่องที่ 5 หน้าคั่น -->
 <section class="slide dv" id="d5" data-topic="5" data-section="cohesion และ coupling" data-title="หน้าเปิดเรื่องที่ 5">
  <div class="slide-inner">
   <div class="dvk">เรื่องที่ <b>5</b></div>
   <h2 class="dvt">หลักในการแบ่งระบบ: cohesion และ coupling</h2>
-  <p class="dvq">อะไรเป็นตัวกำหนดว่าการเปลี่ยนหนึ่งเรื่องต้องแก้กี่ที่ และเราใช้คำตอบนั้นเลือกสถาปัตยกรรมอย่างไร</p>
+  <p class="dvq">ทีมเพิ่งเห็นว่าแก้กฎที่เดียวแล้วกฎหลุด อะไรเป็นตัวกำหนดว่าการเปลี่ยนหนึ่งเรื่องต้องแก้กี่ที่ และเราใช้คำตอบนั้นเลือกสถาปัตยกรรมอย่างไร</p>
   <div class="dvgoal"><span>จบเรื่องนี้ ทำได้</span><b>บอกความหมายของ cohesion และ coupling ชี้ตัวอย่างใน v1 และ v2 และใช้สองหลักนี้อธิบายการเลือกสถาปัตยกรรม</b><i>CLO1</i></div>
-  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="done"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class="done"><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class="cur"><i>5</i><span>cohesion และ coupling</span></li><li class=""><i>6</i><span>Docker Compose</span></li><li class=""><i>7</i><span>ระบบโรงงานของทีม</span></li></ol>
+  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="done"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class="done"><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class="cur"><i>5</i><span>cohesion และ coupling</span></li><li class="done"><i>6</i><span>Docker Compose</span></li><li class=""><i>7</i><span>ระบบโรงงานของทีม</span></li></ol>
+ </div>
+</section>
+
+<!-- ===================================================== ทบทวนผลทดลอง -->
+<section class="slide" id="cclab" data-topic="5" data-section="cohesion และ coupling" data-title="ตัวเลขที่ทีมเพิ่งได้">
+ <div class="slide-inner">
+  <div class="ttag"><i>5</i>cohesion และ coupling</div>
+  <header>
+   <p class="eyebrow">ทบทวนสิ่งที่ทีมเพิ่งทำ · ใบงานหมวด 5 ขั้น 5.1–5.7</p>
+   <h2 class="title">ตัวเลขที่ทีมเพิ่งได้ คือหลักฐานของเรื่องนี้</h2>
+  </header>
+  <div class="rows">
+   <div class="row"><span class="n">1</span><div><b>นับ</b><span>กฎจำนวนอยู่กี่ที่ · server.js ทำกี่เรื่อง · กี่ส่วนแตะ <code>stock</code> หรือ <code>part_name</code></span></div></div>
+   <div class="row" data-s="1"><span class="n">2</span><div><b>ลองแก้กฎเฉพาะส่วน 5.2 ใน branch ทิ้ง</b><span>T1 สร้าง 30 กับ T2 สร้าง 10 แล้วแก้เป็น 30 ได้ status อะไร ต่างกันไหม</span></div></div>
+   <div class="row" data-s="2"><span class="n">3</span><div><b>คืนค่าแล้ว</b><span><code>git restore app/server.js</code> · <code>git switch main</code> · <code>git branch -D try-rule</code> · <code>git status</code> สะอาด</span></div></div>
+   <div class="row" data-s="3"><span class="n">4</span><div><b>หลังเรื่องนี้ เติมขั้น 5.8</b><span>บัตรวัด v1 และคำตอบ 5c · วันที่ 2 วัดซ้ำด้วยคำถามชุดเดียวกันบน v2</span></div></div>
+  </div>
  </div>
 </section>
 
@@ -1569,23 +1682,6 @@ table.tb.sm{font-size:1.08rem}
  </div>
 </section>
 
-<!-- ===================================================== ในแล็บ -->
-<section class="slide" id="cclab" data-topic="5" data-section="cohesion และ coupling" data-title="ในแล็บ วัด v1">
- <div class="slide-inner">
-  <div class="ttag"><i>5</i>cohesion และ coupling</div>
-  <header>
-   <p class="eyebrow">ในแล็บ · ใบงานวันที่ 1 หมวด 5</p>
-   <h2 class="title">วัด cohesion และ coupling ของ v1 ด้วยตัวเลข</h2>
-  </header>
-  <div class="rows">
-   <div class="row"><span class="n">1</span><div><b>นับ</b><span>server.js ทำกี่เรื่อง · กฎจำนวนอยู่กี่ที่ · กี่ส่วนแตะ <code>stock</code> หรือ <code>part_name</code></span></div></div>
-   <div class="row" data-s="1"><span class="n">2</span><div><b>ลองแก้ใน branch ทิ้ง</b><span><code>git switch -c try-rule</code> แก้กฎเฉพาะ 5.2 เป็น 1–20 แล้วลองสร้าง 30 และแก้เป็น 30</span></div></div>
-   <div class="row" data-s="2"><span class="n">3</span><div><b>คืนค่า ไม่ commit</b><span><code>git restore app</code> · <code>git switch main</code> · <code>git branch -D try-rule</code> · <code>git status</code> ต้องสะอาด</span></div></div>
-   <div class="row" data-s="3"><span class="n">4</span><div><b>เก็บบัตรวัด v1</b><span>วันที่ 2 วัดซ้ำด้วยคำถามชุดเดียวกันบน v2 แล้วเทียบตัวเลข</span></div></div>
-  </div>
- </div>
-</section>
-
 <!-- ===================================================== คำถามท้ายเรื่องที่ 5 -->
 <section class="slide" id="q5" data-topic="5" data-section="cohesion และ coupling" data-title="คำถามท้ายเรื่องที่ 5">
  <div class="slide-inner">
@@ -1609,103 +1705,6 @@ table.tb.sm{font-size:1.08rem}
   <span class="qno">ข้อ 3 จาก 3</span>
   <p class="qs long">requisition.service เรียก part.service อยู่แล้ว ถ้าให้ part.service เรียก requisition.service กลับเพื่อนับใบเบิกค้าง ผิดหลักข้อใด</p>
   <p class="qa" data-s="5"><b>ผิดหลักไม่เรียกกันไปมา</b>สองโมดูลจะพึ่งกันและกัน แก้หรือแยกตัวใดตัวหนึ่งไม่ได้ ให้ย้ายงานนับไปไว้ในโมดูลที่สาม เช่น โมดูลรายงาน</p>
- </div>
-</div>
- </div>
-</section>
-
-
-<!-- ===================================================== เรื่องที่ 6 หน้าคั่น -->
-<section class="slide dv" id="d6" data-topic="6" data-section="Docker Compose" data-title="หน้าเปิดเรื่องที่ 6">
- <div class="slide-inner">
-  <div class="dvk">เรื่องที่ <b>6</b></div>
-  <h2 class="dvt">Docker Compose เท่าที่ใช้วันนี้</h2>
-  <p class="dvq">ทำไมคำสั่งเดียวจึงเปิดทั้งแอปและฐานข้อมูลบนเครื่องของทุกคนได้เหมือนกัน</p>
-  <div class="dvgoal"><span>จบเรื่องนี้ ทำได้</span><b>อ่านไฟล์ Compose ของ v1 ได้ และใช้คำสั่งเปิด ปิด ดู log และล้างข้อมูลได้</b><i>CLO4</i></div>
-  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="done"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class="done"><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class="done"><i>5</i><span>cohesion และ coupling</span></li><li class="cur"><i>6</i><span>Docker Compose</span></li><li class=""><i>7</i><span>ระบบโรงงานของทีม</span></li></ol>
- </div>
-</section>
-
-<!-- ===================================================== 5.1 ทำไมใช้ Docker -->
-<section class="slide" id="why" data-topic="6" data-section="Docker Compose" data-title="ทำไมใช้ Docker">
- <div class="slide-inner">
-  <div class="ttag"><i>6</i>Docker Compose</div>
-  <header>
-   <p class="eyebrow">6.1 ทำไมใช้ Docker</p>
-   <h2 class="title">Windows หรือ macOS ก็ได้ Node.js และ PostgreSQL รุ่นเดียวกัน</h2>
-  </header>
-  <div class="cols" style="--n:3;align-self:start">
-   <div class="col"><span class="k">ปัญหา</span><h3>ติดตั้งเองทุกเครื่อง</h3>
-    <p class="li">แต่ละเครื่องได้รุ่นและค่าตั้งต่างกัน</p>
-    <p class="li">“เครื่องผมรันได้” แต่เครื่องเพื่อนรันไม่ได้</p>
-   </div>
-   <div class="col" data-s="1"><span class="k">Docker</span><h3>รันใน container</h3>
-    <p class="li">แต่ละโปรแกรมรันใน container ที่สร้างจาก image เดียวกันทุกเครื่อง</p>
-    <p class="li">ไม่ต้องติดตั้ง Node.js หรือ PostgreSQL ลงเครื่องเอง</p>
-   </div>
-   <div class="col" data-s="2"><span class="k">Docker Compose</span><h3>หลาย container ในคำสั่งเดียว</h3>
-    <p class="li">อ่านไฟล์ <code>docker-compose.yml</code></p>
-    <p class="li">เปิดทุก container พร้อมกันด้วยค่าที่เขียนไว้ในไฟล์</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- ===================================================== 5.2 ไฟล์ Compose ของ v1 -->
-<section class="slide" id="compose" data-topic="6" data-section="Docker Compose" data-title="อ่านไฟล์ Compose ของ v1">
- <div class="slide-inner">
-  <div class="ttag"><i>6</i>Docker Compose</div>
-  <header>
-   <p class="eyebrow">6.2 อ่านไฟล์ Compose ของ v1</p>
-   <h2 class="title">สอง service คุยกันด้วยชื่อ และเก็บข้อมูลไว้ใน volume</h2>
-  </header>
-  <figure class="fig">
-   <svg viewBox="0 0 1200 350" id="composeFig" role="img" aria-label="ไฟล์ Compose ของ v1 มีสอง service app สร้างจากโฟลเดอร์ app เปิด port 3000 ให้เบราว์เซอร์ db ใช้ image postgres 16 เปิด port 5433 ฝั่งเครื่องเรา แอปเรียกฐานข้อมูลด้วยชื่อ db ข้อมูลอยู่ใน volume pgdata"></svg>
-  </figure>
-  <p class="take" data-s="4">container ไม่จำเป็นต้องตรงกับกล่องในแผนภาพสถาปัตยกรรมหนึ่งต่อหนึ่ง เราจะกลับมาเรื่องนี้ในวันที่ 3 ตอนวาดแผนภาพ <b>C4</b></p>
- </div>
-</section>
-
-<!-- ===================================================== 5.3 คำสั่ง -->
-<section class="slide" id="cmd" data-topic="6" data-section="Docker Compose" data-title="คำสั่งที่ใช้ในห้อง">
- <div class="slide-inner">
-  <div class="ttag"><i>6</i>Docker Compose</div>
-  <header>
-   <p class="eyebrow">6.3 คำสั่งที่ใช้ในห้อง · พิมพ์ที่โฟลเดอร์ราก repo ทีม · ฉบับเต็มอยู่ใน RUN.md</p>
-   <h2 class="title">วันนี้ใช้แค่หกคำสั่ง</h2>
-  </header>
-  <table class="tb">
-   <thead><tr><th>คำสั่ง</th><th>ใช้เมื่อ</th></tr></thead>
-   <tbody>
-    <tr><th><code>docker compose up -d --build</code></th><td>เปิดระบบครั้งแรก หรือหลังแก้ Dockerfile และ package.json</td></tr>
-    <tr><th><code>docker compose ps</code></th><td>ดูว่า container ใดทำงาน และเปิด port อะไร</td></tr>
-    <tr data-s="1"><th><code>docker compose logs -f app</code></th><td>ดู log ของแอปแบบสด คู่กับแท็บ Network</td></tr>
-    <tr data-s="1"><th><code>docker compose stop db</code> · <code>start db</code></th><td>ทดลองว่าระบบตอบอย่างไรเมื่อฐานข้อมูลหยุด</td></tr>
-    <tr data-s="2"><th><code>docker compose down</code></th><td>ปิดระบบ ข้อมูลยังอยู่ใน volume</td></tr>
-    <tr data-s="2"><th><code>docker compose down -v</code></th><td>ปิดระบบและ<b style="color:var(--danger)">ล้างข้อมูล</b> กลับเป็นข้อมูลตั้งต้น</td></tr>
-   </tbody>
-  </table>
- </div>
-</section>
-
-<!-- ===================================================== คำถามท้ายเรื่องที่ 6 -->
-<section class="slide" id="q6" data-topic="6" data-section="Docker Compose" data-title="คำถามท้ายเรื่องที่ 6">
- <div class="slide-inner">
-  <div class="ttag"><i>6</i>Docker Compose</div>
-  <header>
-   <p class="eyebrow">คำถามท้ายเรื่องที่ 6 · คิดคำตอบก่อน แล้วดูแนวคำตอบ</p>
-   <h2 class="title">ลองตอบสองข้อนี้</h2>
-  </header>
-  <div class="qz">
- <div class="qi" data-h="2">
-  <span class="qno">ข้อ 1 จาก 2</span>
-  <p class="qs">ทำไมแอปเชื่อมฐานข้อมูลด้วยชื่อ db แทน localhost</p>
-  <p class="qa" data-s="1"><b>แอปกับฐานข้อมูลอยู่คนละ container</b>สำหรับ container ของแอป localhost คือตัวมันเอง Compose ให้ใช้ชื่อ service เป็นชื่อเครื่องในเครือข่ายเดียวกัน</p>
- </div>
- <div class="qi" data-s="2">
-  <span class="qno">ข้อ 2 จาก 2</span>
-  <p class="qs long">สั่ง docker compose down แล้ว up ใหม่ ใบเบิกที่สร้างไว้ยังอยู่ไหม และถ้าใช้ down -v ล่ะ</p>
-  <p class="qa" data-s="3"><b>down แล้ว up ยังอยู่ ส่วน down -v ไม่อยู่</b>ข้อมูลอยู่ใน volume ซึ่ง down ไม่ลบ แต่ down -v ลบ volume ด้วย เมื่อ up ใหม่จึงได้ข้อมูลตั้งต้น</p>
  </div>
 </div>
  </div>
@@ -1861,11 +1860,12 @@ table.tb.sm{font-size:1.08rem}
  <div class="slide-inner">
   <header>
    <p class="eyebrow">งานของวันที่ 1 · กำหนดส่งเต็มอยู่ที่หน้าวิชา</p>
-   <h2 class="title">ส่งในห้องสองชิ้น ที่เหลือสั้นพอทำก่อนเริ่มวันที่ 2</h2>
+   <h2 class="title">ส่งในห้องสามชิ้น ที่เหลือสั้นพอทำก่อนเริ่มวันที่ 2</h2>
   </header>
   <table class="tb sm">
    <thead><tr><th>ส่ง</th><th>งาน</th><th>ที่ส่งใน repo ทีม</th><th>เวลาโดยประมาณ</th></tr></thead>
    <tbody>
+    <tr><th>ภายในวันที่ 1</th><td>สร้าง repo ทีมเป็น private และเพิ่ม tkeatkaew (D01)</td><td>repo ทีมบน GitHub</td><td>ช่วงเช้า</td></tr>
     <tr><th>ภายในวันที่ 1</th><td>ลงทะเบียนทีม และใส่รหัสทีมใน README (REG)</td><td><code>README.md</code></td><td>ในห้อง</td></tr>
     <tr><th>ภายในวันที่ 1</th><td>นำระบบเบิกอะไหล่ v1 เข้า repo แล้วรัน (P01)</td><td><code>docker-compose.yml</code> <code>app/</code> <code>db/</code></td><td>ในห้อง</td></tr>
     <tr data-s="1"><th>ก่อนเริ่มวันที่ 2</th><td>team charter (D02)</td><td><code>docs/team-charter.md</code></td><td>20 นาที</td></tr>
@@ -1883,15 +1883,16 @@ table.tb.sm{font-size:1.08rem}
  <div class="slide-inner">
   <header>
    <p class="eyebrow">สรุปสิ่งที่ได้จากวันที่ 1</p>
-   <h2 class="title">หกเรื่อง หกประโยค</h2>
+   <h2 class="title">เจ็ดเรื่อง เจ็ดประโยค</h2>
   </header>
   <div class="sum">
    <p data-s="1"><i>1</i><span>เราฝึกสองสนามคู่กัน ระบบเบิกอะไหล่ไว้<b>ทดลองให้เห็นผล</b> ระบบโรงงานของทีมไว้เขียนเอกสารและตัดสินใจ</span></p>
    <p data-s="2"><i>2</i><span>สถาปัตยกรรมซอฟต์แวร์คือโครงสร้างระดับใหญ่ของระบบ ที่มาพร้อม<b>การตัดสินใจและเหตุผล</b> และถูกผลักด้วยคุณภาพที่ต้องแลกกัน</span></p>
    <p data-s="3"><i>3</i><span>v1 เป็น Monolith ดูแลง่ายและแก้หลายตารางในรายการเดียวได้ แต่<b>กฎเขียนซ้ำ งานหนักทำให้ทุกคนรอ</b> และทุกอย่างพึ่งฐานข้อมูลตัวเดียว</span></p>
    <p data-s="4"><i>4</i><span>การตามคำขอหนึ่งครั้งทำให้เห็นสามชิ้นทำงานต่อกัน และ <b>status code</b> บอกได้ว่าปัญหาอยู่ฝั่งใด</span></p>
-   <p data-s="5"><i>5</i><span>Docker Compose เปิดระบบเดียวกันได้ทุกเครื่องด้วยคำสั่งเดียว ข้อมูลอยู่ใน volume จนกว่าจะสั่ง <b>down -v</b></span></p>
-   <p data-s="6"><i>6</i><span>ระบบโจทย์ของทีมต้องเป็นระบบที่รู้จักงานดี ไม่ใช่ระบบเบิกอะไหล่ และเขียนเป็น<b>ระบบจำลอง</b> วันที่ 2 เราจะเขียนคุณภาพให้วัดได้ แล้วแบ่งโค้ดเป็นชั้น</span></p>
+   <p data-s="5"><i>5</i><span>แก้กฎที่เดียวแล้วกฎหลุด เพราะ <b>cohesion ต่ำและ coupling สูง</b> สองหลักนี้คือเกณฑ์ที่ใช้เทียบสถาปัตยกรรมทุกรุ่น</span></p>
+   <p data-s="6"><i>6</i><span>Docker Compose เปิดระบบเดียวกันได้ทุกเครื่องด้วยคำสั่งเดียว ข้อมูลอยู่ใน volume จนกว่าจะสั่ง <b>down -v</b></span></p>
+   <p data-s="7"><i>7</i><span>ระบบโจทย์ของทีมต้องเป็นระบบที่รู้จักงานดี ไม่ใช่ระบบเบิกอะไหล่ และเขียนเป็น<b>ระบบจำลอง</b> วันที่ 2 เราจะเขียนคุณภาพให้วัดได้ แบ่งโค้ดเป็นชั้น แล้ววัดบัตรเดิมบน v2</span></p>
   </div>
  </div>
 </section>
