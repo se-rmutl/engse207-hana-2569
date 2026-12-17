@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ENGSE207 SEC 3 วันที่ 1 · มองระบบเป็นสถาปัตยกรรม</title>
-<meta name="description" content="ENGSE207 SEC 3 วันที่ 1: วิชานี้ใน 6 วัน สถาปัตยกรรมซอฟต์แวร์คืออะไร ระบบเบิกอะไหล่ v1 Monolith อ่านระบบจากคำขอหนึ่งครั้ง Docker Compose และการเลือกระบบโรงงานของทีม">
+<meta name="description" content="ENGSE207 SEC 3 วันที่ 1: วิชานี้ใน 6 วัน สถาปัตยกรรมซอฟต์แวร์คืออะไร ระบบเบิกอะไหล่ v1 Monolith อ่านระบบจากคำขอหนึ่งครั้ง หลัก cohesion และ coupling Docker Compose และการเลือกระบบโรงงานของทีม">
 <link rel="icon" href="../../assets/se-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -730,6 +730,8 @@ table.tb.sm{font-size:1.08rem}
 /* คำถามใหญ่กลางหน้า */
 .bigq{font:700 calc(1.6rem + 1vw)/1.35 var(--font-display);text-wrap:balance;margin:.2rem 0 .6rem;max-width:30ch}
 .bigq b{color:var(--accent)}
+.dvmap{grid-template-columns:repeat(7,minmax(0,1fr))}
+.dvmap li{align-items:flex-start;font-size:.85rem}
 @media (max-width:1000px){.shot,.map2{grid-template-columns:1fr}.dvmap{grid-template-columns:1fr 1fr}}
 .tb thead th{white-space:nowrap}
 </style>
@@ -791,7 +793,7 @@ table.tb.sm{font-size:1.08rem}
  <div class="slide-inner">
   <header>
    <p class="eyebrow">วันที่ 1 · วันวางพื้นฐาน</p>
-   <h2 class="title">วันนี้มี 6 เรื่อง แบ่งเป็นสามส่วนรอบแล็บ</h2>
+   <h2 class="title">วันนี้มี 7 เรื่อง แบ่งเป็นสามส่วนรอบแล็บ</h2>
   </header>
   <div class="cols parts3" style="--n:4;align-self:start">
    <div class="col"><span class="k">ส่วนที่ 1 · พื้นฐาน</span><h3>ตกลงความหมายกันก่อน</h3>
@@ -801,14 +803,16 @@ table.tb.sm{font-size:1.08rem}
    <div class="col" data-s="1"><span class="k">ส่วนที่ 2 · ก่อนแล็บ</span><h3>รู้จักระบบที่จะรัน</h3>
     <p class="li"><b>3</b>ระบบเบิกอะไหล่ v1</p>
     <p class="li"><b>4</b>อ่านระบบจากคำขอ</p>
-    <p class="li"><b>5</b>Docker Compose</p>
+    <p class="li"><b>5</b>cohesion และ coupling</p>
+    <p class="li"><b>6</b>Docker Compose</p>
    </div>
    <div class="col lab" data-s="2"><span class="k">แล็บ</span><h3>นำ v1 เข้า repo ทีมแล้วรัน</h3>
     <p class="li">ทายก่อน แล้วดูผลจริง</p>
     <p class="li">ตามคำขอสร้างใบเบิก</p>
+    <p class="li">วัด cohesion และ coupling ของ v1</p>
    </div>
    <div class="col" data-s="3"><span class="k">ส่วนที่ 3 · ระบบของทีม</span><h3>เริ่มเอกสารของทีม</h3>
-    <p class="li"><b>6</b>จากแล็บสู่ระบบโรงงานของทีม</p>
+    <p class="li"><b>7</b>จากแล็บสู่ระบบโรงงานของทีม</p>
     <p class="li">ARCH-01 ร่าง ข้อ 1–2</p>
    </div>
   </div>
@@ -823,7 +827,7 @@ table.tb.sm{font-size:1.08rem}
   <h2 class="dvt">วิชานี้ใน 6 วัน</h2>
   <p class="dvq">เราจะใช้เวลา 6 วันฝึกคิดเชิงสถาปัตยกรรมได้อย่างไร โดยที่ทุกคนยังทำงานประจำอยู่</p>
   <div class="dvgoal"><span>จบเรื่องนี้ ทำได้</span><b>บอกได้ว่าหกวันนี้ฝึกอะไร ส่งอะไร วัดผลอย่างไร และรู้กติกาเรื่องข้อมูลบริษัทและการใช้ AI</b><i>ภาพรวม</i></div>
-  <ol class="dvmap"><li class="cur"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class=""><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class=""><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class=""><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class=""><i>5</i><span>Docker Compose</span></li><li class=""><i>6</i><span>ระบบโรงงานของทีม</span></li></ol>
+  <ol class="dvmap"><li class="cur"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class=""><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class=""><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class=""><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class=""><i>5</i><span>cohesion และ coupling</span></li><li class=""><i>6</i><span>Docker Compose</span></li><li class=""><i>7</i><span>ระบบโรงงานของทีม</span></li></ol>
  </div>
 </section>
 
@@ -984,7 +988,7 @@ table.tb.sm{font-size:1.08rem}
   <h2 class="dvt">สถาปัตยกรรมซอฟต์แวร์คืออะไร</h2>
   <p class="dvq">ถ้าระบบทำงานได้ครบทุกปุ่มแล้ว ทำไมยังต้องสนใจสถาปัตยกรรม</p>
   <div class="dvgoal"><span>จบเรื่องนี้ ทำได้</span><b>อธิบายนิยามได้ครบสามส่วน และแยกความต้องการ สถาปัตยกรรม และการออกแบบออกจากกันได้</b><i>CLO1</i></div>
-  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="cur"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class=""><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class=""><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class=""><i>5</i><span>Docker Compose</span></li><li class=""><i>6</i><span>ระบบโรงงานของทีม</span></li></ol>
+  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="cur"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class=""><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class=""><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class=""><i>5</i><span>cohesion และ coupling</span></li><li class=""><i>6</i><span>Docker Compose</span></li><li class=""><i>7</i><span>ระบบโรงงานของทีม</span></li></ol>
  </div>
 </section>
 
@@ -1119,7 +1123,7 @@ table.tb.sm{font-size:1.08rem}
   <h2 class="dvt">ระบบเบิกอะไหล่ v1: Monolith</h2>
   <p class="dvq">ระบบที่ทุกอย่างอยู่ในโปรแกรมเดียว มีโครงสร้างอย่างไร เหมาะตอนไหน และมีจุดใดที่ควรจับตา</p>
   <div class="dvgoal"><span>จบเรื่องนี้ ทำได้</span><b>อธิบายว่าทำไม v1 เป็น Monolith บอกจุดแข็งและจุดที่ควรสังเกต และหาส่วนของโค้ดจากแผนที่ได้</b><i>CLO2</i></div>
-  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="cur"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class=""><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class=""><i>5</i><span>Docker Compose</span></li><li class=""><i>6</i><span>ระบบโรงงานของทีม</span></li></ol>
+  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="cur"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class=""><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class=""><i>5</i><span>cohesion และ coupling</span></li><li class=""><i>6</i><span>Docker Compose</span></li><li class=""><i>7</i><span>ระบบโรงงานของทีม</span></li></ol>
  </div>
 </section>
 
@@ -1297,7 +1301,7 @@ table.tb.sm{font-size:1.08rem}
   <h2 class="dvt">อ่านระบบจากคำขอหนึ่งครั้ง</h2>
   <p class="dvq">เมื่อช่างกดปุ่มสร้างใบเบิก เกิดอะไรขึ้นบ้าง และเกิดที่ไหน</p>
   <div class="dvgoal"><span>จบเรื่องนี้ ทำได้</span><b>ตามคำขอหนึ่งครั้งจากหน้าจอถึงฐานข้อมูล อ่านผลจาก status code และบอกได้ว่ากฎต้องอยู่ที่ไหน</b><i>CLO1</i></div>
-  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="done"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class="cur"><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class=""><i>5</i><span>Docker Compose</span></li><li class=""><i>6</i><span>ระบบโรงงานของทีม</span></li></ol>
+  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="done"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class="cur"><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class=""><i>5</i><span>cohesion และ coupling</span></li><li class=""><i>6</i><span>Docker Compose</span></li><li class=""><i>7</i><span>ระบบโรงงานของทีม</span></li></ol>
  </div>
 </section>
 
@@ -1384,14 +1388,14 @@ table.tb.sm{font-size:1.08rem}
  <div class="slide-inner">
   <div class="ttag"><i>4</i>อ่านระบบจากคำขอ</div>
   <header>
-   <p class="eyebrow">4.5 ถ้ากฎเปลี่ยน ต้องแก้กี่ที่ · ทำในแล็บ วันนี้ทายและค้นเท่านั้น ยังไม่แก้โค้ด</p>
+   <p class="eyebrow">4.5 ถ้ากฎเปลี่ยน ต้องแก้กี่ที่ · ทำในแล็บ ลองแก้ใน branch ทิ้ง ไม่ commit</p>
    <h2 class="title">หัวหน้าฝ่ายขอกฎใหม่</h2>
   </header>
   <p class="bigq">“เบิกได้ครั้งละ <b>1 ถึง 50 ชิ้น</b>เท่านั้น” ต้องแก้ไฟล์ไหน ส่วนไหน และกี่ที่</p>
   <div class="rows">
-   <div class="row" data-s="1"><span class="n">1</span><div><b>ทาย แต่ยังไม่แก้โค้ด</b><span>ระบบตรวจว่าโค้ด v1 ตรงกับต้นฉบับ จดคำทายลงบันทึกแล็บ <code>docs/labs/d1.md</code> ว่าไฟล์ ส่วน และจำนวนที่</span></div></div>
+   <div class="row" data-s="1"><span class="n">1</span><div><b>ทายก่อน</b><span>จดคำทายลงบันทึกแล็บ <code>docs/labs/d1.md</code> ว่าไฟล์ ส่วน และจำนวนที่</span></div></div>
    <div class="row" data-s="2"><span class="n">2</span><div><b>ตรวจคำทายด้วยคำสั่งค้นหา</b><span><code>grep -n "qty" app/server.js</code> แล้วเทียบกับที่ทายไว้</span></div></div>
-   <div class="row" data-s="3"><span class="n">3</span><div><b>เก็บตัวเลขไว้</b><span>วันที่ 2 จะแก้จริง และนับอีกครั้งหลังแบ่งโค้ดเป็นชั้น แล้วเทียบกัน</span></div></div>
+   <div class="row" data-s="3"><span class="n">3</span><div><b>ลองแก้ใน branch ทิ้ง แล้วคืนค่า</b><span>main ต้องตรงกับต้นฉบับ v1 จึงไม่ commit · เรื่องที่ 5 อธิบายว่าทำไมแก้ที่เดียวไม่พอ</span></div></div>
   </div>
  </div>
 </section>
@@ -1423,24 +1427,211 @@ table.tb.sm{font-size:1.08rem}
 </div>
  </div>
 </section>
-
 <!-- ===================================================== เรื่องที่ 5 หน้าคั่น -->
-<section class="slide dv" id="d5" data-topic="5" data-section="Docker Compose" data-title="หน้าเปิดเรื่องที่ 5">
+<section class="slide dv" id="d5" data-topic="5" data-section="cohesion และ coupling" data-title="หน้าเปิดเรื่องที่ 5">
  <div class="slide-inner">
   <div class="dvk">เรื่องที่ <b>5</b></div>
+  <h2 class="dvt">หลักในการแบ่งระบบ: cohesion และ coupling</h2>
+  <p class="dvq">อะไรเป็นตัวกำหนดว่าการเปลี่ยนหนึ่งเรื่องต้องแก้กี่ที่ และเราใช้คำตอบนั้นเลือกสถาปัตยกรรมอย่างไร</p>
+  <div class="dvgoal"><span>จบเรื่องนี้ ทำได้</span><b>บอกความหมายของ cohesion และ coupling ชี้ตัวอย่างใน v1 และ v2 และใช้สองหลักนี้อธิบายการเลือกสถาปัตยกรรม</b><i>CLO1</i></div>
+  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="done"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class="done"><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class="cur"><i>5</i><span>cohesion และ coupling</span></li><li class=""><i>6</i><span>Docker Compose</span></li><li class=""><i>7</i><span>ระบบโรงงานของทีม</span></li></ol>
+ </div>
+</section>
+
+<!-- ===================================================== 5.1 การแบ่งระบบกับจำนวนที่ต้องแก้ -->
+<section class="slide" id="boxes" data-topic="5" data-section="cohesion และ coupling" data-title="การแบ่งระบบกับจำนวนที่ต้องแก้">
+ <div class="slide-inner">
+  <div class="ttag"><i>5</i>cohesion และ coupling</div>
+  <header>
+   <p class="eyebrow">5.1 การแบ่งระบบกับจำนวนที่ต้องแก้</p>
+   <h2 class="title">การเปลี่ยนหนึ่งเรื่อง ต้องเปิดแก้กี่กล่อง</h2>
+  </header>
+  <p class="bigq">ยิ่งต้องเปิด<b>หลายกล่อง</b> ยิ่งช้าและยิ่งลืม</p>
+  <p class="mu" style="margin:-.4rem 0 .6rem">กล่อง = ฟังก์ชัน ไฟล์ โมดูล หรือบริการ แล้วแต่ระดับที่เรามอง · ยิ่งหลายกล่องยิ่งต้องทดสอบหลายจุด</p>
+  <div class="cols" style="--n:2;align-self:start">
+   <div class="col" data-s="1"><span class="k">มองเข้าไปข้างในกล่อง</span><h3>Cohesion</h3>
+    <p class="li">ของในกล่องนี้เกี่ยวกับเรื่องเดียวกันหรือไม่</p>
+    <p class="li">ควร<b>สูง</b></p>
+   </div>
+   <div class="col" data-s="2"><span class="k">มองที่เส้นระหว่างกล่อง</span><h3>Coupling</h3>
+    <p class="li">กล่องนี้ต้องรู้ข้างในของกล่องอื่นมากเพียงใด</p>
+    <p class="li">ควร<b>ต่ำ</b></p>
+   </div>
+  </div>
+  <p class="take" data-s="3">สองหลักนี้มาจาก Stevens, Myers และ Constantine (1974) ใช้ตัดสินการแบ่งระบบมาตั้งแต่ยุคแรกของวิศวกรรมซอฟต์แวร์</p>
+ </div>
+</section>
+
+<!-- ===================================================== 5.2 Cohesion -->
+<section class="slide" id="coh" data-topic="5" data-section="cohesion และ coupling" data-title="Cohesion">
+ <div class="slide-inner">
+  <div class="ttag"><i>5</i>cohesion และ coupling</div>
+  <header>
+   <p class="eyebrow">5.2 Cohesion: ของในกล่องเดียวกันเกี่ยวกับเรื่องเดียวกันหรือไม่</p>
+   <h2 class="title">กฎเดียวควรอยู่ที่เดียว</h2>
+  </header>
+  <div class="defn">
+   <span class="dl">นิยาม</span><b>Cohesion</b> คือระดับที่สิ่งต่าง ๆ ภายในกล่องหนึ่งเกี่ยวข้องกับเรื่องเดียวกัน กล่องที่ดีควรมี cohesion สูง
+  </div>
+  <div class="cols" style="--n:2;align-self:start">
+   <div class="col" data-s="1"><span class="k">v1 · server.js</span><h3>ต้องใช้ “และ” สี่ครั้ง</h3>
+    <p class="li">ตรวจสุขภาพ <b>และ</b> พนักงาน <b>และ</b> คลัง <b>และ</b> ใบเบิก <b>และ</b> รายงาน</p>
+    <p class="li">กฎจำนวนเขียนสองครั้ง ใน 5.2 สร้าง และ 5.3 แก้จำนวน</p>
+   </div>
+   <div class="col" data-s="2"><span class="k">v2 · หลังแล็บวันที่ 2</span><h3>กฎอยู่ใน service ที่เดียว</h3>
+    <p class="li"><code>checkQty()</code> ใน <code>requisition.service</code></p>
+    <p class="li">ทั้งการสร้างและการแก้จำนวนเรียกฟังก์ชันเดียวกัน</p>
+   </div>
+  </div>
+  <p class="take" data-s="3">แก้กฎใน v1 เฉพาะ 5.2 สร้างใบเบิก 80 ชิ้นไม่ได้ แต่สร้าง 10 ชิ้นแล้ว<b>แก้เป็น 80 ได้</b> โดยไม่มีข้อผิดพลาดใดเตือน</p>
+ </div>
+</section>
+
+<!-- ===================================================== 5.3 Coupling -->
+<section class="slide" id="coup" data-topic="5" data-section="cohesion และ coupling" data-title="Coupling">
+ <div class="slide-inner">
+  <div class="ttag"><i>5</i>cohesion และ coupling</div>
+  <header>
+   <p class="eyebrow">5.3 Coupling: กล่องหนึ่งต้องรู้ข้างในของกล่องอื่นมากเพียงใด</p>
+   <h2 class="title">ขอผ่านช่องที่เปิดให้ ไม่เปิดตารางของคนอื่น</h2>
+  </header>
+  <div class="defn">
+   <span class="dl">นิยาม</span><b>Coupling</b> คือระดับที่กล่องหนึ่งต้องพึ่งพารายละเอียดภายในของกล่องอื่น กล่องที่ดีควรมี coupling ต่ำ
+  </div>
+  <div class="cols" style="--n:2;align-self:start">
+   <div class="col" data-s="1"><span class="k">v1 · รู้ชื่อคอลัมน์ของคลัง</span><h3>หลายส่วนแตะ parts.stock</h3>
+    <p class="li">5.4 จ่ายของ <code>UPDATE parts SET stock …</code></p>
+    <p class="li">6 รายงาน อ่าน <code>stock</code> ตรง ๆ · <code>app.js</code> ใช้ <code>part_name</code> ที่ SQL ตั้ง</p>
+   </div>
+   <div class="col" data-s="2"><span class="k">v2 · interface</span><h3>ขอคลังผ่าน takeStock()</h3>
+    <p class="li"><code>part.service.takeStock(partId, qty, tx)</code></p>
+    <p class="li">วิธีเก็บคงเหลือเปลี่ยนได้ในโมดูลคลัง ใบเบิกไม่ต้องแก้</p>
+   </div>
+  </div>
+  <p class="take" data-s="3">ซ่อนสิ่งที่มีโอกาสเปลี่ยนไว้ข้างใน (Parnas, 1972) · แต่ interface เองเปลี่ยนแล้วแพง เพราะทุกกล่องที่เรียกต้องแก้ตาม</p>
+ </div>
+</section>
+
+<!-- ===================================================== 5.2–5.3 ภาพรวม v1 กับ v2 -->
+<section class="slide" id="ccfig" data-topic="5" data-section="cohesion และ coupling" data-title="v1 กับ v2">
+ <div class="slide-inner">
+  <div class="ttag"><i>5</i>cohesion และ coupling</div>
+  <header>
+   <p class="eyebrow">5.2–5.3 ภาพเดียวกัน สองรุ่น</p>
+   <h2 class="title">v1 ไฟล์เดียว กับ v2 ที่แบ่งเป็นโมดูล</h2>
+  </header>
+  <figure class="fig">
+   <svg viewBox="0 0 1200 430" id="ccFig" role="img" aria-label="ซ้าย v1 server.js ไฟล์เดียว กฎจำนวนอยู่สองที่ ส่วนจ่ายของและรายงานแตะตาราง parts เอง ขวา v2 โมดูลใบเบิกมี checkQty ที่เดียวใน service และขอโมดูลคลังตัดยอดผ่าน takeStock มีเพียง part.repository ที่แตะตาราง parts ส่วนกลางคือ db.js และ errors.js"></svg>
+  </figure>
+ </div>
+</section>
+
+<!-- ===================================================== 5.4 หลักการแบ่งโมดูล -->
+<section class="slide" id="split" data-topic="5" data-section="cohesion และ coupling" data-title="หลักการแบ่งโมดูล">
+ <div class="slide-inner">
+  <div class="ttag"><i>5</i>cohesion และ coupling</div>
+  <header>
+   <p class="eyebrow">5.4 หลักการแบ่งโมดูลที่ใช้ในวิชานี้ · ปรับจาก ENGSE601 ตารางที่ 4.8</p>
+   <h2 class="title">สี่ข้อ ใช้ตรวจ v2 ของทีมในวันที่ 2</h2>
+  </header>
+  <table class="tb">
+   <thead><tr><th>หลัก</th><th>ความหมาย</th><th>ใน v2 หลังแล็บวันที่ 2</th></tr></thead>
+   <tbody>
+    <tr><th>cohesion สูง</th><td>ทุกอย่างของเรื่องเดียวอยู่ในโมดูลเดียว</td><td>สร้าง แก้ อนุมัติ จ่าย ลบใบเบิก อยู่ในโมดูลใบเบิก</td></tr>
+    <tr data-s="1"><th>coupling ต่ำ</th><td>เรียกกันผ่าน service ไม่แตะตารางของโมดูลอื่น</td><td>ใบเบิกขอคลังผ่าน <code>takeStock()</code></td></tr>
+    <tr data-s="2"><th>ส่วนกลางชัด</th><td>ของที่ทุกโมดูลใช้ร่วมกันอยู่ที่เดียว</td><td><code>db.js</code> transaction · <code>errors.js</code> รูปแบบข้อผิดพลาด</td></tr>
+    <tr data-s="3"><th>ไม่เรียกกันไปมา</th><td>ก เรียก ข แล้ว ข ต้องไม่เรียก ก</td><td>ใบเบิกเรียกคลังได้ คลังไม่เรียกใบเบิก</td></tr>
+   </tbody>
+  </table>
+  <p class="take" data-s="4">แบ่งละเอียดขึ้นไม่ได้ดีขึ้นเสมอ · <b>แบ่งตามเหตุผลของการเปลี่ยน</b> เรื่องที่เปลี่ยนด้วยกันอยู่ด้วยกัน</p>
+ </div>
+</section>
+
+<!-- ===================================================== 5.5 กับการเลือกสถาปัตยกรรม -->
+<section class="slide" id="ccarch" data-topic="5" data-section="cohesion และ coupling" data-title="cohesion coupling กับการเลือกสถาปัตยกรรม">
+ <div class="slide-inner">
+  <div class="ttag"><i>5</i>cohesion และ coupling</div>
+  <header>
+   <p class="eyebrow">5.5 cohesion และ coupling กับการเลือกสถาปัตยกรรม</p>
+   <h2 class="title">ทุกรุ่นคือการแบ่งระบบอีกแบบ และมีราคา</h2>
+  </header>
+  <table class="tb">
+   <thead><tr><th>รุ่น</th><th>ได้อะไร</th><th>ต้องจ่ายอะไร</th></tr></thead>
+   <tbody>
+    <tr><th>v1 Monolith</th><td>เริ่มง่าย แก้หลายตารางในรายการเดียวได้</td><td>กฎกระจาย ทุกส่วนรู้ชื่อตารางของกัน</td></tr>
+    <tr data-s="1"><th>v2 Layered</th><td>กฎของเรื่องหนึ่งอยู่ที่เดียว คุยผ่าน service</td><td>ไฟล์มากขึ้น ต้องรู้หน้าที่ของแต่ละชั้น</td></tr>
+    <tr data-s="1"><th>v3 N-Tier</th><td>หน้าเว็บรู้แค่ API ไม่รู้ฐานข้อมูล</td><td>รูปร่างของ API เปลี่ยนเองไม่ได้</td></tr>
+    <tr data-s="2"><th>v5 แยกบริการ</th><td>แต่ละบริการติดตั้งแยกได้</td><td>คุยผ่านเครือข่าย ช้าลง ล่มบางส่วนได้</td></tr>
+    <tr data-s="2"><th>v6 Event-Driven</th><td>ผู้ส่งไม่ต้องรู้ว่าใครรับ</td><td>ตามว่าเหตุการณ์ไปถึงไหนยากขึ้น</td></tr>
+   </tbody>
+  </table>
+  <p class="take" data-s="3">คำถามทุกครั้งที่เลือก: เรื่องที่เปลี่ยนบ่อยรวมอยู่ที่เดียวมากขึ้นไหม กล่องรู้ข้างในของกันน้อยลงไหม แลกกับอะไร · เหตุผลนี้ลง<b>บันทึกการตัดสินใจ (ADR)</b> วันที่ 4–5</p>
+ </div>
+</section>
+
+<!-- ===================================================== ในแล็บ -->
+<section class="slide" id="cclab" data-topic="5" data-section="cohesion และ coupling" data-title="ในแล็บ วัด v1">
+ <div class="slide-inner">
+  <div class="ttag"><i>5</i>cohesion และ coupling</div>
+  <header>
+   <p class="eyebrow">ในแล็บ · ใบงานวันที่ 1 หมวด 5</p>
+   <h2 class="title">วัด cohesion และ coupling ของ v1 ด้วยตัวเลข</h2>
+  </header>
+  <div class="rows">
+   <div class="row"><span class="n">1</span><div><b>นับ</b><span>server.js ทำกี่เรื่อง · กฎจำนวนอยู่กี่ที่ · กี่ส่วนแตะ <code>stock</code> หรือ <code>part_name</code></span></div></div>
+   <div class="row" data-s="1"><span class="n">2</span><div><b>ลองแก้ใน branch ทิ้ง</b><span><code>git switch -c try-rule</code> แก้กฎเฉพาะ 5.2 เป็น 1–20 แล้วลองสร้าง 30 และแก้เป็น 30</span></div></div>
+   <div class="row" data-s="2"><span class="n">3</span><div><b>คืนค่า ไม่ commit</b><span><code>git restore app</code> · <code>git switch main</code> · <code>git branch -D try-rule</code> · <code>git status</code> ต้องสะอาด</span></div></div>
+   <div class="row" data-s="3"><span class="n">4</span><div><b>เก็บบัตรวัด v1</b><span>วันที่ 2 วัดซ้ำด้วยคำถามชุดเดียวกันบน v2 แล้วเทียบตัวเลข</span></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================================================== คำถามท้ายเรื่องที่ 5 -->
+<section class="slide" id="q5" data-topic="5" data-section="cohesion และ coupling" data-title="คำถามท้ายเรื่องที่ 5">
+ <div class="slide-inner">
+  <div class="ttag"><i>5</i>cohesion และ coupling</div>
+  <header>
+   <p class="eyebrow">คำถามท้ายเรื่องที่ 5 · คิดคำตอบก่อน แล้วดูแนวคำตอบ</p>
+   <h2 class="title">ลองตอบสามข้อนี้</h2>
+  </header>
+  <div class="qz">
+ <div class="qi" data-h="2">
+  <span class="qno">ข้อ 1 จาก 3</span>
+  <p class="qs">ใน v1 ถ้าแก้กฎจำนวนเป็น 1 ถึง 50 เฉพาะในส่วน 5.2 จะเกิดอะไร</p>
+  <p class="qa" data-s="1"><b>สร้างเกิน 50 ไม่ได้ แต่สร้างน้อยแล้วแก้เป็นเกิน 50 ได้</b>ส่วน 5.3 ยังใช้กฎเดิม กฎเรื่องเดียวกระจายอยู่สองที่ เป็นสัญญาณของ cohesion ต่ำ</p>
+ </div>
+ <div class="qi" data-s="2" data-h="4">
+  <span class="qno">ข้อ 2 จาก 3</span>
+  <p class="qs long">รายงานในส่วนที่ 6 ของ v1 อ่านคอลัมน์ stock ของตาราง parts ตรง ๆ ถ้าคลังเปลี่ยนวิธีเก็บคงเหลือ จะเกิดอะไร</p>
+  <p class="qa" data-s="3"><b>ต้องแก้รายงานด้วย ทั้งที่ไม่ใช่งานของคลัง</b>รายงานรู้รายละเอียดข้างในของคลัง เป็น coupling สูง ถ้าขอผ่าน service ของคลัง การเปลี่ยนจะอยู่ในโมดูลคลังที่เดียว</p>
+ </div>
+ <div class="qi" data-s="4">
+  <span class="qno">ข้อ 3 จาก 3</span>
+  <p class="qs long">requisition.service เรียก part.service อยู่แล้ว ถ้าให้ part.service เรียก requisition.service กลับเพื่อนับใบเบิกค้าง ผิดหลักข้อใด</p>
+  <p class="qa" data-s="5"><b>ผิดหลักไม่เรียกกันไปมา</b>สองโมดูลจะพึ่งกันและกัน แก้หรือแยกตัวใดตัวหนึ่งไม่ได้ ให้ย้ายงานนับไปไว้ในโมดูลที่สาม เช่น โมดูลรายงาน</p>
+ </div>
+</div>
+ </div>
+</section>
+
+
+<!-- ===================================================== เรื่องที่ 6 หน้าคั่น -->
+<section class="slide dv" id="d6" data-topic="6" data-section="Docker Compose" data-title="หน้าเปิดเรื่องที่ 6">
+ <div class="slide-inner">
+  <div class="dvk">เรื่องที่ <b>6</b></div>
   <h2 class="dvt">Docker Compose เท่าที่ใช้วันนี้</h2>
   <p class="dvq">ทำไมคำสั่งเดียวจึงเปิดทั้งแอปและฐานข้อมูลบนเครื่องของทุกคนได้เหมือนกัน</p>
   <div class="dvgoal"><span>จบเรื่องนี้ ทำได้</span><b>อ่านไฟล์ Compose ของ v1 ได้ และใช้คำสั่งเปิด ปิด ดู log และล้างข้อมูลได้</b><i>CLO4</i></div>
-  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="done"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class="done"><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class="cur"><i>5</i><span>Docker Compose</span></li><li class=""><i>6</i><span>ระบบโรงงานของทีม</span></li></ol>
+  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="done"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class="done"><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class="done"><i>5</i><span>cohesion และ coupling</span></li><li class="cur"><i>6</i><span>Docker Compose</span></li><li class=""><i>7</i><span>ระบบโรงงานของทีม</span></li></ol>
  </div>
 </section>
 
 <!-- ===================================================== 5.1 ทำไมใช้ Docker -->
-<section class="slide" id="why" data-topic="5" data-section="Docker Compose" data-title="ทำไมใช้ Docker">
+<section class="slide" id="why" data-topic="6" data-section="Docker Compose" data-title="ทำไมใช้ Docker">
  <div class="slide-inner">
-  <div class="ttag"><i>5</i>Docker Compose</div>
+  <div class="ttag"><i>6</i>Docker Compose</div>
   <header>
-   <p class="eyebrow">5.1 ทำไมใช้ Docker</p>
+   <p class="eyebrow">6.1 ทำไมใช้ Docker</p>
    <h2 class="title">Windows หรือ macOS ก็ได้ Node.js และ PostgreSQL รุ่นเดียวกัน</h2>
   </header>
   <div class="cols" style="--n:3;align-self:start">
@@ -1461,11 +1652,11 @@ table.tb.sm{font-size:1.08rem}
 </section>
 
 <!-- ===================================================== 5.2 ไฟล์ Compose ของ v1 -->
-<section class="slide" id="compose" data-topic="5" data-section="Docker Compose" data-title="อ่านไฟล์ Compose ของ v1">
+<section class="slide" id="compose" data-topic="6" data-section="Docker Compose" data-title="อ่านไฟล์ Compose ของ v1">
  <div class="slide-inner">
-  <div class="ttag"><i>5</i>Docker Compose</div>
+  <div class="ttag"><i>6</i>Docker Compose</div>
   <header>
-   <p class="eyebrow">5.2 อ่านไฟล์ Compose ของ v1</p>
+   <p class="eyebrow">6.2 อ่านไฟล์ Compose ของ v1</p>
    <h2 class="title">สอง service คุยกันด้วยชื่อ และเก็บข้อมูลไว้ใน volume</h2>
   </header>
   <figure class="fig">
@@ -1476,11 +1667,11 @@ table.tb.sm{font-size:1.08rem}
 </section>
 
 <!-- ===================================================== 5.3 คำสั่ง -->
-<section class="slide" id="cmd" data-topic="5" data-section="Docker Compose" data-title="คำสั่งที่ใช้ในห้อง">
+<section class="slide" id="cmd" data-topic="6" data-section="Docker Compose" data-title="คำสั่งที่ใช้ในห้อง">
  <div class="slide-inner">
-  <div class="ttag"><i>5</i>Docker Compose</div>
+  <div class="ttag"><i>6</i>Docker Compose</div>
   <header>
-   <p class="eyebrow">5.3 คำสั่งที่ใช้ในห้อง · พิมพ์ที่โฟลเดอร์ราก repo ทีม · ฉบับเต็มอยู่ใน RUN.md</p>
+   <p class="eyebrow">6.3 คำสั่งที่ใช้ในห้อง · พิมพ์ที่โฟลเดอร์ราก repo ทีม · ฉบับเต็มอยู่ใน RUN.md</p>
    <h2 class="title">วันนี้ใช้แค่หกคำสั่ง</h2>
   </header>
   <table class="tb">
@@ -1497,12 +1688,12 @@ table.tb.sm{font-size:1.08rem}
  </div>
 </section>
 
-<!-- ===================================================== คำถามท้ายเรื่องที่ 5 -->
-<section class="slide" id="q5" data-topic="5" data-section="Docker Compose" data-title="คำถามท้ายเรื่องที่ 5">
+<!-- ===================================================== คำถามท้ายเรื่องที่ 6 -->
+<section class="slide" id="q6" data-topic="6" data-section="Docker Compose" data-title="คำถามท้ายเรื่องที่ 6">
  <div class="slide-inner">
-  <div class="ttag"><i>5</i>Docker Compose</div>
+  <div class="ttag"><i>6</i>Docker Compose</div>
   <header>
-   <p class="eyebrow">คำถามท้ายเรื่องที่ 5 · คิดคำตอบก่อน แล้วดูแนวคำตอบ</p>
+   <p class="eyebrow">คำถามท้ายเรื่องที่ 6 · คิดคำตอบก่อน แล้วดูแนวคำตอบ</p>
    <h2 class="title">ลองตอบสองข้อนี้</h2>
   </header>
   <div class="qz">
@@ -1520,23 +1711,23 @@ table.tb.sm{font-size:1.08rem}
  </div>
 </section>
 
-<!-- ===================================================== เรื่องที่ 6 หน้าคั่น -->
-<section class="slide dv" id="d6" data-topic="6" data-section="ระบบโรงงานของทีม" data-title="หน้าเปิดเรื่องที่ 6">
+<!-- ===================================================== เรื่องที่ 7 หน้าคั่น -->
+<section class="slide dv" id="d7" data-topic="7" data-section="ระบบโรงงานของทีม" data-title="หน้าเปิดเรื่องที่ 7">
  <div class="slide-inner">
-  <div class="dvk">เรื่องที่ <b>6</b></div>
+  <div class="dvk">เรื่องที่ <b>7</b></div>
   <h2 class="dvt">จากแล็บสู่ระบบโรงงานของทีม</h2>
   <p class="dvq">ระบบแบบไหนเหมาะเป็นโจทย์ และควรเริ่มเขียนอะไรก่อน</p>
   <div class="dvgoal"><span>จบเรื่องนี้ ทำได้</span><b>เลือกระบบโจทย์ที่เหมาะกับทีม และเขียน ARCH-01 ร่างข้อ 1–2 เป็นระบบจำลองได้</b><i>CLO1</i></div>
-  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="done"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class="done"><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class="done"><i>5</i><span>Docker Compose</span></li><li class="cur"><i>6</i><span>ระบบโรงงานของทีม</span></li></ol>
+  <ol class="dvmap"><li class="done"><i>1</i><span>วิชานี้ใน 6 วัน</span></li><li class="done"><i>2</i><span>สถาปัตยกรรมคืออะไร</span></li><li class="done"><i>3</i><span>ระบบเบิกอะไหล่ v1</span></li><li class="done"><i>4</i><span>อ่านระบบจากคำขอ</span></li><li class="done"><i>5</i><span>cohesion และ coupling</span></li><li class="done"><i>6</i><span>Docker Compose</span></li><li class="cur"><i>7</i><span>ระบบโรงงานของทีม</span></li></ol>
  </div>
 </section>
 
 <!-- ===================================================== 6.1 เลือกระบบโจทย์ -->
-<section class="slide" id="pick" data-topic="6" data-section="ระบบโรงงานของทีม" data-title="เลือกระบบโจทย์ของทีม">
+<section class="slide" id="pick" data-topic="7" data-section="ระบบโรงงานของทีม" data-title="เลือกระบบโจทย์ของทีม">
  <div class="slide-inner">
-  <div class="ttag"><i>6</i>ระบบโรงงานของทีม</div>
+  <div class="ttag"><i>7</i>ระบบโรงงานของทีม</div>
   <header>
-   <p class="eyebrow">6.1 เลือกระบบโจทย์ของทีม</p>
+   <p class="eyebrow">7.1 เลือกระบบโจทย์ของทีม</p>
    <h2 class="title">ระบบที่ดีสำหรับวิชานี้ มีครบสี่ข้อ</h2>
   </header>
   <div class="cols" style="--n:2;align-self:start;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)">
@@ -1560,11 +1751,11 @@ table.tb.sm{font-size:1.08rem}
 </section>
 
 <!-- ===================================================== 6.1 สองระบบต่างกันอย่างไร -->
-<section class="slide" id="compare" data-topic="6" data-section="ระบบโรงงานของทีม" data-title="ระบบเบิกอะไหล่กับระบบของทีม">
+<section class="slide" id="compare" data-topic="7" data-section="ระบบโรงงานของทีม" data-title="ระบบเบิกอะไหล่กับระบบของทีม">
  <div class="slide-inner">
-  <div class="ttag"><i>6</i>ระบบโรงงานของทีม</div>
+  <div class="ttag"><i>7</i>ระบบโรงงานของทีม</div>
   <header>
-   <p class="eyebrow">6.1 บทบาทของสองระบบ</p>
+   <p class="eyebrow">7.1 บทบาทของสองระบบ</p>
    <h2 class="title">ระบบหนึ่งไว้ทดลอง อีกระบบไว้ตัดสินใจ</h2>
   </header>
   <table class="tb eq">
@@ -1580,11 +1771,11 @@ table.tb.sm{font-size:1.08rem}
 </section>
 
 <!-- ===================================================== 6.2 ARCH-01 ร่าง -->
-<section class="slide" id="arch01" data-topic="6" data-section="ระบบโรงงานของทีม" data-title="ARCH-01 ร่าง ข้อ 1–2">
+<section class="slide" id="arch01" data-topic="7" data-section="ระบบโรงงานของทีม" data-title="ARCH-01 ร่าง ข้อ 1–2">
  <div class="slide-inner">
-  <div class="ttag"><i>6</i>ระบบโรงงานของทีม</div>
+  <div class="ttag"><i>7</i>ระบบโรงงานของทีม</div>
   <header>
-   <p class="eyebrow">6.2 ARCH-01 ร่าง: ระบบคืออะไร ผู้ใช้และงานหลัก</p>
+   <p class="eyebrow">7.2 ARCH-01 ร่าง: ระบบคืออะไร ผู้ใช้และงานหลัก</p>
    <h2 class="title">เอกสารชิ้นแรก วันนี้เขียนแค่สองข้อแรก</h2>
   </header>
   <dl class="kv">
@@ -1597,11 +1788,11 @@ table.tb.sm{font-size:1.08rem}
 </section>
 
 <!-- ===================================================== 6.2 ตัวอย่าง ARCH-01 -->
-<section class="slide" id="arch01ex" data-topic="6" data-section="ระบบโรงงานของทีม" data-title="ตัวอย่าง ARCH-01 จากระบบเบิกอะไหล่">
+<section class="slide" id="arch01ex" data-topic="7" data-section="ระบบโรงงานของทีม" data-title="ตัวอย่าง ARCH-01 จากระบบเบิกอะไหล่">
  <div class="slide-inner">
-  <div class="ttag"><i>6</i>ระบบโรงงานของทีม</div>
+  <div class="ttag"><i>7</i>ระบบโรงงานของทีม</div>
   <header>
-   <p class="eyebrow">6.2 ตัวอย่าง ARCH-01 ข้อ 1–2 · ระบบเบิกอะไหล่ (ระบบจำลอง)</p>
+   <p class="eyebrow">7.2 ตัวอย่าง ARCH-01 ข้อ 1–2 · ระบบเบิกอะไหล่ (ระบบจำลอง)</p>
    <h2 class="title">ใคร ทำอะไร เมื่อไร และมากแค่ไหน</h2>
   </header>
   <dl class="kv">
@@ -1620,11 +1811,11 @@ table.tb.sm{font-size:1.08rem}
 </section>
 
 <!-- ===================================================== 6.3 ระบบจำลอง -->
-<section class="slide" id="sim" data-topic="6" data-section="ระบบโรงงานของทีม" data-title="เขียนเป็นระบบจำลอง">
+<section class="slide" id="sim" data-topic="7" data-section="ระบบโรงงานของทีม" data-title="เขียนเป็นระบบจำลอง">
  <div class="slide-inner">
-  <div class="ttag"><i>6</i>ระบบโรงงานของทีม</div>
+  <div class="ttag"><i>7</i>ระบบโรงงานของทีม</div>
   <header>
-   <p class="eyebrow">6.3 เขียนเป็นระบบจำลอง</p>
+   <p class="eyebrow">7.3 เขียนเป็นระบบจำลอง</p>
    <h2 class="title">คนนอกโรงงานอ่านเข้าใจได้ โดยไม่ต้องใช้ข้อมูลจริง</h2>
   </header>
   <div class="cols" style="--n:2;align-self:start">
@@ -1642,12 +1833,12 @@ table.tb.sm{font-size:1.08rem}
  </div>
 </section>
 
-<!-- ===================================================== คำถามท้ายเรื่องที่ 6 -->
-<section class="slide" id="q6" data-topic="6" data-section="ระบบโรงงานของทีม" data-title="คำถามท้ายเรื่องที่ 6">
+<!-- ===================================================== คำถามท้ายเรื่องที่ 7 -->
+<section class="slide" id="q7" data-topic="7" data-section="ระบบโรงงานของทีม" data-title="คำถามท้ายเรื่องที่ 7">
  <div class="slide-inner">
-  <div class="ttag"><i>6</i>ระบบโรงงานของทีม</div>
+  <div class="ttag"><i>7</i>ระบบโรงงานของทีม</div>
   <header>
-   <p class="eyebrow">คำถามท้ายเรื่องที่ 6 · คิดคำตอบก่อน แล้วดูแนวคำตอบ</p>
+   <p class="eyebrow">คำถามท้ายเรื่องที่ 7 · คิดคำตอบก่อน แล้วดูแนวคำตอบ</p>
    <h2 class="title">ลองตอบสองข้อนี้</h2>
   </header>
   <div class="qz">
@@ -1712,7 +1903,7 @@ table.tb.sm{font-size:1.08rem}
   <button class="sb-btn" id="replay" type="button" title="เล่นจังหวะนี้ซ้ำ (R)">↻ เล่นซ้ำ</button>
   <span class="dots" id="dots" title="จังหวะในหน้านี้"></span>
   <button class="sb-btn" id="prev" type="button" aria-label="ก่อนหน้า">‹</button>
-  <span id="pageNo">1 / 45</span>
+  <span id="pageNo">1 / 54</span>
   <button class="sb-btn" id="next" type="button" aria-label="ถัดไป">›</button>
 </footer>
 </div>
@@ -2235,6 +2426,57 @@ table.tb.sm{font-size:1.08rem}
     });
     scenes[s.id] = sc;
   });
+
+  /* ===================== 5.2–5.3 cohesion และ coupling · v1 กับ v2 */
+  (function () {
+    var g = el('ccFig'); if (!g) return;
+    svg(g, 'text', { x: 20, y: 30, class: 'fs22 b' }, 'v1 Monolith');
+    svg(g, 'line', { x1: 600, y1: 10, x2: 600, y2: 420, class: 's-line', 'stroke-width': 1.5, 'stroke-dasharray': '6 6' });
+    box(g, 20, 48, 380, 300, null, 'f-s1 s-acc');
+    svg(g, 'text', { x: 40, y: 80, class: 'mono fs17 b' }, 'server.js · ไฟล์เดียว');
+    var rows = [['5.2 สร้าง · ตรวจจำนวน', 'ccR1'], ['5.3 แก้จำนวน · ตรวจจำนวนซ้ำ', 'ccR2'], ['5.4 จ่ายของ · UPDATE parts', 'ccR3'], ['6 รายงาน · SELECT parts', 'ccR4'], ['3 health · 4 พนักงาน คลัง', 'ccR5']];
+    rows.forEach(function (r, i) {
+      var y = 98 + i * 48;
+      svg(g, 'rect', { x: 40, y: y, width: 340, height: 38, rx: 7, id: r[1], class: 'box f-s2 s-line', 'stroke-width': 1.6 });
+      svg(g, 'text', { x: 56, y: y + 25, class: 'fs15' }, r[0]);
+    });
+    cyl(g, 440, 196, 130, 80, 'parts', 's-a3');
+    var c1 = svg(g, 'g', { id: 'ccC1', class: 'hid' });
+    svg(c1, 'text', { x: 20, y: 384, class: 'fs17 b f-danger' }, 'กฎเดียวอยู่สองที่ → cohesion ต่ำ');
+    var c2 = svg(g, 'g', { id: 'ccC2', class: 'hid' });
+    svg(c2, 'path', { d: 'M380,213 C410,213 410,226 436,228', class: 'f-none s-danger', 'stroke-width': 2.4, 'marker-end': 'url(#aBad)' });
+    svg(c2, 'path', { d: 'M380,261 C410,261 410,250 436,248', class: 'f-none s-danger', 'stroke-width': 2.4, 'marker-end': 'url(#aBad)' });
+    svg(c2, 'text', { x: 20, y: 414, class: 'fs17 b f-danger' }, 'ใบเบิกและรายงานแตะตารางของคลังเอง → coupling สูง');
+
+    var v = svg(g, 'g', { id: 'ccV2', class: 'hid' });
+    svg(v, 'text', { x: 630, y: 30, class: 'fs22 b' }, 'v2 Layered · หลังแล็บวันที่ 2');
+    box(v, 630, 48, 270, 250, null, 'f-s1 s-acc');
+    svg(v, 'text', { x: 650, y: 80, class: 'fs17 b f-acc' }, 'โมดูลใบเบิก');
+    box(v, 650, 96, 230, 40, null, 'f-s2 s-line'); svg(v, 'text', { x: 765, y: 122, 'text-anchor': 'middle', class: 'mono fs13' }, 'requisitions.routes');
+    box(v, 650, 146, 230, 70, null, 'f-s2 s-ok'); svg(v, 'text', { x: 765, y: 174, 'text-anchor': 'middle', class: 'mono fs13 b' }, 'requisition.service');
+    svg(v, 'text', { x: 765, y: 200, 'text-anchor': 'middle', class: 'fs15 b f-ok' }, 'checkQty() ที่เดียว');
+    box(v, 650, 226, 230, 40, null, 'f-s2 s-line'); svg(v, 'text', { x: 765, y: 252, 'text-anchor': 'middle', class: 'mono fs13' }, 'requisition.repository');
+    box(v, 950, 48, 230, 250, null, 'f-s1 s-a3');
+    svg(v, 'text', { x: 970, y: 80, class: 'fs17 b' }, 'โมดูลคลังอะไหล่');
+    box(v, 970, 112, 190, 70, null, 'f-s2 s-ok'); svg(v, 'text', { x: 1065, y: 140, 'text-anchor': 'middle', class: 'mono fs13 b' }, 'part.service');
+    svg(v, 'text', { x: 1065, y: 166, 'text-anchor': 'middle', class: 'mono fs15 b f-ok' }, 'takeStock()');
+    box(v, 970, 200, 190, 40, null, 'f-s2 s-line'); svg(v, 'text', { x: 1065, y: 226, 'text-anchor': 'middle', class: 'mono fs13' }, 'part.repository');
+    svg(v, 'path', { d: 'M880,181 C915,181 925,147 966,147', class: 'f-none s-ok', 'stroke-width': 2.4, 'marker-end': 'url(#aOk)' });
+    cyl(v, 1005, 300, 120, 62, 'parts', 's-a3');
+    arrow(v, 1065, 242, 1065, 296, 's-muted', 'aMuted');
+    box(v, 630, 316, 330, 48, null, 'f-none s-muted');
+    svg(v, 'text', { x: 795, y: 346, 'text-anchor': 'middle', class: 'fs15 f-muted' }, 'ส่วนกลาง db.js · errors.js');
+    svg(v, 'text', { x: 630, y: 394, class: 'fs17 b f-ok' }, 'กฎอยู่ใน service ที่เดียว → cohesion สูง');
+    svg(v, 'text', { x: 630, y: 422, class: 'fs17 b f-ok' }, 'ใบเบิกขอคลังผ่าน takeStock() → coupling ต่ำ');
+  })();
+  function ccK(id, k) { var r = el(id); if (r) r.setAttribute('class', 'box f-s2 ' + k); }
+  scenes.ccfig = { max: 3,
+    reset: function () { vis(['ccC1', 'ccC2', 'ccV2'], false); ['ccR1', 'ccR2', 'ccR3', 'ccR4'].forEach(function (k) { ccK(k, 's-line'); }); },
+    ph: {
+      1: async function () { vis('ccC1'); ccK('ccR1', 's-danger'); ccK('ccR2', 's-danger'); },
+      2: async function () { vis('ccC2'); ccK('ccR3', 's-danger'); ccK('ccR4', 's-danger'); },
+      3: async function () { vis('ccV2'); }
+    } };
 
   /* =====================================================================
      ตัวเดินสไลด์ · จังหวะจาก data-s (โผล่) data-h (หายไป) และ scenes[id].max

@@ -148,11 +148,11 @@ td .fill{--h:28px}
     <div class="meta">ENGSE207 สถาปัตยกรรมซอฟต์แวร์ · SEC 3 · ภาค 2/2569 · วันที่ 1 · CLO1, CLO2, CLO4<br>ใบงานวันที่ 1 ฉบับ 1.0 · ระบบเบิกอะไหล่ v1 Monolith · บันทึกแล็บ L1 (ส่วนแรกของ ARCH-04) และ ARCH-01 ร่าง</div></div>
   <h1>ใบงานวันที่ 1 · อ่านระบบเบิกอะไหล่ v1 จากของจริง และเริ่มเอกสารของทีม</h1>
   <div class="band">
-    <div class="lab"><b>ในห้อง · เครื่องของตัวเอง · ทั้งวัน</b>หมวด 1–6 หลังเรื่องที่ 3–5 · หมวด 7 ในส่วนที่ 3 ต่อจากเรื่องที่ 6</div>
+    <div class="lab"><b>ในห้อง · เครื่องของตัวเอง · ทั้งวัน</b>หมวด 1–6 หลังเรื่องที่ 3–6 · หมวด 7 ในส่วนที่ 3 ต่อจากเรื่องที่ 7</div>
     <div class="home"><b>หลังเรียน · ส่งก่อนเริ่มวันที่ 2</b>L1 บันทึกแล็บ · D02 team charter · D03 ARCH-01 ร่าง · A9L รายคน ดูกำหนดส่งที่ <a href="../#schedule">หน้าวิชา</a></div>
   </div>
-  <p class="note">อ่าน <a href="../notes/d1.html">เอกสารประกอบการเรียนวันที่ 1</a> เรื่องที่ 3–5 มาก่อน ใบงานนี้ไม่อธิบายทฤษฎีซ้ำ · พิมพ์คำตอบลงช่องบนหน้านี้ได้เลย เบราว์เซอร์ของเครื่องนี้จำไว้ให้ · จบหมวด 6 กดปุ่ม <b>คัดลอกบันทึกแล็บ (Markdown)</b> แล้ววางใน <code>docs/labs/d1.md</code> ของ repo ทีม · หมวด 7 มีปุ่มคัดลอกของตัวเองอีกสองปุ่ม สำหรับ ARCH-01 และ team charter · คำสั่งและวิธีแก้ปัญหาของระบบอยู่ใน <code>RUN.md</code> ที่มากับโค้ด</p>
-  <p class="note warn"><b>วันนี้ห้ามแก้โค้ด</b> ใน <code>app/</code> <code>db/</code> และ <code>docker-compose.yml</code> เพราะระบบตรวจงาน P01 เทียบไฟล์เหล่านี้กับต้นฉบับ v1 จนถึงกำหนดส่ง หมวด 5 จึงให้ <b>ค้นและนับ</b> เท่านั้น การแก้จริงเริ่มในวันที่ 2</p>
+  <p class="note">อ่าน <a href="../notes/d1.html">เอกสารประกอบการเรียนวันที่ 1</a> เรื่องที่ 3–6 มาก่อน ใบงานนี้ไม่อธิบายทฤษฎีซ้ำ · พิมพ์คำตอบลงช่องบนหน้านี้ได้เลย เบราว์เซอร์ของเครื่องนี้จำไว้ให้ · จบหมวด 6 กดปุ่ม <b>คัดลอกบันทึกแล็บ (Markdown)</b> แล้ววางใน <code>docs/labs/d1.md</code> ของ repo ทีม · หมวด 7 มีปุ่มคัดลอกของตัวเองอีกสองปุ่ม สำหรับ ARCH-01 และ team charter · คำสั่งและวิธีแก้ปัญหาของระบบอยู่ใน <code>RUN.md</code> ที่มากับโค้ด</p>
+  <p class="note warn"><b>วันนี้ห้าม commit การแก้โค้ด</b> ใน <code>app/</code> <code>db/</code> และ <code>docker-compose.yml</code> เพราะระบบตรวจงาน P01 เทียบไฟล์เหล่านี้บน <code>main</code> กับต้นฉบับ v1 จนถึงกำหนดส่ง หมวด 5 จึง<b>ลองแก้ใน branch ทิ้ง</b> แล้วคืนค่าก่อนไปหมวด 6 ห้าม commit และห้าม push branch นั้น · การแก้จริงเริ่มในวันที่ 2</p>
 
   <h2>หมวดของวันนี้ <span class="t">แต่ละหมวดจบในตัว และให้ทักษะหนึ่งอย่าง</span></h2>
   <table>
@@ -161,7 +161,7 @@ td .fill{--h:28px}
     <tr><td><b>2</b> อ่านโครงสร้างจากของจริง</td><td>ชี้ได้ว่าระบบมีกี่ชิ้น แต่ละชิ้นรันที่ไหนและทำอะไร แล้วบอกได้ด้วยหลักฐานว่า v1 เป็น Monolith</td><td>ชิ้นส่วนของระบบ</td><td class="time">20 นาที</td></tr>
     <tr><td><b>3</b> ทายก่อนรัน แล้วอ่านผลจาก status code</td><td>เขียนคำทายก่อนลงมือ แล้วใช้ Network คู่กับ log บอกได้ว่าคำขอสำเร็จหรือพลาดที่ฝั่งไหน</td><td><code>## คาดการณ์ก่อนรัน</code></td><td class="time">40 นาที</td></tr>
     <tr><td><b>4</b> ตามคำขอหนึ่งเส้น</td><td>ตามคำขอสร้างใบเบิกจากปุ่มถึงตาราง บอกไฟล์ ส่วน และ SQL ได้ และเห็นว่าการจ่ายของแก้สองตารางในรายการเดียว</td><td>เส้นทางของคำขอ</td><td class="time">40 นาที</td></tr>
-    <tr><td><b>5</b> ประเมินผลกระทบของการเปลี่ยนกฎ</td><td>หาจุดที่ต้องแก้ให้ครบด้วยการค้นในโค้ด โดยยังไม่แก้ แล้วอธิบายได้ว่าทำไมจำนวนจุดจึงเป็นแบบนั้น</td><td>สิ่งที่ทีมแก้ และผลตรวจ</td><td class="time">20 นาที</td></tr>
+    <tr><td><b>5</b> วัด cohesion และ coupling ของ v1</td><td>นับว่ากฎหนึ่งข้อกระจายอยู่กี่ที่และใครรู้ข้างในของคลัง ลองแก้ที่เดียวใน branch ทิ้งให้เห็นว่ากฎหลุด แล้วอธิบายตัวเลขด้วยสองหลักนี้</td><td>สิ่งที่ทีมแก้ และผลตรวจ</td><td class="time">40 นาที</td></tr>
     <tr><td><b>6</b> ส่งหลักฐานผ่าน Pull Request</td><td>วางบันทึกแล็บใน branch เปิด Pull Request ให้เพื่อนตรวจ แล้ว merge เข้า <code>main</code></td><td>ทั้งไฟล์</td><td class="time">20 นาที</td></tr>
     <tr><td><b>7</b> จากแล็บสู่ระบบของทีม <small>(ส่วนที่ 3)</small></td><td>เลือกระบบโจทย์ตามเกณฑ์ เขียน ARCH-01 ข้อ 1–2 เป็นระบบจำลอง แบ่งบทบาทของทีม และโยงสิ่งที่เห็นในแล็บไปที่ระบบของทีม</td><td><code>## เชื่อมกับเอกสารสถาปัตยกรรม</code></td><td class="time">60–75 นาที</td></tr>
   </table>
@@ -169,7 +169,7 @@ td .fill{--h:28px}
     <ol style="margin:4px 0 0;padding-left:20px">
       <li>★ หมวด 1 · P01 อยู่บน <code>main</code> ของ repo ทีม และเปิดระบบได้อย่างน้อย 2 เครื่อง</li>
       <li>★ หมวด 3 · ทดลอง 4 ข้อ มีคำทายที่เขียน <b>ก่อนกด</b> และผลจริง</li>
-      <li>★ หมวด 5 · มีจำนวนจุดที่ต้องแก้ และ <code>git status</code> ไม่มีไฟล์โค้ดที่ถูกแก้</li>
+      <li>★ หมวด 5 · มีจำนวนจุดที่ต้องแก้ ผล T1 และ T2 บัตรวัด v1 และ <code>git status</code> บน <code>main</code> สะอาด</li>
       <li>★ หมวด 6 · <code>docs/labs/d1.md</code> อยู่บน <code>main</code> แล้ว (เติมต่อที่บ้านได้)</li>
       <li>★ หมวด 7 · เลือกระบบโจทย์แล้ว และ ARCH-01 ข้อ 1 มีร่าง</li>
     </ol>
@@ -279,7 +279,7 @@ a1b2c3d (HEAD -&gt; main, <span class="ok">origin/main</span>) d1: นำระ�
 
 <div class="paper pg">
   <h2 id="h2"><span class="tag lab">ในห้อง</span> หมวด 2 · อ่านโครงสร้างจากของจริง <span class="t">20 นาที</span></h2>
-  <p class="conv">ทักษะ: บอกชิ้นส่วนของระบบ ที่รัน และหน้าที่ ด้วยหลักฐานจากไฟล์และคำสั่ง ไม่ใช่จากความจำ · คำถามที่ต้องตอบได้ตอนจบ: <b>v1 เป็น Monolith จริงไหม หลักฐานคืออะไร</b> (เอกสารเรื่องที่ 3 และ 5)</p>
+  <p class="conv">ทักษะ: บอกชิ้นส่วนของระบบ ที่รัน และหน้าที่ ด้วยหลักฐานจากไฟล์และคำสั่ง ไม่ใช่จากความจำ · คำถามที่ต้องตอบได้ตอนจบ: <b>v1 เป็น Monolith จริงไหม หลักฐานคืออะไร</b> (เอกสารเรื่องที่ 3 และ 6)</p>
 
   <h3 class="st" id="s-2-1"><span class="no">2.1</span>ชิ้นที่รันอยู่<span class="who">ผู้อ่านโค้ด · ทุกคนดู</span></h3>
   <p>ใช้ผลของ <code>docker compose ps</code> คู่กับไฟล์ <code>docker-compose.yml</code> เติมตาราง</p>
@@ -397,8 +397,8 @@ curl -s -w "  status %{http_code}\n" http://localhost:3000/api/health     <span 
 </div>
 
 <div class="paper pg">
-  <h2 id="h5"><span class="tag lab">ในห้อง</span> หมวด 5 · ประเมินผลกระทบของการเปลี่ยนกฎ <span class="t">20 นาที</span></h2>
-  <p class="conv">ทักษะ: ประเมินว่าการเปลี่ยนหนึ่งเรื่องกระทบโค้ดกี่จุด ก่อนลงมือแก้ · คำถามที่ต้องตอบได้ตอนจบ: <b>กฎ 1–50 ต้องแก้กี่ที่ และทำไมจึงเป็นตัวเลขนั้น</b> (เอกสารหัวข้อ 3.4 และ 4.5) · <b>วันนี้ค้นและนับเท่านั้น ไม่แก้โค้ด</b></p>
+  <h2 id="h5"><span class="tag lab">ในห้อง</span> หมวด 5 · วัด cohesion และ coupling ของ v1 <span class="t">40 นาที</span></h2>
+  <p class="conv">ทักษะ: ใช้หลัก cohesion และ coupling วัดผลกระทบของการเปลี่ยนเป็นตัวเลข แล้วพิสูจน์ด้วยการลองแก้จริงในที่ที่ทิ้งได้ · คำถามที่ต้องตอบได้ตอนจบ: <b>กฎ 1–50 ต้องแก้กี่ที่ แก้ไม่ครบแล้วเกิดอะไร และหลักข้อใดอธิบายตัวเลขนั้น</b> (เอกสารหัวข้อ 4.5 และเรื่องที่ 5) · <b>ลองแก้ใน branch ทิ้งเท่านั้น ไม่ commit ไม่ push</b></p>
 
   <h3 class="st" id="s-5-1"><span class="no">5.1</span>อ่านคำขอให้ตรงกัน<span class="who">ทั้งทีม</span></h3>
   <p>หัวหน้าฝ่ายซ่อมบำรุงขอ: <b>“เบิกได้ครั้งละ 1 ถึง 50 ชิ้นเท่านั้น ทั้งตอนสร้างใบเบิกและตอนแก้จำนวน และไม่ว่าส่งมาทางไหน จำนวนที่ผิดกฎต้องไม่ถูกบันทึก”</b></p>
@@ -406,7 +406,7 @@ curl -s -w "  status %{http_code}\n" http://localhost:3000/api/health     <span 
   <h3 class="st" id="s-5-2"><span class="no">5.2</span>ทายก่อนค้น<span class="who">ผู้อ่านโค้ด</span></h3>
   <div class="row"><b>คำทาย</b><div class="fill" data-k="c_guess" style="--h:52px" contenteditable="true" data-ph="ต้องแก้ … ที่ ในไฟล์ … ส่วน …"></div></div>
 
-  <h3 class="st" id="s-5-3"><span class="no">5.3</span>ค้นให้ครบทั้งสามชั้น<span class="who">ผู้อ่านโค้ด · ผู้ตรวจนับซ้ำ</span></h3>
+  <h3 class="st" id="s-5-3"><span class="no">5.3</span>Cohesion · กฎจำนวนอยู่กี่ที่ ค้นให้ครบทั้งสามชั้น<span class="who">ผู้อ่านโค้ด · ผู้ตรวจนับซ้ำ</span></h3>
   <p>นับเฉพาะบรรทัดที่ <b>ตรวจ</b> จำนวนเบิก บรรทัดที่แค่อ่านค่า แสดงค่า หรือเขียนลงฐานข้อมูลไม่นับ</p>
 <div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">grep -n "qty" app/server.js                      <span class="c"># เซิร์ฟเวอร์</span>
 grep -n "qty" app/public/index.html app/public/app.js   <span class="c"># หน้าเว็บ · ฟอร์มมีเงื่อนไขไหม</span>
@@ -417,17 +417,64 @@ grep -rn "qty" db/init                           <span class="c"># โครง�
     <tr><td>หน้าเว็บ <code>app/public/</code></td><td><div class="fill" data-k="c_web" style="--h:34px" contenteditable="true"></div></td></tr>
     <tr><td>ฐานข้อมูล <code>db/init</code></td><td><div class="fill" data-k="c_db" style="--h:34px" contenteditable="true"></div></td></tr>
   </table>
+  <div class="q"><b><span>5a</span>ต้องแก้กี่ที่ อยู่ตรงไหน และคำทายตรงไหม</b><div class="fill" data-k="c_count" style="--h:52px" contenteditable="true"></div></div>
 
-  <h3 class="st" id="s-5-4"><span class="no">5.4</span>ยืนยันว่ายังไม่ได้แก้โค้ด<span class="who">ผู้ตรวจ</span></h3>
-<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">git status</pre></div>
-  <div class="exp"><span class="lb">ผลที่ควรเห็น · 5.4</span><span class="at t1">ดูที่ Term 1</span><pre>On branch main
+  <h3 class="st" id="s-5-4"><span class="no">5.4</span>Cohesion · server.js ทำกี่เรื่อง<span class="who">ผู้อ่านโค้ด</span></h3>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">grep -nE "^// (ส่วนที่|[0-9]\.[0-9])" app/server.js   <span class="c"># หัวข้อของแต่ละส่วนในไฟล์</span></pre></div>
+  <p>บอกหน้าที่ของ <code>server.js</code> เป็นประโยคเดียว ใช้คำว่า “และ” เชื่อมทุกเรื่องที่ไฟล์นี้ทำ แล้วนับว่าเป็นงานของกี่เรื่อง (เอกสารหัวข้อ 5.2)</p>
+  <div class="row"><b>ประโยคเดียว</b><div class="fill" data-k="c_concern" style="--h:52px" contenteditable="true" data-ph="server.js ทำ … และ … และ …"></div></div>
+
+  <h3 class="st" id="s-5-5"><span class="no">5.5</span>Coupling · ใครรู้ข้างในของคลังบ้าง<span class="who">ผู้อ่านโค้ด · ผู้ตรวจนับซ้ำ</span></h3>
+  <p><code>stock</code> คือคอลัมน์คงเหลือในตาราง <code>parts</code> ของคลัง · <code>part_name</code> คือชื่อที่คำสั่ง SQL ในส่วน 5.1 ตั้งให้ · หาว่าส่วนใดรู้จักสองชื่อนี้ แล้วแยกว่าเป็นงานของคลังเองหรือไม่ (เอกสารหัวข้อ 5.3)</p>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">grep -n "stock" app/server.js app/public/app.js
+grep -n "part_name" app/server.js app/public/app.js</pre></div>
+  <table>
+    <tr><th style="width:30%">ที่ที่พบ</th><th>ส่วนใดบ้าง (ไฟล์ · ส่วน · บรรทัด) และเป็นงานของคลังเองไหม</th></tr>
+    <tr><td><code>stock</code> ใน <code>server.js</code></td><td><div class="fill" data-k="c_cp_srv" style="--h:52px" contenteditable="true"></div></td></tr>
+    <tr><td><code>stock</code> และ <code>part_name</code> ใน <code>app.js</code></td><td><div class="fill" data-k="c_cp_web" style="--h:52px" contenteditable="true"></div></td></tr>
+  </table>
+  <div class="q"><b><span>5b</span>ถ้าคลังเปลี่ยนวิธีเก็บคงเหลือ เช่น เก็บแยกตามคลังย่อยแทนคอลัมน์ stock ต้องแก้ส่วนใดบ้างที่ไม่ใช่งานของคลัง</b><small>ตอบเป็นจำนวนส่วนพร้อมชื่อส่วน · หลักข้อใดอธิบายตัวเลขนี้</small><div class="fill" data-k="c_coup" style="--h:52px" contenteditable="true"></div></div>
+
+  <h3 class="st" id="s-5-6"><span class="no">5.6</span>ลองแก้กฎที่เดียว ใน branch ทิ้ง<span class="who">ผู้ลงมือ · ทุกคนดู</span></h3>
+  <p>พิสูจน์คำตอบ 5a ด้วยของจริง: แก้กฎเป็น 1–20 <b>เฉพาะในส่วน 5.2 สร้างใบเบิก</b> แล้วดูว่ากฎหลุดทางไหน · ใช้ 20 แทน 50 เพื่อให้ทดลองได้เร็ว · แอปรันด้วย nodemon จึงโหลดโค้ดใหม่เองเมื่อบันทึกไฟล์</p>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">git switch -c try-rule                <span class="c"># branch ทิ้ง · ห้าม push</span></pre></div>
+  <p>เปิด <code>app/server.js</code> ส่วน 5.2 (ค้นคำว่า <code>5.2 สร้าง</code>) แก้บรรทัดตรวจจำนวน<b>บรรทัดเดียว</b> แล้วบันทึกไฟล์</p>
+<div class="twin tvs"><span class="tl">โปรแกรมแก้โค้ด · server.js ส่วน 5.2 เท่านั้น</span><pre class="code"><span class="c">// เดิม</span>
+  if (!Number.isInteger(qty) || qty &lt; 1) {
+<span class="c">// ใหม่</span>
+  if (!Number.isInteger(qty) || qty &lt; 1 || qty &gt; 20) {</pre></div>
+  <div class="exp"><span class="lb">ผลที่ควรเห็น · 5.6</span><span class="at t2">ดูที่ Term 2 (logs -f app)</span><pre>[nodemon] restarting due to changes...
+[nodemon] starting `node server.js`</pre>
+  <p>ถ้าไม่เห็นสองบรรทัดนี้ภายใน 5 วินาที ให้สั่ง <code>docker compose restart app</code></p></div>
+  <p>ทดลองสองข้อบนหน้าเว็บ ดู status ในแท็บ Network แล้วบันทึกผล</p>
+  <table>
+    <tr><th style="width:42%">สิ่งที่ลอง</th><th>status และสิ่งที่เห็นบนบอร์ด</th></tr>
+    <tr><td><b>T1</b> สร้างใบเบิกจำนวน 30 <small style="display:block;color:#5d6878">ข้อความเตือนยังเป็นของเดิม เพราะแก้แค่เงื่อนไข</small></td><td><div class="fill" data-k="c_try1" style="--h:34px" contenteditable="true"></div></td></tr>
+    <tr><td><b>T2</b> สร้างใบเบิกจำนวน 10 แล้วกด <b>แก้จำนวน</b> เป็น 30</td><td><div class="fill" data-k="c_try2" style="--h:34px" contenteditable="true"></div></td></tr>
+  </table>
+  <div class="q"><b><span>5c</span>ผล T1 กับ T2 ต่างกันเพราะอะไร และหลัก cohesion อธิบายเรื่องนี้อย่างไร</b><small>ผู้ใช้ทำอย่างไรจึงได้ใบเบิกเกินกฎ โดยไม่มีข้อผิดพลาดใดเตือน</small><div class="fill" data-k="c_miss" style="--h:76px" contenteditable="true"></div></div>
+
+  <h3 class="st" id="s-5-7"><span class="no">5.7</span>คืนค่า และยืนยันว่าไม่มีโค้ดถูกแก้<span class="who">ผู้ลงมือ · ผู้ตรวจดูผล</span></h3>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง · ตามลำดับนี้</span><pre class="code">git restore app/server.js             <span class="c"># คืนโค้ดเป็นต้นฉบับ v1</span>
+git switch main
+git branch -D try-rule                <span class="c"># ลบ branch ทิ้ง</span>
+git status</pre></div>
+  <div class="exp"><span class="lb">ผลที่ควรเห็น · 5.7</span><span class="at t1">ดูที่ Term 1</span><pre>On branch main
 Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean</pre>
-  <p>ถ้ามีไฟล์ใน <code>app/</code> <code>db/</code> หรือ <code>docker-compose.yml</code> ขึ้นเป็น modified ให้คืนด้วย <code>git restore &lt;ไฟล์&gt;</code> · ไฟล์ <code>.env</code> ไม่ขึ้นในรายการนี้ เพราะ Git ไม่ติดตาม</p></div>
-  <div class="q"><b><span>5a</span>ต้องแก้กี่ที่ อยู่ตรงไหน และคำทายตรงไหม</b><div class="fill" data-k="c_count" style="--h:52px" contenteditable="true"></div></div>
-  <div class="q"><b><span>5b</span>ถ้าแก้ไม่ครบ ลืมไปหนึ่งที่ จะเกิดอะไร และผู้ใช้ทำอย่างไรจึงเจอปัญหานั้น</b><small>วันที่ 2 จะแก้จริงหลังแบ่งโค้ดเป็นชั้น แล้วนับใหม่เพื่อเทียบกับตัวเลขของวันนี้</small><div class="fill" data-k="c_miss" style="--h:76px" contenteditable="true"></div></div>
-  <p class="cp"><b>✓ ผ่านหมวด 5 เมื่อ</b> มีคำทาย จำนวนที่ต้องแก้พร้อมไฟล์และบรรทัด และ <code>git status</code> ไม่มีไฟล์โค้ดที่ถูกแก้</p>
+  <p>ถ้ามีไฟล์ใน <code>app/</code> <code>db/</code> หรือ <code>docker-compose.yml</code> ขึ้นเป็น modified ให้คืนด้วย <code>git restore &lt;ไฟล์&gt;</code> ก่อนไปหมวด 6 · ระบบตรวจ P01 เทียบไฟล์เหล่านี้บน <code>main</code> กับต้นฉบับ · ใบเบิกที่สร้างตอนทดลองเป็นข้อมูล ไม่ใช่โค้ด ไม่ต้องลบ</p></div>
+
+  <h3 class="st" id="s-5-8"><span class="no">5.8</span>บัตรวัด v1 · เก็บไว้เทียบในวันที่ 2<span class="who">ทั้งทีม</span></h3>
+  <p>สรุปเป็นตัวเลขจาก 5.3–5.6 · วันที่ 2 จะตอบคำถามชุดเดียวกันบน v2 ที่แบ่งเป็นโมดูลแล้ว และเติมคอลัมน์ขวา</p>
+  <table>
+    <tr><th style="width:52%">คำถามวัด</th><th>v1 · วันนี้</th><th style="width:18%">v2 · วันที่ 2</th></tr>
+    <tr><td><b>C1</b> ไฟล์ที่มีกฎใบเบิก ทำงานกี่เรื่อง <small>(cohesion · 5.4)</small></td><td><div class="fill" data-k="m_c1" style="--h:34px" contenteditable="true"></div></td><td style="color:#8a9bb4">วัดวันที่ 2</td></tr>
+    <tr><td><b>C2</b> กฎจำนวนเบิกเขียนไว้กี่ที่ในเซิร์ฟเวอร์ <small>(cohesion · 5.3)</small></td><td><div class="fill" data-k="m_c2" style="--h:34px" contenteditable="true"></div></td><td style="color:#8a9bb4">วัดวันที่ 2</td></tr>
+    <tr><td><b>K1</b> ส่วนที่ไม่ใช่งานคลัง แต่อ่านหรือเขียนตาราง parts เอง มีกี่ส่วน <small>(coupling · 5.5)</small></td><td><div class="fill" data-k="m_k1" style="--h:34px" contenteditable="true"></div></td><td style="color:#8a9bb4">วัดวันที่ 2</td></tr>
+    <tr><td><b>T</b> แก้กฎที่เดียวแล้ว กฎยังหลุดทางอื่นไหม <small>(5.6)</small></td><td><div class="fill" data-k="m_t" style="--h:34px" contenteditable="true"></div></td><td style="color:#8a9bb4">วัดวันที่ 2</td></tr>
+  </table>
+  <p class="cp"><b>✓ ผ่านหมวด 5 เมื่อ</b> มีคำทาย จำนวนที่ต้องแก้พร้อมไฟล์และบรรทัด ผล T1 และ T2 พร้อมคำอธิบาย 5c บัตรวัด v1 ครบสี่แถว และ <code>git status</code> บน <code>main</code> ขึ้น working tree clean</p>
 </div>
 
 <div class="paper pg">
@@ -460,10 +507,10 @@ git push -u origin d1-lab</pre></div>
 
 <div class="paper pg">
   <h2 id="h7"><span class="tag lab">ส่วนที่ 3</span> หมวด 7 · จากแล็บสู่ระบบของทีม <span class="t">60–75 นาที</span></h2>
-  <p class="conv">ทักษะ: เลือกระบบโจทย์ที่เขียนต่อได้ทั้งวิชา เขียนบริบทของระบบเป็นระบบจำลอง และใช้สิ่งที่เห็นในแล็บเป็นวิธีคิด · คำถามที่ต้องตอบได้ตอนจบ: <b>ระบบของทีมคืออะไร ใครใช้ และคล้ายหรือต่างจาก v1 อย่างไร</b> (เอกสารเรื่องที่ 6)</p>
+  <p class="conv">ทักษะ: เลือกระบบโจทย์ที่เขียนต่อได้ทั้งวิชา เขียนบริบทของระบบเป็นระบบจำลอง และใช้สิ่งที่เห็นในแล็บเป็นวิธีคิด · คำถามที่ต้องตอบได้ตอนจบ: <b>ระบบของทีมคืออะไร ใครใช้ และคล้ายหรือต่างจาก v1 อย่างไร</b> (เอกสารเรื่องที่ 7)</p>
 
   <h3 class="st" id="s-7-1"><span class="no">7.1</span>เลือกระบบโจทย์<span class="who">ทั้งทีม</span></h3>
-  <p>เสนอระบบที่สมาชิกรู้จักงานดีอย่างน้อยสองระบบ แล้วตรวจกับเกณฑ์สี่ข้อ (เอกสารหัวข้อ 6.1) · <b>ต้องไม่ใช่ระบบเบิกอะไหล่</b> และไม่ใหญ่ทั้งบริษัท เช่น ERP ทั้งระบบ</p>
+  <p>เสนอระบบที่สมาชิกรู้จักงานดีอย่างน้อยสองระบบ แล้วตรวจกับเกณฑ์สี่ข้อ (เอกสารหัวข้อ 7.1) · <b>ต้องไม่ใช่ระบบเบิกอะไหล่</b> และไม่ใหญ่ทั้งบริษัท เช่น ERP ทั้งระบบ</p>
   <table>
     <tr><th style="width:26%">ระบบที่เสนอ</th><th>รู้จักงานดี · ผู้ใช้มากกว่าหนึ่งกลุ่ม · มีข้อมูลต้องเก็บ · มีเรื่องที่คุณภาพสำคัญ</th></tr>
     <tr><td><div class="fill" data-k="sys1" style="--h:34px" contenteditable="true" data-ph="ระบบที่ 1"></div></td><td><div class="fill" data-k="sys1c" style="--h:34px" contenteditable="true" data-ph="ผ่านข้อไหน ไม่ผ่านข้อไหน"></div></td></tr>
@@ -472,7 +519,7 @@ git push -u origin d1-lab</pre></div>
   <div class="row"><b>ระบบที่เลือก และเหตุผล</b><div class="fill" data-k="sys" style="--h:52px" contenteditable="true" data-ph="ชื่อระบบจำลอง · เพราะ …"></div></div>
 
   <h3 class="st" id="s-7-2"><span class="no">7.2</span>ARCH-01 ข้อ 1 · ระบบนี้คืออะไร<span class="who">เจ้าของเอกสาร ARCH</span></h3>
-  <details class="key"><summary>ดูตัวอย่าง ARCH-01 ข้อ 1–2 จากระบบเบิกอะไหล่ (ตารางที่ 1.7 ในเอกสาร)</summary>
+  <details class="key"><summary>ดูตัวอย่าง ARCH-01 ข้อ 1–2 จากระบบเบิกอะไหล่ (ตารางที่ 1.9 ในเอกสาร)</summary>
   <p><b>1. ระบบนี้คืออะไร</b> ระบบเบิกอะไหล่ของฝ่ายซ่อมบำรุง ในโรงงานประกอบแผงวงจรที่มีสี่ไลน์ผลิต ช่างสร้างใบเบิกอะไหล่ที่ต้องใช้กับเครื่องจักร หัวหน้ากะอนุมัติ แล้วสโตร์จ่ายของพร้อมตัดยอดคงเหลือในคลัง ใช้แทนใบเบิกกระดาษ ซึ่งตามไม่ได้ว่าใบไหนค้างอยู่ที่ใคร และยอดในคลังมักไม่ตรงกับของจริง</p>
   <p><b>2. ผู้ใช้และงานหลัก</b></p>
   <table>
@@ -499,7 +546,7 @@ git push -u origin d1-lab</pre></div>
   </table>
 
   <h3 class="st" id="s-7-4"><span class="no">7.4</span>ตรวจว่าเป็นระบบจำลอง<span class="who">ผู้ตรวจ</span></h3>
-  <p>ข้อความใน 7.1–7.3 ต้องไม่ซ้ำกับตัวอย่างระบบเบิกอะไหล่ และต้องไม่มีสิ่งต่อไปนี้ (เอกสารหัวข้อ 6.3) · ตัวเลขที่ใส่ต้องเป็นค่าที่ทีมตั้งเองหรือประมาณ และบอกว่าเป็นค่าประมาณ</p>
+  <p>ข้อความใน 7.1–7.3 ต้องไม่ซ้ำกับตัวอย่างระบบเบิกอะไหล่ และต้องไม่มีสิ่งต่อไปนี้ (เอกสารหัวข้อ 7.3) · ตัวเลขที่ใส่ต้องเป็นค่าที่ทีมตั้งเองหรือประมาณ และบอกว่าเป็นค่าประมาณ</p>
   <ul class="done">
     <li>ชื่อลูกค้า หรือชื่อสินค้าของลูกค้า</li>
     <li>ตัวเลขการผลิตจริง</li>
@@ -555,11 +602,12 @@ git push -u origin d1-lab</pre></div>
   </table>
   <p class="note">งานหลังเรียนทุกข้อทำใน branch แล้วเปิด Pull Request เหมือนในห้อง · ไฟล์ของแต่ละคน (H4) ไม่ชนกับคนอื่น เปิด PR ของตัวเองได้ · ไม่มีเครื่องที่รัน Docker ได้ที่บ้าน ทำ H1–H4 ได้โดยไม่ต้องรันระบบ</p>
   <h3>วันที่ 2 · คุณภาพของระบบและการแบ่งชั้น</h3>
-  <p>ช่วงเช้าใช้ v1 ตัวเดิมวัดคุณภาพจริง เช่น ถ้าฐานข้อมูลหยุดผู้ใช้เห็นอะไร งานหนักงานเดียวทำให้คนอื่นช้าแค่ไหน และข้อมูลยังอยู่ไหมหลัง <code>down -v</code> แล้วเขียน quality scenario ใน ARCH-01 ข้อ 5 ช่วงบ่ายรับ v2 เข้า repo ทีมด้วยคำสั่ง <code>take.sh d2</code> แบ่งโค้ดเป็นชั้น แล้วแก้กฎจำนวนเบิกจริง และนับจุดที่ต้องแก้เทียบกับตัวเลขในหมวด 5</p>
+  <p>ช่วงเช้าใช้ v1 ตัวเดิมวัดคุณภาพจริง เช่น ถ้าฐานข้อมูลหยุดผู้ใช้เห็นอะไร งานหนักงานเดียวทำให้คนอื่นช้าแค่ไหน และข้อมูลยังอยู่ไหมหลัง <code>down -v</code> แล้วเขียน quality scenario ใน ARCH-01 ข้อ 5 ช่วงบ่ายรับ v2 เข้า repo ทีมด้วยคำสั่ง <code>take.sh d2</code> แบ่งโค้ดเป็นชั้น แล้วแก้กฎจำนวนเบิกจริง และเติมบัตรวัดคอลัมน์ v2 เทียบกับตัวเลขของ v1 ในหมวด 5</p>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
 <script>
+
 (function () {
   var KEY = "engse207.sec3.d1.worksheet";
   var store = {};
@@ -614,14 +662,29 @@ git push -u origin d1-lab</pre></div>
       "| หลัง | " + v("i_a_stock") + " | " + v("i_a_stat") + " |", "",
       "- ถ้าไม่มี transaction แล้วแอปล้มกลางทาง (4a): " + v("q4a"), "",
       "## สิ่งที่ทีมแก้ และผลตรวจ", "",
-      "วันที่ 1 ยังไม่แก้โค้ด (P01 ต้องตรงกับต้นฉบับ v1) · ประเมินกฎ “เบิกได้ครั้งละ 1–50 ชิ้น” ด้วยการค้นในโค้ด", "",
+      "วันที่ 1 ไม่ commit การแก้โค้ด (P01 บน main ต้องตรงกับต้นฉบับ v1) · วัดกฎ “เบิกได้ครั้งละ 1–50 ชิ้น” ด้วยหลัก cohesion และ coupling แล้วลองแก้ใน branch ทิ้ง try-rule ซึ่งคืนค่าและลบแล้ว", "",
+      "### Cohesion · กฎจำนวนอยู่กี่ที่", "",
       "- คำทายก่อนค้น: " + v("c_guess"),
       "- เซิร์ฟเวอร์ app/server.js: " + v("c_srv"),
       "- หน้าเว็บ app/public/: " + v("c_web"),
       "- ฐานข้อมูล db/init: " + v("c_db"),
       "- ต้องแก้กี่ที่ และคำทายตรงไหม (5a): " + v("c_count"),
-      "- ถ้าแก้ไม่ครบจะเกิดอะไร (5b): " + v("c_miss"), "",
-      "```text", "<วาง log 2–3 บรรทัดที่เป็นหลักฐาน เช่น POST /api/requisitions -> 400>", "```", "",
+      "- server.js ในประโยคเดียว: " + v("c_concern"), "",
+      "### Coupling · ใครรู้ข้างในของคลัง", "",
+      "- stock ใน server.js: " + v("c_cp_srv"),
+      "- stock และ part_name ใน app.js: " + v("c_cp_web"),
+      "- ถ้าคลังเปลี่ยนวิธีเก็บคงเหลือ ต้องแก้ส่วนใดที่ไม่ใช่งานคลัง (5b): " + v("c_coup"), "",
+      "### ลองแก้กฎเฉพาะส่วน 5.2 เป็น 1–20 ใน branch ทิ้ง", "",
+      "- T1 สร้างจำนวน 30: " + v("c_try1"),
+      "- T2 สร้าง 10 แล้วแก้เป็น 30: " + v("c_try2"),
+      "- ผลต่างกันเพราะอะไร และ cohesion อธิบายอย่างไร (5c): " + v("c_miss"), "",
+      "```text", "<วาง log 2–3 บรรทัดจากการลองใน 5.6 เช่น POST /api/requisitions -> 400 และ PATCH /api/requisitions/7 -> 200>", "```", "",
+      "### บัตรวัด v1 · เติมคอลัมน์ v2 ในวันที่ 2", "",
+      "| คำถามวัด | v1 | v2 |", "|---|---|---|",
+      "| C1 ไฟล์ที่มีกฎใบเบิก ทำงานกี่เรื่อง | " + v("m_c1") + " | วัดวันที่ 2 |",
+      "| C2 กฎจำนวนเบิกเขียนไว้กี่ที่ในเซิร์ฟเวอร์ | " + v("m_c2") + " | วัดวันที่ 2 |",
+      "| K1 ส่วนที่ไม่ใช่งานคลัง แต่อ่านหรือเขียนตาราง parts เอง | " + v("m_k1") + " | วัดวันที่ 2 |",
+      "| T แก้กฎที่เดียวแล้ว กฎยังหลุดทางอื่นไหม | " + v("m_t") + " | วัดวันที่ 2 |", "",
       "## เชื่อมกับเอกสารสถาปัตยกรรม", "",
       "- ระบบโรงงานของทีม: " + v("sys"),
       "- สิ่งที่เห็นใน v1 คล้ายหรือต่างจากระบบโรงงานของทีมอย่างไร (7b): " + v("link1"),
