@@ -192,9 +192,9 @@ td .fill{--h:28px}
     <tr><td><code>git pull</code></td><td>ดึงของล่าสุดจาก GitHub ก่อนเริ่มงานทุกครั้ง</td><td>1.6 6.2</td></tr>
     <tr><td><code>git status</code></td><td>ดูว่าไฟล์ไหนเปลี่ยน ก่อน add ทุกครั้ง</td><td>1.5 5.4 6.2</td></tr>
     <tr><td><code>git switch -c &lt;ชื่อ branch&gt;</code></td><td>สร้าง branch ใหม่สำหรับงานชิ้นหนึ่ง</td><td>6.2 7.7</td></tr>
-    <tr><td><code>git add &lt;ไฟล์&gt;</code></td><td>เลือกเฉพาะไฟล์ที่ตั้งใจ ระบุชื่อไฟล์ ไม่ใช้ <code>git add .</code></td><td>1.5 6.2 7.7</td></tr>
-    <tr><td><code>git commit -m "d1: …"</code></td><td>บันทึกพร้อมข้อความที่บอกว่าเปลี่ยนอะไร</td><td>1.5 6.2 7.7</td></tr>
-    <tr><td><code>git push</code> · <code>git push -u origin &lt;branch&gt;</code></td><td>ส่ง commit ขึ้น GitHub (ครั้งแรกของ branch ใช้แบบหลัง)</td><td>1.5 6.2 7.7</td></tr>
+    <tr><td><code>git add &lt;ไฟล์&gt;</code></td><td>เลือกเฉพาะไฟล์ที่ตั้งใจ ระบุชื่อไฟล์ ไม่ใช้ <code>git add .</code></td><td>1.2 1.5 6.2 7.7</td></tr>
+    <tr><td><code>git commit -m "d1: …"</code></td><td>บันทึกพร้อมข้อความที่บอกว่าเปลี่ยนอะไร</td><td>1.2 1.5 6.2 7.7</td></tr>
+    <tr><td><code>git push</code> · <code>git push -u origin &lt;branch&gt;</code></td><td>ส่ง commit ขึ้น GitHub (ครั้งแรกของ branch ใช้แบบหลัง)</td><td>1.2 1.5 6.2 7.7</td></tr>
     <tr><td><code>git log -1 --oneline</code></td><td>ดู commit ล่าสุด ต้องเห็น <code>origin/…</code> ในวงเล็บ</td><td>1.5</td></tr>
   </table>
 </div>
@@ -208,12 +208,21 @@ td .fill{--h:28px}
   <div class="row"><b>รหัสทีม · ชื่อทีม</b><div class="fill" data-k="team" style="--h:34px" contenteditable="true" data-ph="เช่น S3-T01 · linecheck"></div></div>
   <div class="row"><b>บทบาทวันที่ 1</b><div class="fill" data-k="roles" style="--h:52px" contenteditable="true" data-ph="อ่านโค้ด: … · ลงมือ: … · ตรวจ: …"></div></div>
 
-  <h3 class="st" id="s-1-2"><span class="no">1.2</span>โคลน repo ทีม<span class="who">ทุกคน</span></h3>
+  <h3 class="st" id="s-1-2"><span class="no">1.2</span>โคลน repo ทีม และใส่รหัสทีมใน README<span class="who">ทุกคนโคลน · ผู้ลงมือแก้ README</span></h3>
   <p>ใช้ลิงก์ repo จาก README ของทีม · <b>Windows</b> เก็บไว้ในโฟลเดอร์ของ Ubuntu เช่น <code>~/engse207</code> ไม่ใช่ใต้ <code>/mnt/c</code> เพราะ Docker อ่านไฟล์ช้าและแอปไม่รีสตาร์ตเองเมื่อแก้ไฟล์</p>
 <div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">mkdir -p ~/engse207 &amp;&amp; cd ~/engse207
 git clone https://github.com/&lt;เจ้าของ&gt;/engse207-2569-s3-&lt;ชื่อทีม&gt;.git
 cd engse207-2569-s3-&lt;ชื่อทีม&gt;
 ls                                 <span class="c"># ต้องเห็น README.md docs individual templates</span></pre></div>
+  <p><b>ตรวจรหัสทีมใน README</b> (ผู้ลงมือ คนเดียว) ระบบตรวจงาน REG ว่าบรรทัดแรกของ <code>README.md</code> มีรหัสทีม ส่งภายในวันที่ 1 เวลา 20:00 · รหัสทีมดูจากอีเมล “ENGSE207 2/2569 · สถานะทีม S3-Txx” ที่ได้หลังลงทะเบียน · ยังไม่ได้อีเมลให้ทำขั้นต่อไปก่อน แล้วกลับมาทำข้อนี้ก่อน 20:00</p>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">head -1 README.md                  <span class="c"># ถ้ายังเห็น S3-T?? ให้แก้ใน VS Code ก่อน</span>
+<span class="c"># แก้บรรทัดแรกเป็น # ENGSE207 · S3-T01 · ชื่อทีม แล้วเติมตารางข้อมูลทีม</span>
+git add README.md
+git commit -m "d1: รหัสทีมและข้อมูลทีมใน README"
+git push                           <span class="c"># ครั้งนี้ push ตรงเข้า main ได้ เพราะยังไม่มีโค้ด</span></pre></div>
+  <div class="exp"><span class="lb">ผลที่ควรเห็น · 1.2</span><span class="at t1">ดูที่ Term 1</span><pre><span class="dim">$ head -1 README.md</span>
+# ENGSE207 · <span class="ok">S3-T01</span> · linecheck</pre>
+  <p>รหัสและชื่อทีมของแต่ละทีมจะต่างจากตัวอย่าง · สมาชิกคนอื่นสั่ง <code>git pull</code> ก่อนทำขั้น 1.6</p></div>
 
   <h3 class="st" id="s-1-3"><span class="no">1.3</span>นำระบบเบิกอะไหล่ v1 เข้า repo<span class="who">ผู้ลงมือ · คนเดียว</span></h3>
   <p>ดึงโค้ด v1 จาก repo กลาง <code>engse207-taskboard-bootcamp</code> (tag <code>v1-monolith</code>) มาวางที่รากของ repo ทีม คำสั่งนี้ไม่แตะ <code>README.md</code> <code>.gitignore</code> <code>docs/</code> <code>individual/</code> และ <code>templates/</code> ของทีม</p>
@@ -252,7 +261,7 @@ NAME                 SERVICE   STATUS
   </ul></details>
 
   <h3 class="st" id="s-1-5"><span class="no">1.5</span>commit และ push ทันที ก่อนแตะโค้ด (P01)<span class="who">ผู้ลงมือ</span></h3>
-  <p>repo ทีมยังไม่มีโค้ด ครั้งนี้ครั้งเดียวจึง push ตรงเข้า <code>main</code> ได้ งานชิ้นต่อไปทั้งหมดทำใน branch แล้วเปิด Pull Request (หมวด 6)</p>
+  <p>ยังไม่มีใครแก้โค้ด จึง push ตรงเข้า <code>main</code> ได้เหมือนขั้น 1.2 · หลังจากนี้งานทุกชิ้นทำใน branch แล้วเปิด Pull Request (หมวด 6)</p>
 <div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">git add docker-compose.yml .env.example .taskboard .gitattributes RUN.md app db
 git commit -m "d1: นำระบบเบิกอะไหล่ v1 จาก repo กลาง (ยังไม่แก้โค้ด)"
 git push
@@ -265,7 +274,7 @@ a1b2c3d (HEAD -&gt; main, <span class="ok">origin/main</span>) d1: นำระ�
   <h3 class="st" id="s-1-6"><span class="no">1.6</span>สมาชิกคนอื่นดึงโค้ดแล้วเปิดระบบบนเครื่องตัวเอง<span class="who">สมาชิกคนอื่น</span></h3>
   <p>ที่โฟลเดอร์ repo ทีมของตัวเอง สั่ง <code>git pull</code> แล้วทำขั้น 1.4 · เปิดได้ทุกเครื่องดีที่สุด ขั้นต่ำ 2 เครื่องต่อทีม</p>
   <div class="row"><b>เครื่องที่เปิดระบบได้</b><div class="fill" data-k="run" style="--h:52px" contenteditable="true" data-ph="ชื่อ · Windows/Mac · ได้ หรือ ไม่ได้ (อาการ)"></div></div>
-  <p class="cp"><b>✓ ผ่านหมวด 1 เมื่อ</b> commit P01 มี <code>origin/main</code> และเปิดบน GitHub แล้วเห็น <code>app/</code> <code>db/</code> <code>docker-compose.yml</code> ที่รากของ repo · อย่างน้อย 2 เครื่องเห็นหน้าเหมือนรูปที่ 1</p>
+  <p class="cp"><b>✓ ผ่านหมวด 1 เมื่อ</b> บรรทัดแรกของ <code>README.md</code> บน GitHub มีรหัสทีม · commit P01 มี <code>origin/main</code> และเปิดบน GitHub แล้วเห็น <code>app/</code> <code>db/</code> <code>docker-compose.yml</code> ที่รากของ repo · อย่างน้อย 2 เครื่องเห็นหน้าเหมือนรูปที่ 1</p>
 </div>
 
 <div class="paper pg">
