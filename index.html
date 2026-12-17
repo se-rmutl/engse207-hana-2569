@@ -314,7 +314,7 @@
               <tr style="--c: var(--p1)">
                 <td><b>วันที่ 1</b><small data-day="0">เสาร์</small><span>มองระบบเป็นสถาปัตยกรรม</span></td>
                 <td><span class="lbl">ช่วงเช้า</span>แนะนำรายวิชาและการวัดผล แล้วเริ่มจากคำถามว่าสถาปัตยกรรมต่างจาก requirements และ design ตรงไหน ทีมที่ยังไม่ได้ลงทะเบียนจัดทีม 2–3 คนและลงทะเบียนในช่วงนี้</td>
-                <td><span class="lbl">ช่วงบ่ายถึงค่ำ</span>นำโค้ดระบบเบิกอะไหล่ v1 เข้า repo ทีม รันด้วย Docker Compose แล้วตามคำขอ “สร้างใบเบิก” จากหน้าเว็บไปถึงฐานข้อมูล ทายก่อนว่าถ้าหัวหน้าฝ่ายขอกฎ “เบิกได้ครั้งละ 1–50 ชิ้น” ต้องแก้ที่ไหน (วันนี้ยังไม่แก้โค้ด) ปิดท้ายด้วยการเลือกระบบในโรงงานที่ทีมจะใช้เป็นโจทย์</td>
+                <td><span class="lbl">ช่วงบ่ายถึงค่ำ</span>นำโค้ดระบบเบิกอะไหล่ v1 เข้า repo ทีม รันด้วย Docker Compose แล้วตามคำขอ “สร้างใบเบิก” จากหน้าเว็บไปถึงฐานข้อมูล ทายก่อนว่าถ้าหัวหน้าฝ่ายขอกฎ “เบิกได้ครั้งละ 1–50 ชิ้น” ต้องแก้ที่ไหน แล้วลองแก้ใน branch ทิ้ง (ไม่ commit) เพื่อดูผล และใช้หลัก cohesion กับ coupling อธิบายตัวเลขที่ได้ ปิดท้ายด้วยการเลือกระบบในโรงงานที่ทีมจะใช้เป็นโจทย์</td>
                 <td class="out"><span class="lbl">ส่งงานและสื่อ</span>ส่งในวันนี้: ลงทะเบียนทีม และโค้ด v1 ใน repo<br>ส่งก่อนเริ่มวันที่ 2: team charter บันทึกแล็บ L1 และ ARCH-01 (ร่าง)<br>
                   <span data-gate="D1"><a href="slides/d1.html">สไลด์วันที่ 1</a><br>
                   <a href="notes/d1.html">เอกสารวันที่ 1</a> · <a href="notes/pdf/ENGSE207-SEC3-notes-d1.pdf">PDF</a><br>
@@ -501,7 +501,7 @@ docker run hello-world: ผ่าน / ยังไม่ผ่าน</pre>
           <h3>แม่แบบของ SEC 3</h3>
           <ul class="steps">
             <li>แม่แบบทุกชิ้นอยู่ในโฟลเดอร์ <code>templates/</code> ของ repo เขียนตามวันที่ 1–6 และตั้งใจให้สั้น คัดลอกไปไว้ตาม path ในตารางด้านล่าง README ของ repo บอกว่าใช้ไฟล์ไหนวันไหน</li>
-            <li>บันทึกแล็บ <code>docs/labs/d1.md</code> <code>d2.md</code> <code>d3.md</code> คัดลอกจาก <code>templates/lab-note.md</code> ห้ามลบหัวข้อ “คาดการณ์ก่อนรัน” และ “เชื่อมกับเอกสารสถาปัตยกรรม” ระบบตรวจหาสองหัวข้อนี้</li>
+            <li>บันทึกแล็บ <code>docs/labs/d1.md</code> <code>d2.md</code> <code>d3.md</code> วางจากปุ่มคัดลอกในใบงานของวันนั้น หรือคัดลอกจาก <code>templates/lab-note.md</code> ห้ามลบหัวข้อ “คาดการณ์ก่อนรัน” และ “เชื่อมกับเอกสารสถาปัตยกรรม” ระบบตรวจหาสองหัวข้อนี้</li>
             <li>ถ้าสร้าง repo จากแม่แบบของ SEC 1–2 (<code>engse207-team-template</code>) ไปแล้ว ใช้ repo เดิมต่อได้ แจ้งผู้สอนเพื่อรับแม่แบบของ SEC 3</li>
           </ul>
         </div>
@@ -512,7 +512,7 @@ docker run hello-world: ผ่าน / ยังไม่ผ่าน</pre>
           <thead><tr><th>ไฟล์หรือโฟลเดอร์ใน repo</th><th>งาน</th><th>ส่งก่อน</th></tr></thead>
           <tbody>
             <tr><td>README.md</td><td>รหัสทีมบรรทัดแรก</td><td>สิ้นวันที่ 1</td></tr>
-            <tr><td>docker-compose.yml · app/ · db/</td><td>ระบบเบิกอะไหล่ v1 จาก repo กลาง ยังไม่แก้โค้ด</td><td>สิ้นวันที่ 1</td></tr>
+            <tr><td>docker-compose.yml · app/ · db/</td><td>ระบบเบิกอะไหล่ v1 จาก repo กลาง ไม่ commit การแก้โค้ด</td><td>สิ้นวันที่ 1</td></tr>
             <tr><td>docs/team-charter.md</td><td>สมาชิก บทบาท และกติกาทีม</td><td>เริ่มวันที่ 2</td></tr>
             <tr><td>docs/labs/d1.md · d2.md · d3.md</td><td>บันทึกแล็บ L1–L3 (A6)</td><td>เริ่มวันถัดไป</td></tr>
             <tr><td>docs/arch-01-context.md</td><td>ARCH-01 ร่าง แล้วเป็นฉบับเต็ม</td><td>วันที่ 2 · วันที่ 3</td></tr>
