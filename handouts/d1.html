@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="th">
+<!-- ENGSE207 SEC 3 · ใบงานวันที่ 1 · ฉบับ 1.0 · 17 ธ.ค. 2569 · ระบบเบิกอะไหล่ v1 Monolith -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGSE207 SEC 3 วันที่ 1 · ใบงาน อ่านระบบเบิกอะไหล่ v1 จากของจริง</title>
+<meta name="description" content="ใบงาน ENGSE207 SEC 3 วันที่ 1: นำระบบเบิกอะไหล่ v1 เข้า repo ทีมและรันด้วย Docker Compose อ่านโครงสร้างจากของจริง ทายก่อนรันแล้วอ่าน status code ตามคำขอสร้างใบเบิก ประเมินกฎจำนวนเบิก 1–50 ส่งบันทึกแล็บผ่าน Pull Request และเริ่ม ARCH-01 ของระบบโรงงานของทีม">
+<link rel="icon" href="../../assets/se-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#13294b;--blue:#2459a6;--teal:#0f7f70;--teal-s:#def3ef;--or:#c95f1f;--or-s:#fcece1;--violet:#6a45c4;--muted:#5a6880;--rule:#d7e0ec;--tint:#f3f6fb;--mint:#4f7d10}
+*{box-sizing:border-box}
+body{margin:0;background:#e6ecf3;font-family:"IBM Plex Sans Thai",sans-serif;color:#16233a;font-size:15.5px;line-height:1.65}
+.paper{max-width:210mm;margin:24px auto;background:#fff;padding:14mm 15mm;box-shadow:0 6px 24px #13294b1f}
+.paper + .paper{margin-top:22px}
+h1,h2,h3{color:var(--navy);line-height:1.3;margin:0}
+h1{font-size:23px;margin:4px 0}
+h2{display:flex;align-items:center;gap:10px;font-size:18px;margin:18px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--rule);break-after:avoid}
+h2 .t{font:600 13px "JetBrains Mono",monospace;color:var(--muted);margin-left:auto}
+h3{font-size:16px;margin:12px 0 4px}
+p{margin:0 0 8px}
+a{color:var(--blue)}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--tint);padding:1px 5px;border-radius:4px}
+.top{display:flex;gap:12px;align-items:center}
+.top img{height:40px}
+.meta{font-size:13px;color:var(--muted);line-height:1.45}
+.band{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.band div{padding:10px 12px;border-radius:10px;font-size:14px}
+.band b{display:block;font-size:15px}
+.lab{background:var(--teal-s);border-left:5px solid var(--teal)} .home{background:var(--or-s);border-left:5px solid var(--or)}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:700;vertical-align:2px}
+.tag.lab{background:var(--teal-s);color:var(--teal);border:0} .tag.home{background:var(--or-s);color:var(--or);border:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+th,td{border:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--tint);font-weight:600;color:var(--navy);font-size:13.5px}
+td.time{white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:13px}
+ol.steps{margin:4px 0 8px;padding-left:22px}
+ol.steps li{margin:3px 0}
+.fill{min-height:var(--h,52px);border:1px solid var(--rule);border-radius:8px;padding:4px 9px;font-size:14.5px;line-height:24px;white-space:pre-wrap;
+  background:repeating-linear-gradient(#fff 0 23px,#e8edf4 23px 24px);background-position:0 4px;outline:none}
+.fill:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-s)}
+.fill:empty::before{content:attr(data-ph);color:#98a5b6}
+.q{margin:10px 0 12px;break-inside:avoid}
+.q > b{display:block;font-size:15px;color:var(--navy)}
+.q > b span{font:700 13px "JetBrains Mono",monospace;color:#fff;background:var(--blue);border-radius:5px;padding:0 6px;margin-right:6px}
+.q small{display:block;color:var(--muted);font-size:13px;margin-bottom:3px}
+.ck{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:14.5px;margin:3px 0}
+.ck label{display:inline-flex;gap:6px;align-items:center}
+.ck input{width:15px;height:15px;accent-color:var(--teal)}
+.row{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:start;margin:5px 0}
+.row > b{font-size:14px;color:var(--navy);padding-top:4px}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;font-size:14px}
+.rate div{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--rule);border-radius:8px;padding:3px 8px}
+.rate select{font:inherit;border:1px solid var(--rule);border-radius:6px}
+pre.code{margin:4px 0 10px;padding:9px 12px;border-radius:9px;background:#0f1a2c;color:#dbe6f6;font:13px/1.55 "JetBrains Mono",monospace;overflow:auto;white-space:pre;break-inside:avoid}
+pre.code .c{color:#8a9bb4} pre.code .k{color:#c9f57a} pre.code .s{color:#ffcf8a}
+.file{display:flex;justify-content:space-between;font:600 12.5px "JetBrains Mono",monospace;color:var(--muted);margin-top:8px}
+.file span:last-child{font-family:"IBM Plex Sans Thai",sans-serif;font-weight:600;color:var(--teal)}
+.note{padding:8px 12px;border-radius:9px;background:var(--tint);border-left:4px solid var(--blue);font-size:14px;margin:8px 0}
+.warn{border-left-color:var(--or);background:var(--or-s)}
+details.key{margin:10px 0;border:1px dashed var(--blue);border-radius:9px;padding:6px 12px}
+details.key summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details.key ol{margin:6px 0 0;padding-left:22px;font-size:14.5px}
+.done{list-style:none;padding:0;margin:6px 0}
+.done li{position:relative;padding:3px 0 3px 27px}
+.done li::before{content:"";position:absolute;left:0;top:8px;width:15px;height:15px;border:2px solid var(--teal);border-radius:4px}
+.bar{position:fixed;right:14px;top:12px;display:flex;gap:8px;z-index:5}
+.bar a,.bar button{font:600 14px "IBM Plex Sans Thai",sans-serif;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:6px 12px;color:var(--navy);text-decoration:none;cursor:pointer}
+.bar button.go{background:var(--teal);border-color:var(--teal);color:#fff}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:9px;padding:8px 14px;font-size:14px;opacity:0;transition:opacity .3s;z-index:6}
+.toast.on{opacity:1}
+.pg{break-before:page;page-break-before:always}
+@media (max-width:640px){.paper{padding:16px;margin:0}.band,.row{grid-template-columns:1fr}.rate{grid-template-columns:1fr 1fr}.bar{position:static;justify-content:flex-end;padding:8px}}
+@media print{@page{size:A4;margin:10mm 12mm}body{background:#fff;font-size:13.5px}.paper{margin:0;padding:0;box-shadow:none;max-width:none}.bar,.toast,.noprint{display:none!important}details.key{display:none}.paper + .paper{margin-top:0}}
+h2[id]{scroll-margin-top:64px}
+
+/* ===== ฉบับปรับ 10 ธ.ค. 2569: ขั้นย่อย ผลที่ควรเห็น เช็คพ้อยต์ และรูป ===== */
+.conv{font-size:13px;color:var(--muted);margin:4px 0 8px}
+h3.st{display:flex;gap:8px;align-items:baseline;font-size:15.5px;margin:16px 0 4px;break-after:avoid;scroll-margin-top:64px}
+h3.st .no{font:700 12.5px "JetBrains Mono",monospace;color:#fff;background:var(--navy);border-radius:5px;padding:1px 7px;flex:none}
+h3.st .who{margin-left:auto;font:600 12px "IBM Plex Sans Thai",sans-serif;color:var(--violet);white-space:nowrap}
+.exp{margin:6px 0 10px;border:1px solid #b5ddd5;background:#f4fbf9;border-radius:9px;padding:6px 10px 8px;break-inside:avoid}
+.exp > .lb{display:block;font:700 12.5px "IBM Plex Sans Thai",sans-serif;color:var(--teal);margin-bottom:4px}
+.exp > .lb::before{content:"✓ ";}
+.exp pre{margin:0;padding:8px 11px;border-radius:7px;background:#0f1a2c;color:#dbe6f6;font:12.5px/1.55 "JetBrains Mono",monospace;white-space:pre;overflow:auto}
+.exp pre .ok{color:#7ee787} .exp pre .dim{color:#8a9bb4} .exp pre .y{color:#ffcf8a}
+.exp p{margin:4px 0 0;font-size:13.5px}
+.cp{margin:12px 0 6px;padding:7px 12px;border-radius:9px;background:#e3f1e6;border-left:4px solid #1f6b33;font-size:14px;break-inside:avoid}
+.cp b{color:#1f6b33}
+.combo{border-left-color:var(--violet);background:#efe9fb}
+.combo ul{margin:4px 0 0;padding-left:20px}
+figure.wf{margin:10px 0 12px;break-inside:avoid}
+figure.wf svg,figure.wf img{display:block;width:100%;height:auto}
+figure.wf img{border:1px solid var(--rule);border-radius:8px}
+figure.wf figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+figure.wf figcaption b{color:#16233a}
+.wf{font-family:"IBM Plex Sans Thai",sans-serif;font-size:13px;fill:#16233a}
+.wf .b{font-weight:600;font-size:14px}.wf .s{font-size:12px;fill:#5a6880}.wf .m{font-family:"JetBrains Mono",monospace;font-size:11.5px;fill:#13294b}
+.wf .mw{font-family:"JetBrains Mono",monospace;font-size:11.5px;fill:#dbe6f6}.wf .mg{font-family:"JetBrains Mono",monospace;font-size:11.5px;fill:#7ee787}
+.wf .o{font-weight:700;fill:#c95f1f}.wf .r{font-weight:700;fill:#b3261e}.wf .g{font-weight:700;fill:#1f6b33}.wf .w{fill:#fff;font-weight:700}
+.wf .n{fill:#fff;stroke:#d7e0ec;stroke-width:1.5}.wf .nb{fill:#e5edfa;stroke:#2459a6;stroke-width:1.6}.wf .nt{fill:#def3ef;stroke:#0f7f70;stroke-width:1.6}
+.wf .no{fill:#fcece1;stroke:#c95f1f;stroke-width:1.6}.wf .nk{fill:#e3f1e6;stroke:#1f6b33;stroke-width:1.6}.wf .nv{fill:#efe9fb;stroke:#6a45c4;stroke-width:1.6}
+.wf .nof{fill:#c95f1f}.wf .nr{fill:#fdecea;stroke:#b3261e;stroke-width:1.6}.wf .nd{fill:#0f1a2c}.wf .nn{fill:#13294b}.wf .ng{fill:#f3f6fb;stroke:#d7e0ec;stroke-width:1.2}
+.wf .zone{fill:#f7f9fc;stroke:#a9b8cc;stroke-width:1.4;stroke-dasharray:6 5}
+.wf .e{stroke:#13294b;stroke-width:1.8;fill:none}.wf .em{stroke:#5a6880;stroke-width:1.6;fill:none}.wf .er{stroke:#b3261e;stroke-width:1.8;fill:none}
+.wf .eo{stroke:#c95f1f;stroke-width:2;fill:none}.wf .eb{stroke:#2459a6;stroke-width:2;fill:none}.wf .et{stroke:#0f7f70;stroke-width:2;fill:none}.wf .dash{stroke-dasharray:6 5}
+@media print{.exp,.cp,figure.wf{break-inside:avoid}}
+
+/* ===== ป้ายหน้าต่าง Terminal (11 ธ.ค. 2569) ===== */
+.t1{--tc:#2459a6}.t2{--tc:#6a45c4}.t3{--tc:#11869a}.tcon{--tc:#c95f1f}.tvs{--tc:#5d6878}
+.twin{position:relative;margin:16px 0 10px;break-inside:avoid}
+.twin > pre.code{margin:0;border-left:6px solid var(--tc)}
+.twin .tl,.tkey,.exp .at{display:inline-block;font:700 11.5px/1.5 "JetBrains Mono",monospace;color:#fff;background:var(--tc);border-radius:10px;padding:0 9px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.twin .tl{position:absolute;top:-10px;right:12px;box-shadow:0 0 0 2px #fff}
+.tkey{margin:0 1px}
+.exp .at{float:right;margin-left:8px}
+
+/* ===== ฉบับ 1.8 (13 ธ.ค. 2569): การ์ดคำสั่ง ปุ่มล้างคำตอบ ป้ายเติมที่บ้าน ===== */
+.bar button.clr{color:#b3261e;border-color:#efc7c3}
+.bar button.clr.arm{background:#b3261e;border-color:#b3261e;color:#fff}
+.hm{display:inline-block;font:600 12px "IBM Plex Sans Thai",sans-serif;color:var(--or);background:var(--or-s);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+table.cmd{font-size:13.5px}
+table.cmd td:first-child{white-space:nowrap}
+table.cmd td:first-child code{font-size:12.5px}
+table.cmd td:last-child{white-space:nowrap;font:600 12px "JetBrains Mono",monospace;color:var(--muted)}
+table.cmd tr.grp td{background:var(--tint);font:600 13px "IBM Plex Sans Thai",sans-serif;color:var(--navy);white-space:normal}
+.cond{margin:6px 0 8px;padding-left:22px}
+.cond li{margin:2px 0}
+td .fill{--h:28px}
+.q > b span.hm{font:600 12px "IBM Plex Sans Thai",sans-serif;color:var(--or);background:var(--or-s);border-radius:999px;padding:0 8px;margin:0 0 0 6px}
+.cbtn{font:600 13px inherit;padding:6px 12px;border-radius:8px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer}
+.cbtn:hover{background:var(--teal);color:#fff}
+@media print{.cbtn{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="w-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#13294b"/></marker>
+<marker id="w-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6880"/></marker>
+</defs></svg>
+<div class="bar"><a href="../#schedule">← หน้าวิชา</a><button type="button" id="copy" class="go">คัดลอกบันทึกแล็บ (Markdown)</button><button type="button" id="clear" class="clr" title="ลบคำตอบที่เบราว์เซอร์เครื่องนี้จำไว้">ล้างคำตอบบนเครื่องนี้</button><button type="button" onclick="window.print()">พิมพ์</button></div>
+
+<div class="paper">
+  <div class="top"><img src="../../assets/rmutl-logo.jpeg" alt=""><img src="../../assets/se-logo.png" alt="">
+    <div class="meta">ENGSE207 สถาปัตยกรรมซอฟต์แวร์ · SEC 3 · ภาค 2/2569 · วันที่ 1 · CLO1, CLO2, CLO4<br>ใบงานวันที่ 1 ฉบับ 1.0 · ระบบเบิกอะไหล่ v1 Monolith · บันทึกแล็บ L1 (ส่วนแรกของ ARCH-04) และ ARCH-01 ร่าง</div></div>
+  <h1>ใบงานวันที่ 1 · อ่านระบบเบิกอะไหล่ v1 จากของจริง และเริ่มเอกสารของทีม</h1>
+  <div class="band">
+    <div class="lab"><b>ในห้อง · เครื่องของตัวเอง · ทั้งวัน</b>หมวด 1–6 หลังเรื่องที่ 3–5 · หมวด 7 ในส่วนที่ 3 ต่อจากเรื่องที่ 6</div>
+    <div class="home"><b>หลังเรียน · ส่งก่อนเริ่มวันที่ 2</b>L1 บันทึกแล็บ · D02 team charter · D03 ARCH-01 ร่าง · A9L รายคน ดูกำหนดส่งที่ <a href="../#schedule">หน้าวิชา</a></div>
+  </div>
+  <p class="note">อ่าน <a href="../notes/d1.html">เอกสารประกอบการเรียนวันที่ 1</a> เรื่องที่ 3–5 มาก่อน ใบงานนี้ไม่อธิบายทฤษฎีซ้ำ · พิมพ์คำตอบลงช่องบนหน้านี้ได้เลย เบราว์เซอร์ของเครื่องนี้จำไว้ให้ · จบหมวด 6 กดปุ่ม <b>คัดลอกบันทึกแล็บ (Markdown)</b> แล้ววางใน <code>docs/labs/d1.md</code> ของ repo ทีม · หมวด 7 มีปุ่มคัดลอกของตัวเองอีกสองปุ่ม สำหรับ ARCH-01 และ team charter · คำสั่งและวิธีแก้ปัญหาของระบบอยู่ใน <code>RUN.md</code> ที่มากับโค้ด</p>
+  <p class="note warn"><b>วันนี้ห้ามแก้โค้ด</b> ใน <code>app/</code> <code>db/</code> และ <code>docker-compose.yml</code> เพราะระบบตรวจงาน P01 เทียบไฟล์เหล่านี้กับต้นฉบับ v1 จนถึงกำหนดส่ง หมวด 5 จึงให้ <b>ค้นและนับ</b> เท่านั้น การแก้จริงเริ่มในวันที่ 2</p>
+
+  <h2>หมวดของวันนี้ <span class="t">แต่ละหมวดจบในตัว และให้ทักษะหนึ่งอย่าง</span></h2>
+  <table>
+    <tr><th style="width:24%">หมวด</th><th>จบหมวดนี้ ทำได้</th><th style="width:24%">ลงในบันทึกแล็บตรงไหน</th><th class="time" style="width:9%">เวลาโดยประมาณ</th></tr>
+    <tr><td><b>1</b> นำระบบเข้า repo ทีม และเปิดให้รันได้</td><td>ใช้ Git กับ Docker Compose นำโค้ดจาก repo กลางเข้า repo ทีม รันได้ แล้วส่งงานโดยไม่ทำให้ระบบตรวจตก</td><td>หัวตาราง: บทบาท เครื่องที่รันได้ commit P01</td><td class="time">35 นาที</td></tr>
+    <tr><td><b>2</b> อ่านโครงสร้างจากของจริง</td><td>ชี้ได้ว่าระบบมีกี่ชิ้น แต่ละชิ้นรันที่ไหนและทำอะไร แล้วบอกได้ด้วยหลักฐานว่า v1 เป็น Monolith</td><td>ชิ้นส่วนของระบบ</td><td class="time">20 นาที</td></tr>
+    <tr><td><b>3</b> ทายก่อนรัน แล้วอ่านผลจาก status code</td><td>เขียนคำทายก่อนลงมือ แล้วใช้ Network คู่กับ log บอกได้ว่าคำขอสำเร็จหรือพลาดที่ฝั่งไหน</td><td><code>## คาดการณ์ก่อนรัน</code></td><td class="time">40 นาที</td></tr>
+    <tr><td><b>4</b> ตามคำขอหนึ่งเส้น</td><td>ตามคำขอสร้างใบเบิกจากปุ่มถึงตาราง บอกไฟล์ ส่วน และ SQL ได้ และเห็นว่าการจ่ายของแก้สองตารางในรายการเดียว</td><td>เส้นทางของคำขอ</td><td class="time">40 นาที</td></tr>
+    <tr><td><b>5</b> ประเมินผลกระทบของการเปลี่ยนกฎ</td><td>หาจุดที่ต้องแก้ให้ครบด้วยการค้นในโค้ด โดยยังไม่แก้ แล้วอธิบายได้ว่าทำไมจำนวนจุดจึงเป็นแบบนั้น</td><td>สิ่งที่ทีมแก้ และผลตรวจ</td><td class="time">20 นาที</td></tr>
+    <tr><td><b>6</b> ส่งหลักฐานผ่าน Pull Request</td><td>วางบันทึกแล็บใน branch เปิด Pull Request ให้เพื่อนตรวจ แล้ว merge เข้า <code>main</code></td><td>ทั้งไฟล์</td><td class="time">20 นาที</td></tr>
+    <tr><td><b>7</b> จากแล็บสู่ระบบของทีม <small>(ส่วนที่ 3)</small></td><td>เลือกระบบโจทย์ตามเกณฑ์ เขียน ARCH-01 ข้อ 1–2 เป็นระบบจำลอง แบ่งบทบาทของทีม และโยงสิ่งที่เห็นในแล็บไปที่ระบบของทีม</td><td><code>## เชื่อมกับเอกสารสถาปัตยกรรม</code></td><td class="time">60–75 นาที</td></tr>
+  </table>
+  <div class="note"><b>ขั้นต่ำที่ต้องได้ในห้อง (★)</b> ทำตามลำดับนี้ก่อน
+    <ol style="margin:4px 0 0;padding-left:20px">
+      <li>★ หมวด 1 · P01 อยู่บน <code>main</code> ของ repo ทีม และเปิดระบบได้อย่างน้อย 2 เครื่อง</li>
+      <li>★ หมวด 3 · ทดลอง 4 ข้อ มีคำทายที่เขียน <b>ก่อนกด</b> และผลจริง</li>
+      <li>★ หมวด 5 · มีจำนวนจุดที่ต้องแก้ และ <code>git status</code> ไม่มีไฟล์โค้ดที่ถูกแก้</li>
+      <li>★ หมวด 6 · <code>docs/labs/d1.md</code> อยู่บน <code>main</code> แล้ว (เติมต่อที่บ้านได้)</li>
+      <li>★ หมวด 7 · เลือกระบบโจทย์แล้ว และ ARCH-01 ข้อ 1 มีร่าง</li>
+    </ol>
+    งานที่มีป้าย <span class="hm">เติมที่บ้าน</span> ไม่ต้องทำในห้อง ทำต่อก่อนเริ่มวันที่ 2</div>
+  <p class="conv">วิธีอ้างถึง: <b>เลขขั้นมีจุด</b> เช่น 3.2 คือขั้นที่ 2 ของหมวด 3 · <b>รหัสคำถามมีตัวอักษร</b> เช่น 3a คือช่องคำตอบ · แต่ละขั้นมีกล่อง <b style="color:#0f7f70">✓ ผลที่ควรเห็น</b> ให้เทียบกับจอของตัวเองก่อนไปขั้นถัดไป</p>
+  <p class="conv"><b>ป้ายมุมขวาบนของกรอบคำสั่งบอกว่าพิมพ์ที่ไหน:</b> <span class="tkey t1">Term 1 · คำสั่ง</span> Terminal หลักที่โฟลเดอร์ repo ทีม · <span class="tkey t2">Term 2 · log</span> Terminal หน้าต่างที่สอง เปิด log ทิ้งไว้ · <span class="tkey tcon">Console · DevTools</span> ในเบราว์เซอร์ · <b>Windows</b> ใช้ Terminal ของ Ubuntu (WSL 2) และเปิด DevTools ด้วย F12 · <b>macOS</b> ใช้ Terminal และเปิด DevTools ด้วย Option + Cmd + I</p>
+
+  <h3 id="cmd">การ์ดคำสั่งวันที่ 1 <span class="hm" style="color:var(--blue);background:#e5edfa">ใช้ทั้งวัน</span></h3>
+  <p class="conv">ครั้งแรกที่ใช้ ใบงานให้คำสั่งเต็มในกรอบ ครั้งต่อไปให้พิมพ์เองจากการ์ดนี้ · ตัวเลขขวาสุดคือขั้นที่ใช้</p>
+  <table class="cmd">
+    <tr class="grp"><td colspan="3">Docker Compose · พิมพ์ที่โฟลเดอร์ราก repo ทีม</td></tr>
+    <tr><td><code>docker compose up -d --build</code></td><td>สร้าง image แล้วเปิดระบบเบื้องหลัง</td><td>1.4</td></tr>
+    <tr><td><code>docker compose ps</code></td><td>ดูชื่อ container สถานะ และพอร์ต</td><td>1.4 2.1</td></tr>
+    <tr><td><code>docker compose logs -f app</code></td><td>ดู log ของ app ต่อเนื่อง เปิดทิ้งไว้ที่ Term 2</td><td>3.1</td></tr>
+    <tr><td><code>docker compose stop db</code> · <code>start db</code></td><td>หยุดและเปิดฐานข้อมูล</td><td>3.3</td></tr>
+    <tr><td><code>docker compose exec db psql -U partsreq -d partsreq</code></td><td>เข้าไปดูข้อมูลในฐานข้อมูล พิมพ์ <code>\q</code> เพื่อออก</td><td>4.2 4.3</td></tr>
+    <tr class="grp"><td colspan="3">ค้นในโค้ด</td></tr>
+    <tr><td><code>grep -n "คำ" ไฟล์</code></td><td>ค้นคำพร้อมเลขบรรทัด (<code>-r</code> ค้นทั้งโฟลเดอร์) · ใน VS Code ใช้ Ctrl + Shift + F หรือ Cmd + Shift + F</td><td>2.2 5.3</td></tr>
+    <tr class="grp"><td colspan="3">Git · ลำดับ ตรวจ → เลือกไฟล์ → บันทึก → ส่ง</td></tr>
+    <tr><td><code>git pull</code></td><td>ดึงของล่าสุดจาก GitHub ก่อนเริ่มงานทุกครั้ง</td><td>1.6 6.2</td></tr>
+    <tr><td><code>git status</code></td><td>ดูว่าไฟล์ไหนเปลี่ยน ก่อน add ทุกครั้ง</td><td>1.5 5.4 6.2</td></tr>
+    <tr><td><code>git switch -c &lt;ชื่อ branch&gt;</code></td><td>สร้าง branch ใหม่สำหรับงานชิ้นหนึ่ง</td><td>6.2 7.7</td></tr>
+    <tr><td><code>git add &lt;ไฟล์&gt;</code></td><td>เลือกเฉพาะไฟล์ที่ตั้งใจ ระบุชื่อไฟล์ ไม่ใช้ <code>git add .</code></td><td>1.5 6.2 7.7</td></tr>
+    <tr><td><code>git commit -m "d1: …"</code></td><td>บันทึกพร้อมข้อความที่บอกว่าเปลี่ยนอะไร</td><td>1.5 6.2 7.7</td></tr>
+    <tr><td><code>git push</code> · <code>git push -u origin &lt;branch&gt;</code></td><td>ส่ง commit ขึ้น GitHub (ครั้งแรกของ branch ใช้แบบหลัง)</td><td>1.5 6.2 7.7</td></tr>
+    <tr><td><code>git log -1 --oneline</code></td><td>ดู commit ล่าสุด ต้องเห็น <code>origin/…</code> ในวงเล็บ</td><td>1.5</td></tr>
+  </table>
+</div>
+
+<div class="paper pg">
+  <h2 id="h1"><span class="tag lab">ในห้อง</span> หมวด 1 · นำระบบเข้า repo ทีม และเปิดให้รันได้ <span class="t">35 นาที</span></h2>
+  <p class="conv">ทักษะ: ใช้ Git กับ Docker Compose ให้ระบบของทีมรันได้ และส่งงานชิ้นแรกโดยไม่ทำให้ระบบตรวจตก · คำถามที่ต้องตอบได้ตอนจบ: <b>ระบบของทีมรันได้ และ P01 ผ่านแล้วหรือยัง</b></p>
+
+  <h3 class="st" id="s-1-1"><span class="no">1.1</span>แบ่งบทบาทของวันที่ 1<span class="who">ทุกคน</span></h3>
+  <p><b>ผู้อ่านโค้ด</b> หาไฟล์และบรรทัด แล้วอธิบายให้ทีมฟัง · <b>ผู้ลงมือ</b> พิมพ์คำสั่งในหมวด 1 และกดในหมวด 3 · <b>ผู้ตรวจ</b> เทียบผลกับกล่องผลที่ควรเห็น และรีวิว Pull Request ในหมวด 6 · ทีม 2 คน ให้คนหนึ่งเป็นทั้งผู้อ่านโค้ดและผู้ตรวจ · ทุกคนยังเปิดระบบบนเครื่องตัวเอง</p>
+  <div class="row"><b>รหัสทีม · ชื่อทีม</b><div class="fill" data-k="team" style="--h:34px" contenteditable="true" data-ph="เช่น S3-T01 · linecheck"></div></div>
+  <div class="row"><b>บทบาทวันที่ 1</b><div class="fill" data-k="roles" style="--h:52px" contenteditable="true" data-ph="อ่านโค้ด: … · ลงมือ: … · ตรวจ: …"></div></div>
+
+  <h3 class="st" id="s-1-2"><span class="no">1.2</span>โคลน repo ทีม<span class="who">ทุกคน</span></h3>
+  <p>ใช้ลิงก์ repo จาก README ของทีม · <b>Windows</b> เก็บไว้ในโฟลเดอร์ของ Ubuntu เช่น <code>~/engse207</code> ไม่ใช่ใต้ <code>/mnt/c</code> เพราะ Docker อ่านไฟล์ช้าและแอปไม่รีสตาร์ตเองเมื่อแก้ไฟล์</p>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">mkdir -p ~/engse207 &amp;&amp; cd ~/engse207
+git clone https://github.com/&lt;เจ้าของ&gt;/engse207-2569-s3-&lt;ชื่อทีม&gt;.git
+cd engse207-2569-s3-&lt;ชื่อทีม&gt;
+ls                                 <span class="c"># ต้องเห็น README.md docs individual templates</span></pre></div>
+
+  <h3 class="st" id="s-1-3"><span class="no">1.3</span>นำระบบเบิกอะไหล่ v1 เข้า repo<span class="who">ผู้ลงมือ · คนเดียว</span></h3>
+  <p>ดึงโค้ด v1 จาก repo กลาง <code>engse207-taskboard-bootcamp</code> (tag <code>v1-monolith</code>) มาวางที่รากของ repo ทีม คำสั่งนี้ไม่แตะ <code>README.md</code> <code>.gitignore</code> <code>docs/</code> <code>individual/</code> และ <code>templates/</code> ของทีม</p>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">curl -fsSL https://github.com/se-rmutl/engse207-taskboard-bootcamp/archive/refs/tags/v1-monolith.tar.gz \
+  | tar -xz --strip-components=1 --exclude='*/README.md' --exclude='*/.gitignore'
+git status</pre></div>
+  <div class="exp"><span class="lb">ผลที่ควรเห็น · 1.3</span><span class="at t1">ดูที่ Term 1</span><pre><span class="dim">$ git status</span>
+Untracked files:
+        .env.example
+        .taskboard
+        RUN.md
+        app/
+        db/
+        docker-compose.yml</pre>
+  <p>บางเครื่องเห็น <code>.gitattributes</code> เป็น modified ด้วย ไม่เป็นไร</p></div>
+
+  <h3 class="st" id="s-1-4"><span class="no">1.4</span>เปิดระบบ แล้วตรวจสุขภาพ<span class="who">ผู้ลงมือ</span></h3>
+  <p>เปิด Docker Desktop รอจนขึ้น <b>Engine running</b> แล้วสั่งที่โฟลเดอร์ราก repo ทีม</p>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">docker compose up -d --build       <span class="c"># ครั้งแรก 2–5 นาที</span>
+docker compose ps
+curl -s http://localhost:3000/api/health</pre></div>
+  <div class="exp"><span class="lb">ผลที่ควรเห็น · 1.4 (ตัดคอลัมน์ให้สั้น · ชื่อโฟลเดอร์ของทีมจะแทน &lt;โฟลเดอร์&gt;)</span><span class="at t1">ดูที่ Term 1</span><pre><span class="dim">$ docker compose ps</span>
+NAME                 SERVICE   STATUS
+&lt;โฟลเดอร์&gt;-app-1     app       <span class="ok">Up 10 seconds</span>
+&lt;โฟลเดอร์&gt;-db-1      db        <span class="ok">Up 16 seconds (healthy)</span>
+<span class="dim">$ curl -s http://localhost:3000/api/health</span>
+{"app":"ok","db":"ok","time":"…"}</pre></div>
+  <p>เปิด <code>http://localhost:3000</code> ในเบราว์เซอร์ ต้องเห็นหน้าเดียวกับรูปที่ 1</p>
+  <figure class="wf" id="fig-1"><img src="img/d1-v1-board.jpg" alt="หน้าจอระบบเบิกอะไหล่ v1 มีแถบสรุป ฟอร์มสร้างใบเบิก และบอร์ดสามคอลัมน์ รออนุมัติ อนุมัติแล้ว รอจ่าย และจ่ายแล้ว" width="1180" height="655"><figcaption><b>รูปที่ 1</b> หน้าที่ควรเห็นที่ localhost:3000 ข้อมูลตั้งต้นมีใบเบิก 5 ใบ (รออนุมัติ 2 · รอจ่าย 1 · จ่ายแล้ว 2) และตารางคลังอะไหล่ 6 รายการอยู่ใต้บอร์ด</figcaption></figure>
+  <details class="key"><summary>เปิดระบบไม่ได้ภายใน 10 นาที (อย่าให้ทั้งทีมค้าง)</summary><ul>
+    <li><b>Cannot connect to the Docker daemon:</b> ยังไม่เปิด Docker Desktop หรือยังไม่ขึ้น Engine running · Windows ตรวจ Settings › Resources › WSL integration ว่าเปิด Ubuntu แล้ว</li>
+    <li><b>permission denied ตอนเรียก docker (WSL):</b> ปิดแล้วเปิด Terminal ของ Ubuntu ใหม่หลังติดตั้ง Docker Desktop</li>
+    <li><b>port is already allocated (3000 หรือ 5433):</b> <code>cp .env.example .env</code> แล้วแก้ <code>APP_PORT=3001</code> หรือ <code>DB_HOST_PORT=5434</code> แล้ว <code>docker compose up -d</code> ใหม่ · ไฟล์ <code>.env</code> ไม่ขึ้น Git จึงไม่กระทบ P01</li>
+    <li><b>เครื่องนี้ยังไม่พร้อม:</b> ทำต่อบนจอของเพื่อนในทีม แล้วจดอาการและข้อความ error ในช่อง “เครื่องที่เปิดระบบได้” (1.6)</li>
+    <li><b>อาการอื่น:</b> ดูตารางติดปัญหาใน <code>RUN.md</code> ข้อ 6</li>
+  </ul></details>
+
+  <h3 class="st" id="s-1-5"><span class="no">1.5</span>commit และ push ทันที ก่อนแตะโค้ด (P01)<span class="who">ผู้ลงมือ</span></h3>
+  <p>repo ทีมยังไม่มีโค้ด ครั้งนี้ครั้งเดียวจึง push ตรงเข้า <code>main</code> ได้ งานชิ้นต่อไปทั้งหมดทำใน branch แล้วเปิด Pull Request (หมวด 6)</p>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">git add docker-compose.yml .env.example .taskboard .gitattributes RUN.md app db
+git commit -m "d1: นำระบบเบิกอะไหล่ v1 จาก repo กลาง (ยังไม่แก้โค้ด)"
+git push
+git log -1 --oneline               <span class="c"># จด hash 7 ตัวแรก</span></pre></div>
+  <div class="exp"><span class="lb">ผลที่ควรเห็น · 1.5</span><span class="at t1">ดูที่ Term 1</span><pre><span class="dim">$ git log -1 --oneline</span>
+a1b2c3d (HEAD -&gt; main, <span class="ok">origin/main</span>) d1: นำระบบเบิกอะไหล่ v1 จาก repo กลาง (ยังไม่แก้โค้ด)</pre>
+  <p>มี <code>origin/main</code> ในวงเล็บแปลว่าขึ้น GitHub แล้ว · hash ของทีมจะเป็นตัวอื่น</p></div>
+  <div class="row"><b>commit P01</b><div class="fill" data-k="p01" style="--h:34px" contenteditable="true" data-ph="hash 7 ตัว"></div></div>
+
+  <h3 class="st" id="s-1-6"><span class="no">1.6</span>สมาชิกคนอื่นดึงโค้ดแล้วเปิดระบบบนเครื่องตัวเอง<span class="who">สมาชิกคนอื่น</span></h3>
+  <p>ที่โฟลเดอร์ repo ทีมของตัวเอง สั่ง <code>git pull</code> แล้วทำขั้น 1.4 · เปิดได้ทุกเครื่องดีที่สุด ขั้นต่ำ 2 เครื่องต่อทีม</p>
+  <div class="row"><b>เครื่องที่เปิดระบบได้</b><div class="fill" data-k="run" style="--h:52px" contenteditable="true" data-ph="ชื่อ · Windows/Mac · ได้ หรือ ไม่ได้ (อาการ)"></div></div>
+  <p class="cp"><b>✓ ผ่านหมวด 1 เมื่อ</b> commit P01 มี <code>origin/main</code> และเปิดบน GitHub แล้วเห็น <code>app/</code> <code>db/</code> <code>docker-compose.yml</code> ที่รากของ repo · อย่างน้อย 2 เครื่องเห็นหน้าเหมือนรูปที่ 1</p>
+</div>
+
+<div class="paper pg">
+  <h2 id="h2"><span class="tag lab">ในห้อง</span> หมวด 2 · อ่านโครงสร้างจากของจริง <span class="t">20 นาที</span></h2>
+  <p class="conv">ทักษะ: บอกชิ้นส่วนของระบบ ที่รัน และหน้าที่ ด้วยหลักฐานจากไฟล์และคำสั่ง ไม่ใช่จากความจำ · คำถามที่ต้องตอบได้ตอนจบ: <b>v1 เป็น Monolith จริงไหม หลักฐานคืออะไร</b> (เอกสารเรื่องที่ 3 และ 5)</p>
+
+  <h3 class="st" id="s-2-1"><span class="no">2.1</span>ชิ้นที่รันอยู่<span class="who">ผู้อ่านโค้ด · ทุกคนดู</span></h3>
+  <p>ใช้ผลของ <code>docker compose ps</code> คู่กับไฟล์ <code>docker-compose.yml</code> เติมตาราง</p>
+  <table>
+    <tr><th style="width:14%">ชิ้น</th><th>สร้างจาก (build หรือ image)</th><th>พอร์ต เครื่องเรา → container</th><th>ทำอะไรในระบบ</th></tr>
+    <tr><td><b>app</b></td><td><div class="fill" data-k="m_app_src" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="m_app_port" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="m_app_job" style="--h:34px" contenteditable="true"></div></td></tr>
+    <tr><td><b>db</b></td><td><div class="fill" data-k="m_db_src" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="m_db_port" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="m_db_job" style="--h:34px" contenteditable="true"></div></td></tr>
+    <tr><td><b>volume</b></td><td><div class="fill" data-k="m_vol_src" style="--h:34px" contenteditable="true" data-ph="ชื่อ volume"></div></td><td>—</td><td><div class="fill" data-k="m_vol_job" style="--h:34px" contenteditable="true" data-ph="เก็บอะไร หายเมื่อไร"></div></td></tr>
+  </table>
+
+  <h3 class="st" id="s-2-2"><span class="no">2.2</span>ตรรกะของระบบอยู่ที่ไหน<span class="who">ผู้อ่านโค้ด</span></h3>
+  <p>นับสามอย่างใน <code>app/server.js</code>: เส้นทาง API คำสั่งไปฐานข้อมูล และกฎของงาน</p>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">grep -n "^app\.\(get\|post\|patch\|delete\)" app/server.js     <span class="c"># เส้นทาง API</span>
+grep -c "query(" app/server.js                                 <span class="c"># จำนวนจุดที่ส่งคำสั่งไปฐานข้อมูล</span>
+grep -n "กฎ:" app/server.js                                     <span class="c"># กฎของงานที่เขียนกำกับไว้</span></pre></div>
+  <div class="row"><b>ผลที่นับได้</b><div class="fill" data-k="m_count" style="--h:52px" contenteditable="true" data-ph="server.js มีเส้นทาง API … เส้น · ส่งคำสั่งไปฐานข้อมูล … จุด · กฎ … ข้อ"></div></div>
+  <div class="q"><b><span>2a</span>v1 มีสอง container ทำไมยังเรียกว่า Monolith</b><small>ตอบด้วยหลักฐานจาก 2.1 และ 2.2 · เทียบนิยามในเอกสารหัวข้อ 3.2</small><div class="fill" data-k="q2a" style="--h:76px" contenteditable="true"></div></div>
+  <p class="cp"><b>✓ ผ่านหมวด 2 เมื่อ</b> ตารางครบทุกแถว มีตัวเลขจาก 2.2 และคำตอบ 2a อ้างหลักฐานอย่างน้อยหนึ่งอย่างจากของจริง</p>
+</div>
+
+<div class="paper pg">
+  <h2 id="h3"><span class="tag lab">ในห้อง</span> หมวด 3 · ทายก่อนรัน แล้วอ่านผลจาก status code <span class="t">40 นาที</span></h2>
+  <p class="conv">ทักษะ: ทายผลก่อนลงมือ แล้วอ่านคำตอบของระบบจาก Network และ log ให้บอกได้ว่าคำขอหยุดที่ไหน · คำถามที่ต้องตอบได้ตอนจบ: <b>แต่ละการทดลองหยุดที่ขั้นไหน และใครเป็นผู้ตอบ</b> (เอกสารหัวข้อ 4.1 และ 4.3) · วันนี้อ่าน status เท่านั้น การจับเวลาและวัดตัวเลขทำในวันที่ 2</p>
+
+  <h3 class="st" id="s-3-1"><span class="no">3.1</span>จัดหน้าจอ<span class="who">ทุกคน</span></h3>
+  <ol class="steps">
+    <li>เปิด <code>http://localhost:3000</code> แล้วเปิด DevTools แท็บ <b>Network</b> เลือกตัวกรอง <b>Fetch/XHR</b> กดรีเฟรชหนึ่งครั้ง</li>
+    <li>เปิด Terminal หน้าต่างที่สอง (Term 2) ที่โฟลเดอร์ repo แล้วสั่งคำสั่งด้านล่าง เปิดทิ้งไว้ · คำสั่งอื่นพิมพ์ที่ Term 1</li>
+  </ol>
+<div class="twin t2"><span class="tl">Term 2 · log</span><pre class="code">docker compose logs -f app        <span class="c"># Ctrl + C เมื่อเลิกดู ระบบยังทำงานต่อ</span></pre></div>
+  <div class="exp"><span class="lb">ผลที่ควรเห็น · 3.1 (ลำดับบรรทัดอาจสลับกัน ตัวเลข ms แต่ละเครื่องต่างกัน)</span><span class="at t2">ดูที่ Term 2</span><pre>[api] GET /api/staff -&gt; <span class="ok">200</span> (… ms)
+[api] GET /api/parts -&gt; <span class="ok">200</span> (… ms)
+[api] GET /api/requisitions -&gt; <span class="ok">200</span> (… ms)
+[api] GET /api/summary -&gt; <span class="ok">200</span> (… ms)</pre></div>
+
+  <h3 class="st" id="s-3-2"><span class="no">3.2</span>เขียนคำทายให้ครบ 4 ข้อก่อนกดอะไร<span class="who">ผู้อ่านโค้ด</span></h3>
+  <p>ผู้อ่านโค้ดเปิด <code>app/server.js</code> แล้วเขียนคอลัมน์ <b>คาดว่า</b> ทุกข้อ: method · URL · status · คำขอไปถึงฐานข้อมูลไหม <b>ห้ามกดก่อนเขียนคำทาย</b> · คอลัมน์สุดท้ายเติมในขั้น 3.4</p>
+  <table>
+    <tr><th style="width:24%">การทดลอง</th><th>คาดว่า (method URL status ถึงฐานข้อมูลไหม)</th><th>ผลจริง (status · body · บรรทัด log)</th><th style="width:14%">หยุดที่ · ตอบจาก<br><small>ขั้นในรูปที่ 2</small></th></tr>
+    <tr><td><b>E1</b> สร้างใบเบิก ฟิวส์ 5A จำนวน 2 ไลน์ A ผู้เบิก สมชาย</td><td><div class="fill" data-k="e1p" style="--h:76px" contenteditable="true"></div></td><td><div class="fill" data-k="e1r" style="--h:76px" contenteditable="true"></div></td><td><div class="fill" data-k="e1s" style="--h:76px" contenteditable="true" data-ph="ขั้น · ขั้น"></div></td></tr>
+    <tr><td><b>E2</b> สร้างใบเบิกโดยใส่จำนวน <code>0</code></td><td><div class="fill" data-k="e2p" style="--h:76px" contenteditable="true"></div></td><td><div class="fill" data-k="e2r" style="--h:76px" contenteditable="true"></div></td><td><div class="fill" data-k="e2s" style="--h:76px" contenteditable="true" data-ph="ขั้น · ขั้น"></div></td></tr>
+    <tr><td><b>E3</b> สร้างใบเบิกสายพาน 42 ซม. จำนวน 3 · อนุมัติโดย ประเสริฐ · แล้วกด <b>จ่ายของ</b> (คงเหลือ 2 เส้น)</td><td><div class="fill" data-k="e3p" style="--h:76px" contenteditable="true"></div></td><td><div class="fill" data-k="e3r" style="--h:76px" contenteditable="true"></div></td><td><div class="fill" data-k="e3s" style="--h:76px" contenteditable="true" data-ph="ขั้น · ขั้น"></div></td></tr>
+    <tr><td><b>E4</b> หยุดฐานข้อมูล แล้วสร้างใบเบิกปกติ และเปิด <code>/api/health</code> (คำสั่งในขั้น 3.3)</td><td><div class="fill" data-k="e4p" style="--h:76px" contenteditable="true"></div></td><td><div class="fill" data-k="e4r" style="--h:76px" contenteditable="true"></div></td><td><div class="fill" data-k="e4s" style="--h:76px" contenteditable="true" data-ph="ขั้น · ขั้น"></div></td></tr>
+  </table>
+
+  <h3 class="st" id="s-3-3"><span class="no">3.3</span>ทดลองทีละข้อ<span class="who">ผู้ลงมือ · ทุกคนดู</span></h3>
+  <ol class="steps">
+    <li>ทำ E1–E3 บนหน้าเว็บ ทีละข้อ ทุกคนดูจอเดียวกัน</li>
+    <li>ในแท็บ Network คลิกแถวที่เพิ่งเกิด ดูสามแท็บย่อย: <b>Headers</b> (method · URL · status) · <b>Payload</b> (สิ่งที่ส่ง) · <b>Response</b> (สิ่งที่ตอบกลับ)</li>
+    <li>ดู log ใน Term 2 ว่ามีบรรทัดใหม่อะไร แล้วจดในคอลัมน์ <b>ผลจริง</b> · E3 ให้ดูตารางคลังอะไหล่ใต้บอร์ดด้วยว่าคงเหลือของสายพานเปลี่ยนไหม</li>
+    <li>E4 สั่งคำสั่งด้านล่าง แล้วสร้างใบเบิกปกติบนหน้าเว็บหนึ่งใบ · <b>จบแล้วต้องสั่ง <code>start db</code> ทุกครั้ง</b></li>
+  </ol>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">docker compose stop db
+curl -s -w "  status %{http_code}\n" http://localhost:3000/api/health
+<span class="c"># สร้างใบเบิกปกติบนหน้าเว็บหนึ่งใบ แล้วดู Network และ log</span>
+docker compose start db
+curl -s -w "  status %{http_code}\n" http://localhost:3000/api/health     <span class="c"># รอสักครู่ ต้องกลับมาเป็น 200</span></pre></div>
+  <div class="exp"><span class="lb">ผลที่ควรเห็น · 3.3 (รูปแบบของบรรทัด log · status และเวลาต่างตามแต่ละข้อ)</span><span class="at t2">ดูที่ Term 2</span><pre>[api] POST /api/requisitions -&gt; <span class="y">???</span> (… ms)
+<span class="dim">ถ้าข้างในมีปัญหา จะมีบรรทัด … failed: … ขึ้นก่อนบรรทัดนี้</span></pre></div>
+
+  <h3 class="st" id="s-3-4"><span class="no">3.4</span>อธิบายผลด้วยเส้นทางของคำขอ<span class="who">ทั้งทีม</span></h3>
+  <p>ดูรูปที่ 2 แล้วเติมคอลัมน์ <b>หยุดที่ · ตอบจาก</b> ในตาราง 3.2 ทุกข้อ เช่น <code>③ · ③</code> แปลว่าคำขอไปถึงการตรวจกฎใน server.js และ server.js เป็นผู้ตอบกลับ</p>
+  <figure class="wf" id="fig-2"><svg class="wf" viewBox="0 0 680 150" role="img" aria-label="เส้นทางของคำขอห้าขั้น หน้าจอ app.js คำขอ HTTP server.js ตรวจกฎ คำสั่ง SQL และ PostgreSQL คำตอบย้อนกลับจากขั้นที่คำขอหยุด">
+<rect x="6" y="24" width="120" height="60" rx="8" class="nb"/><text x="66" y="48" text-anchor="middle" class="b">① หน้าจอ</text><text x="66" y="68" text-anchor="middle" class="m">app.js · ฟอร์ม</text>
+<rect x="144" y="24" width="120" height="60" rx="8" class="n"/><text x="204" y="48" text-anchor="middle" class="b">② คำขอ HTTP</text><text x="204" y="68" text-anchor="middle" class="m">method · URL</text>
+<rect x="282" y="24" width="120" height="60" rx="8" class="no"/><text x="342" y="48" text-anchor="middle" class="b">③ server.js</text><text x="342" y="68" text-anchor="middle" class="m">ตรวจกฎ</text>
+<rect x="420" y="24" width="120" height="60" rx="8" class="n"/><text x="480" y="48" text-anchor="middle" class="b">④ คำสั่ง SQL</text><text x="480" y="68" text-anchor="middle" class="m">INSERT · UPDATE</text>
+<rect x="558" y="24" width="116" height="60" rx="8" class="nt"/><text x="616" y="48" text-anchor="middle" class="b">⑤ PostgreSQL</text><text x="616" y="68" text-anchor="middle" class="m">CHECK · เก็บข้อมูล</text>
+<line x1="127" y1="54" x2="140" y2="54" class="e" marker-end="url(#w-n)"/><line x1="265" y1="54" x2="278" y2="54" class="e" marker-end="url(#w-n)"/><line x1="403" y1="54" x2="416" y2="54" class="e" marker-end="url(#w-n)"/><line x1="541" y1="54" x2="554" y2="54" class="e" marker-end="url(#w-n)"/>
+<path d="M616,88 V112 H66 V92" class="em" stroke-dasharray="5 4" marker-end="url(#w-m)"/>
+<text x="340" y="132" text-anchor="middle" class="s">คำตอบย้อนกลับจากขั้นที่คำขอหยุด · status + body (JSON) · ดูที่ Network และ log</text>
+</svg><figcaption><b>รูปที่ 2</b> เส้นทางของคำขอหนึ่งเส้น ใช้เติมคอลัมน์สุดท้ายของตาราง 3.2 (เทียบรูปลำดับของคำขอในเอกสารหัวข้อ 4.2)</figcaption></figure>
+  <div class="q"><b><span>3a</span>E3 อนุมัติแล้วทำไมยังจ่ายของไม่ได้ และคงเหลือของสายพานเปลี่ยนไหม</b><small>อ้างบรรทัดใน server.js ส่วน 5.4 ที่อธิบายได้</small><div class="fill" data-k="q3a" style="--h:76px" contenteditable="true"></div></div>
+  <div class="q"><b><span>3b</span>E4 ได้ status อะไรบ้าง และบอกอะไรเราว่าปัญหาอยู่ฝั่งไหน</b><small>เทียบ <code>/api/health</code> กับคำขอสร้างใบเบิก · ตารางที่ 1.3 ในเอกสาร</small><div class="fill" data-k="q3b" style="--h:76px" contenteditable="true"></div></div>
+  <p class="cp"><b>✓ ผ่านหมวด 3 เมื่อ</b> E1–E4 มีคำทายที่เขียนก่อนกด ผลจริงจาก Network กับ log และคอลัมน์หยุดที่ · ตอบจาก ครบทุกข้อ · ฐานข้อมูลกลับมาทำงาน (<code>/api/health</code> ได้ 200)</p>
+</div>
+
+<div class="paper pg">
+  <h2 id="h4"><span class="tag lab">ในห้อง</span> หมวด 4 · ตามคำขอหนึ่งเส้น <span class="t">40 นาที</span></h2>
+  <p class="conv">ทักษะ: อ่านระบบจากคำขอหนึ่งครั้ง ตั้งแต่ปุ่มบนหน้าจอถึงแถวในตาราง แล้วบอกได้ว่าแต่ละขั้นอยู่ในไฟล์และส่วนไหน · คำถามที่ต้องตอบได้ตอนจบ: <b>กดปุ่มหนึ่งครั้ง ข้อมูลผ่านอะไรบ้าง และถ้าพังกลางทางจะเกิดอะไร</b> (เอกสารหัวข้อ 4.2 และ 4.4)</p>
+
+  <h3 class="st" id="s-4-1"><span class="no">4.1</span>ตามคำขอ “สร้างใบเบิก” ในโค้ด<span class="who">ผู้อ่านโค้ด · ผู้ตรวจเทียบกับ Network และ log</span></h3>
+  <p>ใช้ใบเบิก E1 จากหมวด 3 · ค้นหัวข้อในไฟล์ได้ เช่น <code>ส่วนที่ D</code> ใน <code>app/public/app.js</code> และ <code>5.2</code> ใน <code>app/server.js</code></p>
+  <table>
+    <tr><th style="width:30%">ขั้น</th><th>ไฟล์ · ส่วน · บรรทัด</th><th style="width:30%">หลักฐาน (Network · log · หน้าจอ)</th></tr>
+    <tr><td>① ช่างกด “สร้างใบเบิก” แล้วอ่านค่าจากฟอร์ม</td><td><div class="fill" data-k="r1f" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="r1e" style="--h:34px" contenteditable="true"></div></td></tr>
+    <tr><td>② ส่งคำขอ HTTP พร้อม JSON</td><td><div class="fill" data-k="r2f" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="r2e" style="--h:34px" contenteditable="true" data-ph="method · URL · Payload"></div></td></tr>
+    <tr><td>③ ตรวจกฎจำนวน</td><td><div class="fill" data-k="r3f" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="r3e" style="--h:34px" contenteditable="true"></div></td></tr>
+    <tr><td>④ เขียนลงฐานข้อมูล</td><td><div class="fill" data-k="r4f" style="--h:34px" contenteditable="true" data-ph="คำสั่ง SQL อะไร"></div></td><td><div class="fill" data-k="r4e" style="--h:34px" contenteditable="true"></div></td></tr>
+    <tr><td>⑤ ฐานข้อมูลคืนแถวใหม่</td><td><div class="fill" data-k="r5f" style="--h:34px" contenteditable="true" data-ph="คำที่ทำให้ได้แถวกลับมา"></div></td><td><div class="fill" data-k="r5e" style="--h:34px" contenteditable="true" data-ph="id ของใบใหม่"></div></td></tr>
+    <tr><td>⑥ ตอบกลับเบราว์เซอร์</td><td><div class="fill" data-k="r6f" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="r6e" style="--h:34px" contenteditable="true" data-ph="status · Response"></div></td></tr>
+    <tr><td>⑦ หน้าจอวาดบอร์ดใหม่</td><td><div class="fill" data-k="r7f" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="r7e" style="--h:34px" contenteditable="true"></div></td></tr>
+  </table>
+
+  <h3 class="st" id="s-4-2"><span class="no">4.2</span>ยืนยันแถวใหม่ในฐานข้อมูล<span class="who">ผู้ลงมือ</span></h3>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">docker compose exec db psql -U partsreq -d partsreq \
+  -c "SELECT id, part_id, qty, line, status FROM requisitions ORDER BY id DESC LIMIT 3;"</pre></div>
+  <p>ในสามแถวล่าสุดต้องเห็นใบเบิก E1 (ฟิวส์ 5A คือ <code>part_id</code> 6 จำนวน 2) และใบของ E3 ส่วนใบจาก E2 และ E4 ไม่มี เพราะถูกปฏิเสธหรือล้มก่อนบันทึก</p>
+
+  <h3 class="st" id="s-4-3"><span class="no">4.3</span>“จ่ายของ” คำขอเดียว แก้สองตาราง<span class="who">ผู้ลงมือ · ผู้อ่านโค้ดเปิด server.js ส่วน 5.4</span></h3>
+  <ol class="steps">
+    <li>ดูค่าก่อนจ่ายของ ใบเบิก RQ-0003 (ปลายหัวแร้ง 900M จำนวน 10 อนุมัติแล้ว) ด้วยคำสั่งด้านล่าง</li>
+    <li>กด <b>จ่ายของ</b> ที่ RQ-0003 บนหน้าเว็บ แล้วสั่งคำสั่งเดิมอีกครั้ง</li>
+  </ol>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">docker compose exec db psql -U partsreq -d partsreq \
+  -c "SELECT code, stock FROM parts WHERE code = 'TIP-900';" \
+  -c "SELECT id, status FROM requisitions WHERE id = 3;"</pre></div>
+  <table>
+    <tr><th style="width:30%"></th><th>stock ของ TIP-900</th><th>status ของใบเบิก 3</th></tr>
+    <tr><td>ก่อนกดจ่ายของ</td><td><div class="fill" data-k="i_b_stock" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="i_b_stat" style="--h:34px" contenteditable="true"></div></td></tr>
+    <tr><td>หลังกดจ่ายของ</td><td><div class="fill" data-k="i_a_stock" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="i_a_stat" style="--h:34px" contenteditable="true"></div></td></tr>
+  </table>
+  <div class="q"><b><span>4a</span>ถ้าไม่มี BEGIN และ COMMIT ในส่วน 5.4 แล้วแอปล้มหลังตัดยอดคลัง แต่ก่อนเปลี่ยนสถานะ ข้อมูลจะเป็นอย่างไร</b><small>บอกค่าในสองตารางที่จะเห็น และผลต่อสโตร์ที่กดจ่ายอีกครั้ง</small><div class="fill" data-k="q4a" style="--h:76px" contenteditable="true"></div></div>
+  <p class="cp"><b>✓ ผ่านหมวด 4 เมื่อ</b> ตาราง 4.1 ครบ 7 ขั้นพร้อมหลักฐาน · เห็นแถว E1 ในฐานข้อมูล · ค่าก่อนและหลังจ่ายของตรงกับที่ระบบทำจริง</p>
+</div>
+
+<div class="paper pg">
+  <h2 id="h5"><span class="tag lab">ในห้อง</span> หมวด 5 · ประเมินผลกระทบของการเปลี่ยนกฎ <span class="t">20 นาที</span></h2>
+  <p class="conv">ทักษะ: ประเมินว่าการเปลี่ยนหนึ่งเรื่องกระทบโค้ดกี่จุด ก่อนลงมือแก้ · คำถามที่ต้องตอบได้ตอนจบ: <b>กฎ 1–50 ต้องแก้กี่ที่ และทำไมจึงเป็นตัวเลขนั้น</b> (เอกสารหัวข้อ 3.4 และ 4.5) · <b>วันนี้ค้นและนับเท่านั้น ไม่แก้โค้ด</b></p>
+
+  <h3 class="st" id="s-5-1"><span class="no">5.1</span>อ่านคำขอให้ตรงกัน<span class="who">ทั้งทีม</span></h3>
+  <p>หัวหน้าฝ่ายซ่อมบำรุงขอ: <b>“เบิกได้ครั้งละ 1 ถึง 50 ชิ้นเท่านั้น ทั้งตอนสร้างใบเบิกและตอนแก้จำนวน และไม่ว่าส่งมาทางไหน จำนวนที่ผิดกฎต้องไม่ถูกบันทึก”</b></p>
+
+  <h3 class="st" id="s-5-2"><span class="no">5.2</span>ทายก่อนค้น<span class="who">ผู้อ่านโค้ด</span></h3>
+  <div class="row"><b>คำทาย</b><div class="fill" data-k="c_guess" style="--h:52px" contenteditable="true" data-ph="ต้องแก้ … ที่ ในไฟล์ … ส่วน …"></div></div>
+
+  <h3 class="st" id="s-5-3"><span class="no">5.3</span>ค้นให้ครบทั้งสามชั้น<span class="who">ผู้อ่านโค้ด · ผู้ตรวจนับซ้ำ</span></h3>
+  <p>นับเฉพาะบรรทัดที่ <b>ตรวจ</b> จำนวนเบิก บรรทัดที่แค่อ่านค่า แสดงค่า หรือเขียนลงฐานข้อมูลไม่นับ</p>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">grep -n "qty" app/server.js                      <span class="c"># เซิร์ฟเวอร์</span>
+grep -n "qty" app/public/index.html app/public/app.js   <span class="c"># หน้าเว็บ · ฟอร์มมีเงื่อนไขไหม</span>
+grep -rn "qty" db/init                           <span class="c"># โครงตาราง · คอลัมน์ qty มี CHECK ไหม</span></pre></div>
+  <table>
+    <tr><th style="width:30%">ชั้น</th><th>บรรทัดที่ตรวจจำนวน (ไฟล์:บรรทัด) หรือ ไม่มี</th></tr>
+    <tr><td>เซิร์ฟเวอร์ <code>app/server.js</code></td><td><div class="fill" data-k="c_srv" style="--h:34px" contenteditable="true"></div></td></tr>
+    <tr><td>หน้าเว็บ <code>app/public/</code></td><td><div class="fill" data-k="c_web" style="--h:34px" contenteditable="true"></div></td></tr>
+    <tr><td>ฐานข้อมูล <code>db/init</code></td><td><div class="fill" data-k="c_db" style="--h:34px" contenteditable="true"></div></td></tr>
+  </table>
+
+  <h3 class="st" id="s-5-4"><span class="no">5.4</span>ยืนยันว่ายังไม่ได้แก้โค้ด<span class="who">ผู้ตรวจ</span></h3>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">git status</pre></div>
+  <div class="exp"><span class="lb">ผลที่ควรเห็น · 5.4</span><span class="at t1">ดูที่ Term 1</span><pre>On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean</pre>
+  <p>ถ้ามีไฟล์ใน <code>app/</code> <code>db/</code> หรือ <code>docker-compose.yml</code> ขึ้นเป็น modified ให้คืนด้วย <code>git restore &lt;ไฟล์&gt;</code> · ไฟล์ <code>.env</code> ไม่ขึ้นในรายการนี้ เพราะ Git ไม่ติดตาม</p></div>
+  <div class="q"><b><span>5a</span>ต้องแก้กี่ที่ อยู่ตรงไหน และคำทายตรงไหม</b><div class="fill" data-k="c_count" style="--h:52px" contenteditable="true"></div></div>
+  <div class="q"><b><span>5b</span>ถ้าแก้ไม่ครบ ลืมไปหนึ่งที่ จะเกิดอะไร และผู้ใช้ทำอย่างไรจึงเจอปัญหานั้น</b><small>วันที่ 2 จะแก้จริงหลังแบ่งโค้ดเป็นชั้น แล้วนับใหม่เพื่อเทียบกับตัวเลขของวันนี้</small><div class="fill" data-k="c_miss" style="--h:76px" contenteditable="true"></div></div>
+  <p class="cp"><b>✓ ผ่านหมวด 5 เมื่อ</b> มีคำทาย จำนวนที่ต้องแก้พร้อมไฟล์และบรรทัด และ <code>git status</code> ไม่มีไฟล์โค้ดที่ถูกแก้</p>
+</div>
+
+<div class="paper pg">
+  <h2 id="h6"><span class="tag lab">ในห้อง</span> หมวด 6 · ส่งหลักฐานผ่าน Pull Request <span class="t">20 นาที</span></h2>
+  <p class="conv">ทักษะ: ส่งงานตามกติกาทีม คือทำใน branch เปิด Pull Request ให้เพื่อนตรวจ แล้ว merge · คำถามที่ต้องตอบได้ตอนจบ: <b>หลักฐานของวันนี้อยู่บน main แล้วหรือยัง</b> · ไฟล์ใน branch อื่นยังไม่นับจนกว่าจะ merge</p>
+
+  <h3 class="st" id="s-6-1"><span class="no">6.1</span>เติมช่องท้าย แล้วคัดลอกบันทึกแล็บ<span class="who">ผู้ลงมือ</span></h3>
+  <div class="q"><b><span>6a</span>สิ่งที่ยังค้าง หรือคำถาม 1–3 ข้อ</b><div class="fill" data-k="todo" style="--h:52px" contenteditable="true"></div></div>
+  <div class="q"><b><span>6b</span>การใช้ AI และแหล่งอ้างอิง (ไม่ใช้ให้เขียนว่าไม่ใช้)</b><div class="fill" data-k="ai" style="--h:34px" contenteditable="true"></div></div>
+  <p>กดปุ่ม <b>คัดลอกบันทึกแล็บ (Markdown)</b> มุมบน ช่องที่ยังว่างเติมต่อในไฟล์ได้ · หัวข้อ <code>## คาดการณ์ก่อนรัน</code> และ <code>## เชื่อมกับเอกสารสถาปัตยกรรม</code> ต้องอยู่ครบ ระบบตรวจหาสองหัวข้อนี้</p>
+
+  <h3 class="st" id="s-6-2"><span class="no">6.2</span>วางใน branch แล้ว push<span class="who">ผู้ลงมือ</span></h3>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">git switch main &amp;&amp; git pull
+git switch -c d1-lab
+mkdir -p docs/labs
+<span class="c"># สร้างไฟล์ docs/labs/d1.md ใน VS Code วางข้อความ แล้วเพิ่ม log 2–3 บรรทัดที่เป็นหลักฐานในกรอบ ```text</span>
+git status                         <span class="c"># ต้องเห็นเฉพาะ docs/labs/d1.md</span>
+git add docs/labs/d1.md
+git commit -m "d1: บันทึกแล็บวันที่ 1"
+git push -u origin d1-lab</pre></div>
+
+  <h3 class="st" id="s-6-3"><span class="no">6.3</span>เปิด Pull Request และตรวจ<span class="who">ผู้ลงมือเปิด · ผู้ตรวจรีวิวและ merge</span></h3>
+  <ol class="steps">
+    <li>เปิด repo ทีมบน GitHub กดปุ่ม <b>Compare &amp; pull request</b> ของ branch <code>d1-lab</code> ตั้งชื่อ <code>d1: บันทึกแล็บวันที่ 1</code> แล้วกด Create</li>
+    <li>ผู้ตรวจเปิดแท็บ <b>Files changed</b> ตรวจสามข้อ: มีเฉพาะ <code>docs/labs/d1.md</code> · มีสองหัวข้อที่ระบบตรวจหา · ตารางคาดการณ์มีคำทายครบ 4 ข้อ</li>
+    <li>ผู้ตรวจกด <b>Merge pull request</b> แล้วทุกคน <code>git switch main &amp;&amp; git pull</code></li>
+  </ol>
+  <p class="cp"><b>✓ ผ่านหมวด 6 เมื่อ</b> เปิด <code>docs/labs/d1.md</code> บน <code>main</code> ใน GitHub แล้วเห็นบันทึกแล็บของทีม (ยังไม่ครบไม่เป็นไร เติมต่อที่บ้านได้) และ Pull Request ขึ้นว่า Merged</p>
+</div>
+
+<div class="paper pg">
+  <h2 id="h7"><span class="tag lab">ส่วนที่ 3</span> หมวด 7 · จากแล็บสู่ระบบของทีม <span class="t">60–75 นาที</span></h2>
+  <p class="conv">ทักษะ: เลือกระบบโจทย์ที่เขียนต่อได้ทั้งวิชา เขียนบริบทของระบบเป็นระบบจำลอง และใช้สิ่งที่เห็นในแล็บเป็นวิธีคิด · คำถามที่ต้องตอบได้ตอนจบ: <b>ระบบของทีมคืออะไร ใครใช้ และคล้ายหรือต่างจาก v1 อย่างไร</b> (เอกสารเรื่องที่ 6)</p>
+
+  <h3 class="st" id="s-7-1"><span class="no">7.1</span>เลือกระบบโจทย์<span class="who">ทั้งทีม</span></h3>
+  <p>เสนอระบบที่สมาชิกรู้จักงานดีอย่างน้อยสองระบบ แล้วตรวจกับเกณฑ์สี่ข้อ (เอกสารหัวข้อ 6.1) · <b>ต้องไม่ใช่ระบบเบิกอะไหล่</b> และไม่ใหญ่ทั้งบริษัท เช่น ERP ทั้งระบบ</p>
+  <table>
+    <tr><th style="width:26%">ระบบที่เสนอ</th><th>รู้จักงานดี · ผู้ใช้มากกว่าหนึ่งกลุ่ม · มีข้อมูลต้องเก็บ · มีเรื่องที่คุณภาพสำคัญ</th></tr>
+    <tr><td><div class="fill" data-k="sys1" style="--h:34px" contenteditable="true" data-ph="ระบบที่ 1"></div></td><td><div class="fill" data-k="sys1c" style="--h:34px" contenteditable="true" data-ph="ผ่านข้อไหน ไม่ผ่านข้อไหน"></div></td></tr>
+    <tr><td><div class="fill" data-k="sys2" style="--h:34px" contenteditable="true" data-ph="ระบบที่ 2"></div></td><td><div class="fill" data-k="sys2c" style="--h:34px" contenteditable="true"></div></td></tr>
+  </table>
+  <div class="row"><b>ระบบที่เลือก และเหตุผล</b><div class="fill" data-k="sys" style="--h:52px" contenteditable="true" data-ph="ชื่อระบบจำลอง · เพราะ …"></div></div>
+
+  <h3 class="st" id="s-7-2"><span class="no">7.2</span>ARCH-01 ข้อ 1 · ระบบนี้คืออะไร<span class="who">เจ้าของเอกสาร ARCH</span></h3>
+  <details class="key"><summary>ดูตัวอย่าง ARCH-01 ข้อ 1–2 จากระบบเบิกอะไหล่ (ตารางที่ 1.6 ในเอกสาร)</summary>
+  <p><b>1. ระบบนี้คืออะไร</b> ระบบเบิกอะไหล่ของฝ่ายซ่อมบำรุง ในโรงงานประกอบแผงวงจรที่มีสี่ไลน์ผลิต ช่างสร้างใบเบิกอะไหล่ที่ต้องใช้กับเครื่องจักร หัวหน้ากะอนุมัติ แล้วสโตร์จ่ายของพร้อมตัดยอดคงเหลือในคลัง ใช้แทนใบเบิกกระดาษ ซึ่งตามไม่ได้ว่าใบไหนค้างอยู่ที่ใคร และยอดในคลังมักไม่ตรงกับของจริง</p>
+  <p><b>2. ผู้ใช้และงานหลัก</b></p>
+  <table>
+    <tr><th style="width:20%">ผู้ใช้</th><th>ใช้ระบบทำอะไร</th><th style="width:34%">เมื่อไร (เช่น ต้นกะ ทุกชั่วโมง)</th></tr>
+    <tr><td>ช่างซ่อมบำรุง</td><td>สร้างใบเบิก เลือกอะไหล่ จำนวน และไลน์ แก้จำนวนได้ก่อนอนุมัติ แล้วตามสถานะใบของตัวเอง</td><td>ต้นกะ ส่งพร้อมกันประมาณ 50 คน (ค่าประมาณ) และทุกครั้งที่เครื่องเสีย</td></tr>
+    <tr><td>หัวหน้ากะ</td><td>ดูใบที่รออนุมัติ แล้วกดอนุมัติ</td><td>ตลอดกะ ควรอนุมัติภายในประมาณ 10 นาทีหลังช่างส่ง (ค่าประมาณ)</td></tr>
+    <tr><td>สโตร์</td><td>จ่ายของตามใบที่อนุมัติแล้ว และดูคงเหลือในคลัง</td><td>ตลอดกะ งานมากที่สุดช่วงต้นกะ</td></tr>
+  </table>
+  <ul>
+    <li><b>ข้อ 1</b> ตอบสามเรื่องในย่อหน้าเดียว: ระบบทำอะไร ใครใช้ แก้ปัญหาอะไร</li>
+    <li><b>ข้อ 2</b> หนึ่งแถวต่อผู้ใช้หนึ่งกลุ่ม คอลัมน์เมื่อไรบอกทั้งช่วงเวลาและปริมาณงาน ซึ่งเป็นวัตถุดิบของ quality scenario ในวันที่ 2</li>
+    <li>ตัวเลขเป็นค่าที่ตั้งเองและกำกับว่า (ค่าประมาณ) ตามข้อ 7.4</li>
+    <li><b>ห้ามลอก</b> ระบบของทีมต้องเป็นระบบอื่น ใช้ตัวอย่างนี้ดูระดับรายละเอียดเท่านั้น</li>
+  </ul></details>
+  <div class="q"><b><span>7a</span>สองถึงสามบรรทัด: ระบบทำอะไร ใครใช้ แก้ปัญหาอะไรในโรงงาน</b><div class="fill" data-k="a1" style="--h:76px" contenteditable="true"></div></div>
+
+  <h3 class="st" id="s-7-3"><span class="no">7.3</span>ARCH-01 ข้อ 2 · ผู้ใช้และงานหลัก<span class="who">ทั้งทีม</span></h3>
+  <p>หนึ่งแถวต่อผู้ใช้หนึ่งกลุ่ม · คอลัมน์ <b>เมื่อไร</b> ให้บอกทั้งช่วงเวลาและปริมาณงานแบบตัวอย่าง เช่น ต้นกะพร้อมกันประมาณกี่คน (ค่าประมาณ)</p>
+  <table>
+    <tr><th style="width:26%">ผู้ใช้</th><th>ใช้ระบบทำอะไร</th><th style="width:26%">เมื่อไร (เช่น ต้นกะ ทุกชั่วโมง)</th></tr>
+    <tr><td><div class="fill" data-k="u1" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="u1t" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="u1w" style="--h:34px" contenteditable="true"></div></td></tr>
+    <tr><td><div class="fill" data-k="u2" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="u2t" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="u2w" style="--h:34px" contenteditable="true"></div></td></tr>
+    <tr><td><div class="fill" data-k="u3" style="--h:34px" contenteditable="true" data-ph="ถ้ามี"></div></td><td><div class="fill" data-k="u3t" style="--h:34px" contenteditable="true"></div></td><td><div class="fill" data-k="u3w" style="--h:34px" contenteditable="true"></div></td></tr>
+  </table>
+
+  <h3 class="st" id="s-7-4"><span class="no">7.4</span>ตรวจว่าเป็นระบบจำลอง<span class="who">ผู้ตรวจ</span></h3>
+  <p>ข้อความใน 7.1–7.3 ต้องไม่ซ้ำกับตัวอย่างระบบเบิกอะไหล่ และต้องไม่มีสิ่งต่อไปนี้ (เอกสารหัวข้อ 6.3) · ตัวเลขที่ใส่ต้องเป็นค่าที่ทีมตั้งเองหรือประมาณ และบอกว่าเป็นค่าประมาณ</p>
+  <ul class="done">
+    <li>ชื่อลูกค้า หรือชื่อสินค้าของลูกค้า</li>
+    <li>ตัวเลขการผลิตจริง</li>
+    <li>รหัสผ่าน และที่อยู่เครื่อง</li>
+    <li>ภาพหน้าจอระบบจริง และชื่อระบบภายนอกจริง (ใช้ชื่อกลาง ๆ เช่น ระบบ ERP)</li>
+  </ul>
+
+  <h3 class="st" id="s-7-5"><span class="no">7.5</span>เชื่อมแล็บกับระบบของทีม<span class="who">ทั้งทีม</span></h3>
+  <div class="q"><b><span>7b</span>สิ่งที่เห็นใน v1 วันนี้ คล้ายหรือต่างจากระบบโรงงานของทีมอย่างไร</b><small>เช่น มีงานที่ต้องแก้หลายตารางพร้อมกันไหม ถ้าฐานข้อมูลหยุด ใครได้รับผลกระทบ</small><div class="fill" data-k="link1" style="--h:76px" contenteditable="true"></div></div>
+  <div class="q"><b><span>7c</span>ARCH ไหนของระบบโรงงานควรเติมหรือแก้จากแล็บนี้</b><div class="fill" data-k="link2" style="--h:52px" contenteditable="true" data-ph="เช่น ARCH-01 ข้อ 4 ข้อจำกัด … เพราะ …"></div></div>
+
+  <h3 class="st" id="s-7-6"><span class="no">7.6</span>แบ่งบทบาทของทีม (team charter)<span class="who">ทั้งทีม</span></h3>
+  <p>ในห้องสลับบทบาททุกวัน · รายช่วงมีผู้ดูแล repo และเจ้าของเอกสาร ARCH · ใส่ชื่อต้นหรือรหัสนักศึกษา · ทีม 2 คนไม่ต้องเติมคอลัมน์สมาชิก</p>
+  <table>
+    <tr><th style="width:22%">วัน</th><th>อ่านโค้ด</th><th>ลงมือ</th><th>ตรวจ</th></tr>
+    <tr><td>วันที่ 1</td><td><div class="fill" data-k="d1r" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="d1d" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="d1c" style="--h:30px" contenteditable="true"></div></td></tr>
+    <tr><td>วันที่ 2</td><td><div class="fill" data-k="d2r" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="d2d" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="d2c" style="--h:30px" contenteditable="true"></div></td></tr>
+    <tr><td>วันที่ 3</td><td><div class="fill" data-k="d3r" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="d3d" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="d3c" style="--h:30px" contenteditable="true"></div></td></tr>
+    <tr><td>วันที่ 4–6</td><td><div class="fill" data-k="d4r" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="d4d" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="d4c" style="--h:30px" contenteditable="true"></div></td></tr>
+  </table>
+  <table>
+    <tr><th style="width:22%">ช่วง</th><th>repo maintainer</th><th>เจ้าของเอกสาร ARCH</th><th>สมาชิก (คนที่ 3 ถ้ามี)</th></tr>
+    <tr><td>ช่วง 1 · วันที่ 1–2</td><td><div class="fill" data-k="p1m" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="p1a" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="p1s" style="--h:30px" contenteditable="true"></div></td></tr>
+    <tr><td>ช่วง 2 · วันที่ 3–4</td><td><div class="fill" data-k="p2m" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="p2a" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="p2s" style="--h:30px" contenteditable="true"></div></td></tr>
+    <tr><td>ช่วง 3 · วันที่ 5</td><td><div class="fill" data-k="p3m" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="p3a" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="p3s" style="--h:30px" contenteditable="true"></div></td></tr>
+    <tr><td>ช่วง 4 · วันที่ 6 และเล่มรวม</td><td><div class="fill" data-k="p4m" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="p4a" style="--h:30px" contenteditable="true"></div></td><td><div class="fill" data-k="p4s" style="--h:30px" contenteditable="true"></div></td></tr>
+  </table>
+
+  <h3 class="st" id="s-7-7"><span class="no">7.7</span>วางลงไฟล์ของทีม แล้วส่งผ่าน Pull Request<span class="who">เจ้าของเอกสาร ARCH เปิด · ผู้ดูแล repo รีวิวและ merge</span></h3>
+  <div class="note" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>คัดลอกทีละส่วน:</b>
+    <button type="button" class="cbtn" data-copy="arch">คัดลอก ARCH-01 ข้อ 1–2</button>
+    <button type="button" class="cbtn" data-copy="roles">คัดลอกตารางบทบาท</button>
+    <button type="button" class="cbtn" data-copy="lab">คัดลอกบันทึกแล็บอีกครั้ง</button></div>
+  <ol class="steps">
+    <li><code>git switch main &amp;&amp; git pull &amp;&amp; git switch -c d1-docs</code></li>
+    <li><b>ARCH-01:</b> <code>cp templates/arch-01-context.md docs/arch-01-context.md</code> แล้ววางสิ่งที่คัดลอก <b>ทับตั้งแต่บรรทัดแรกจนถึงก่อน</b> <code>## 3.</code> แก้ชื่อระบบในบรรทัดแรก ข้อ 3–5 คงไว้ เติมในวันที่ 2</li>
+    <li><b>team charter:</b> <code>cp templates/team-charter.md docs/team-charter.md</code> วางตารางบทบาท <b>ทับตั้งแต่</b> <code>**ในห้อง (สลับทุกวัน)**</code> <b>จนจบตารางรายช่วง</b> (หัวตารางต้องคงไว้ตามเดิม ระบบนำไปกรอกชีตผู้สอน) แล้วเติมส่วนที่เหลือของ charter ร่วมกัน</li>
+    <li><b>บันทึกแล็บ:</b> คัดลอกอีกครั้งเพื่อให้มีคำตอบ 7b และ 7c แล้ววางทับ <code>docs/labs/d1.md</code> ทั้งไฟล์ (log ที่เพิ่มไว้ในไฟล์ต้องวางใหม่)</li>
+    <li><code>git add docs/arch-01-context.md docs/team-charter.md docs/labs/d1.md</code> แล้ว commit <code>d1: ARCH-01 ร่าง team charter และเชื่อมแล็บ</code> · <code>git push -u origin d1-docs</code> · เปิด Pull Request ให้ผู้ดูแล repo ตรวจและ merge</li>
+  </ol>
+  <p class="cp"><b>✓ ผ่านหมวด 7 เมื่อ</b> บน <code>main</code> มี <code>docs/arch-01-context.md</code> ที่ข้อ 1–2 เป็นระบบจำลองและไม่มีข้อความในวงเล็บ &lt; &gt; เหลือในสองข้อนี้ · <code>docs/team-charter.md</code> มีตารางบทบาทครบ · <code>docs/labs/d1.md</code> มีคำตอบ 7b และ 7c</p>
+</div>
+
+<div class="paper pg">
+  <h2 id="h"><span class="tag home">หลังเรียน</span> H · ส่งก่อนเริ่มวันที่ 2</h2>
+  <p>ประมาณ 1 ชั่วโมง ตั้งใจให้สั้น เพื่อพักก่อนเรียนวันอาทิตย์</p>
+  <table>
+    <tr><th>ข้อ</th><th>ทำอะไร</th><th>ส่งที่ไหน</th><th>รหัสงาน</th></tr>
+    <tr><td>H1</td><td>เติมบันทึกแล็บให้ครบ: ช่องที่ยังว่าง log ที่เป็นหลักฐาน 2–3 บรรทัด และคำอธิบาย 3a 3b 4a 5b · แก้ในไฟล์โดยตรงได้</td><td><code>docs/labs/d1.md</code></td><td>L1</td></tr>
+    <tr><td>H2</td><td>เติม team charter ให้ครบทุกส่วน: สมาชิก ช่องทางติดต่อ บทบาท กติกาทีม และลงชื่อรับทราบ</td><td><code>docs/team-charter.md</code></td><td>D02</td></tr>
+    <tr><td>H3</td><td>ARCH-01 ข้อ 1–2 ให้อ่านแล้วเข้าใจได้โดยคนนอกโรงงาน</td><td><code>docs/arch-01-context.md</code></td><td>D03</td></tr>
+    <tr><td>H4</td><td>ทุกคนคัดลอก <code>templates/A9-log.md</code> เป็นไฟล์ของตัวเอง แล้วเพิ่มแถววันที่ 1 (บทบาท ลิงก์ commit หรือ PR สิ่งที่เรียนรู้ การใช้ AI)</td><td><code>individual/A9-log-&lt;รหัส&gt;.md</code></td><td>A9L</td></tr>
+  </table>
+  <p class="note">งานหลังเรียนทุกข้อทำใน branch แล้วเปิด Pull Request เหมือนในห้อง · ไฟล์ของแต่ละคน (H4) ไม่ชนกับคนอื่น เปิด PR ของตัวเองได้ · ไม่มีเครื่องที่รัน Docker ได้ที่บ้าน ทำ H1–H4 ได้โดยไม่ต้องรันระบบ</p>
+  <h3>วันที่ 2 · คุณภาพของระบบและการแบ่งชั้น</h3>
+  <p>ช่วงเช้าใช้ v1 ตัวเดิมวัดคุณภาพจริง เช่น ถ้าฐานข้อมูลหยุดผู้ใช้เห็นอะไร งานหนักงานเดียวทำให้คนอื่นช้าแค่ไหน และข้อมูลยังอยู่ไหมหลัง <code>down -v</code> แล้วเขียน quality scenario ใน ARCH-01 ข้อ 5 ช่วงบ่ายรับ v2 เข้า repo ทีมด้วยคำสั่ง <code>take.sh d2</code> แบ่งโค้ดเป็นชั้น แล้วแก้กฎจำนวนเบิกจริง และนับจุดที่ต้องแก้เทียบกับตัวเลขในหมวด 5</p>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function () {
+  var KEY = "engse207.sec3.d1.worksheet";
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { store = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* โหมดส่วนตัว */ } }
+  Array.prototype.forEach.call(document.querySelectorAll(".fill[data-k]"), function (el) {
+    if (store[el.dataset.k]) el.textContent = store[el.dataset.k];
+    el.addEventListener("input", function () { store[el.dataset.k] = el.innerText.trim(); save(); });
+  });
+  /* ค่าในตาราง Markdown: ห้ามมี | และขึ้นบรรทัดใหม่ */
+  function v(k) { return (store[k] || "").replace(/\|/g, "/").replace(/\n+/g, " "); }
+  /* ค่าในย่อหน้า: คงการขึ้นบรรทัด */
+  function p(k, ph) { return (store[k] || "").trim() || ph; }
+
+  function labMd() {
+    return [
+      "# บันทึกแล็บวันที่ 1 · อ่านระบบเบิกอะไหล่ v1 จากของจริง", "",
+      "| | |", "|---|---|",
+      "| ทีม | " + v("team") + " |",
+      "| วันที่ทำ | " + new Date().toLocaleDateString("th-TH") + " |",
+      "| รุ่นและโฟลเดอร์ที่ใช้ | v1 Monolith ที่ราก repo |",
+      "| อ่านโค้ด / ลงมือ / ตรวจ | " + v("roles") + " |",
+      "| เครื่องที่เปิดระบบได้ | " + v("run") + " |",
+      "| commit P01 | " + v("p01") + " |", "",
+      "## ชิ้นส่วนของระบบ", "",
+      "| ชิ้น | สร้างจาก | พอร์ต เครื่องเรา → container | ทำอะไรในระบบ |", "|---|---|---|---|",
+      "| app | " + v("m_app_src") + " | " + v("m_app_port") + " | " + v("m_app_job") + " |",
+      "| db | " + v("m_db_src") + " | " + v("m_db_port") + " | " + v("m_db_job") + " |",
+      "| volume | " + v("m_vol_src") + " | — | " + v("m_vol_job") + " |", "",
+      "- ผลที่นับใน server.js: " + v("m_count"),
+      "- ทำไม v1 ยังเป็น Monolith (2a): " + v("q2a"), "",
+      "## คาดการณ์ก่อนรัน", "",
+      "| สิ่งที่ลอง | ทายว่าจะเกิดอะไร | ผลจริง | หยุดที่ · ตอบจาก |", "|---|---|---|---|",
+      "| E1 สร้างใบเบิกปกติ | " + v("e1p") + " | " + v("e1r") + " | " + v("e1s") + " |",
+      "| E2 จำนวน 0 | " + v("e2p") + " | " + v("e2r") + " | " + v("e2s") + " |",
+      "| E3 จ่ายของเกินคงเหลือ | " + v("e3p") + " | " + v("e3r") + " | " + v("e3s") + " |",
+      "| E4 ฐานข้อมูลหยุด | " + v("e4p") + " | " + v("e4r") + " | " + v("e4s") + " |", "",
+      "- E3 อนุมัติแล้วทำไมยังจ่ายไม่ได้ และคงเหลือเปลี่ยนไหม (3a): " + v("q3a"),
+      "- E4 ได้ status อะไร บอกอะไรว่าปัญหาอยู่ฝั่งไหน (3b): " + v("q3b"), "",
+      "## เส้นทางของคำขอ “สร้างใบเบิก”", "",
+      "| ขั้น | ไฟล์ · ส่วน · บรรทัด | หลักฐาน |", "|---|---|---|",
+      "| ① กดปุ่ม อ่านค่าจากฟอร์ม | " + v("r1f") + " | " + v("r1e") + " |",
+      "| ② ส่งคำขอ HTTP | " + v("r2f") + " | " + v("r2e") + " |",
+      "| ③ ตรวจกฎจำนวน | " + v("r3f") + " | " + v("r3e") + " |",
+      "| ④ เขียนลงฐานข้อมูล | " + v("r4f") + " | " + v("r4e") + " |",
+      "| ⑤ ฐานข้อมูลคืนแถวใหม่ | " + v("r5f") + " | " + v("r5e") + " |",
+      "| ⑥ ตอบกลับเบราว์เซอร์ | " + v("r6f") + " | " + v("r6e") + " |",
+      "| ⑦ วาดบอร์ดใหม่ | " + v("r7f") + " | " + v("r7e") + " |", "",
+      "จ่ายของ RQ-0003 แก้สองตาราง:", "",
+      "| | stock ของ TIP-900 | status ของใบเบิก 3 |", "|---|---|---|",
+      "| ก่อน | " + v("i_b_stock") + " | " + v("i_b_stat") + " |",
+      "| หลัง | " + v("i_a_stock") + " | " + v("i_a_stat") + " |", "",
+      "- ถ้าไม่มี transaction แล้วแอปล้มกลางทาง (4a): " + v("q4a"), "",
+      "## สิ่งที่ทีมแก้ และผลตรวจ", "",
+      "วันที่ 1 ยังไม่แก้โค้ด (P01 ต้องตรงกับต้นฉบับ v1) · ประเมินกฎ “เบิกได้ครั้งละ 1–50 ชิ้น” ด้วยการค้นในโค้ด", "",
+      "- คำทายก่อนค้น: " + v("c_guess"),
+      "- เซิร์ฟเวอร์ app/server.js: " + v("c_srv"),
+      "- หน้าเว็บ app/public/: " + v("c_web"),
+      "- ฐานข้อมูล db/init: " + v("c_db"),
+      "- ต้องแก้กี่ที่ และคำทายตรงไหม (5a): " + v("c_count"),
+      "- ถ้าแก้ไม่ครบจะเกิดอะไร (5b): " + v("c_miss"), "",
+      "```text", "<วาง log 2–3 บรรทัดที่เป็นหลักฐาน เช่น POST /api/requisitions -> 400>", "```", "",
+      "## เชื่อมกับเอกสารสถาปัตยกรรม", "",
+      "- ระบบโรงงานของทีม: " + v("sys"),
+      "- สิ่งที่เห็นใน v1 คล้ายหรือต่างจากระบบโรงงานของทีมอย่างไร (7b): " + v("link1"),
+      "- ARCH ไหนควรเติมหรือแก้จากแล็บนี้ (7c): " + v("link2"), "",
+      "## คำถามที่ยังค้าง (ถ้ามี)", "",
+      "- " + v("todo"), "",
+      "## การใช้ AI และแหล่งอ้างอิง (ถ้ามี)", "",
+      "- " + v("ai"), ""
+    ].join("\n");
+  }
+
+  function archMd() {
+    var name = (store.sys || "").split(/[·,\n]/)[0].trim() || "<ชื่อระบบจำลอง>";
+    var rows = [1, 2, 3].filter(function (i) { return store["u" + i] || store["u" + i + "t"] || store["u" + i + "w"]; })
+      .map(function (i) { return "| " + v("u" + i) + " | " + v("u" + i + "t") + " | " + v("u" + i + "w") + " |"; });
+    if (!rows.length) rows = ["| <ผู้ใช้กลุ่มที่ 1> | | |"];
+    return [
+      "# ARCH-01 · บริบทและคุณภาพ · " + name, "",
+      "> คัดลอกไฟล์นี้ไปเป็น `docs/arch-01-context.md` · ตรวจรวมใน A5 (tag `d4-a5a` และ `final-submit`)",
+      "> **ร่าง** (D03 · ส่งก่อนเริ่มวันที่ 2): ข้อ 1–2 เท่านั้น ทำในห้องท้ายวันที่ 1",
+      "> **ฉบับเต็ม** (D04 · ส่งก่อนเริ่มวันที่ 3): เติมข้อ 3–5 โดยข้อ 5 คือ quality scenario 3 ข้อ · แบ่งกันในทีม คนละประมาณ 1 ชม.",
+      "> เขียนเป็น**ระบบจำลอง**ที่คล้ายงานจริง ไม่ใส่ชื่อลูกค้า ตัวเลขการผลิตจริง รหัสผ่าน ที่อยู่เครื่อง หรือภาพหน้าจอระบบจริง", "",
+      "## 1. ระบบนี้คืออะไร", "",
+      p("a1", "<สองถึงสามบรรทัด: ระบบทำอะไร ใครใช้ แก้ปัญหาอะไรในโรงงาน>"), "",
+      "## 2. ผู้ใช้และงานหลัก", "",
+      "| ผู้ใช้ | ใช้ระบบทำอะไร | เมื่อไร (เช่น ต้นกะ ทุกชั่วโมง) |", "|---|---|---|"
+    ].concat(rows, [""]).join("\n");
+  }
+
+  function rolesMd() {
+    function r(a, b, c) { return " | " + v(a) + " | " + v(b) + " | " + v(c) + " |"; }
+    return [
+      "**ในห้อง (สลับทุกวัน)**", "",
+      "| วัน | อ่านโค้ด | ลงมือ | ตรวจ |", "|---|---|---|---|",
+      "| วันที่ 1" + r("d1r", "d1d", "d1c"),
+      "| วันที่ 2" + r("d2r", "d2d", "d2c"),
+      "| วันที่ 3" + r("d3r", "d3d", "d3c"),
+      "| วันที่ 4–6" + r("d4r", "d4d", "d4c"), "",
+      "**รายช่วง** (ระบบนำตารางนี้ไปกรอกบทบาทในชีตผู้สอน คงหัวตารางไว้ตามนี้)", "",
+      "| ช่วง | repo maintainer | เจ้าของเอกสาร ARCH | สมาชิก (คนที่ 3 ถ้ามี) |", "|---|---|---|---|",
+      "| ช่วง 1 · วันที่ 1–2" + r("p1m", "p1a", "p1s"),
+      "| ช่วง 2 · วันที่ 3–4" + r("p2m", "p2a", "p2s"),
+      "| ช่วง 3 · วันที่ 5" + r("p3m", "p3a", "p3s"),
+      "| ช่วง 4 · วันที่ 6 และเล่มรวม" + r("p4m", "p4a", "p4s"), ""
+    ].join("\n");
+  }
+
+  var toast = document.getElementById("toast");
+  function say(t) { toast.textContent = t; toast.classList.add("on"); setTimeout(function () { toast.classList.remove("on"); }, 2600); }
+  function copyText(text, msg) {
+    var done = function () { say(msg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { say("คัดลอกไม่ได้ ให้เลือกข้อความเองแล้วคัดลอก"); }
+      ta.remove();
+    }
+  }
+  var OUT = {
+    lab: [labMd, "คัดลอกแล้ว วางลง docs/labs/d1.md ใน repo ทีม"],
+    arch: [archMd, "คัดลอกแล้ว วางทับบรรทัดแรกถึงก่อน ## 3. ใน docs/arch-01-context.md"],
+    roles: [rolesMd, "คัดลอกแล้ว วางทับตารางบทบาทใน docs/team-charter.md"]
+  };
+  document.getElementById("copy").addEventListener("click", function () { copyText(labMd(), OUT.lab[1]); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+    b.addEventListener("click", function () { var o = OUT[b.dataset.copy]; copyText(o[0](), o[1]); });
+  });
+  window.__d1md = { lab: labMd, arch: archMd, roles: rolesMd };
+
+  var clr = document.getElementById("clear"), armT = null;
+  clr.addEventListener("click", function () {
+    if (!clr.classList.contains("arm")) {
+      clr.classList.add("arm"); clr.textContent = "กดอีกครั้งเพื่อล้าง";
+      armT = setTimeout(function () { clr.classList.remove("arm"); clr.textContent = "ล้างคำตอบบนเครื่องนี้"; }, 4000);
+      return;
+    }
+    clearTimeout(armT); clr.classList.remove("arm"); clr.textContent = "ล้างคำตอบบนเครื่องนี้";
+    store = {}; try { localStorage.removeItem(KEY); } catch (e) { /* โหมดส่วนตัว */ }
+    Array.prototype.forEach.call(document.querySelectorAll(".fill[data-k]"), function (el) { el.textContent = ""; });
+    say("ล้างคำตอบบนเครื่องนี้แล้ว");
+  });
+})();
+</script>
+</body>
+</html>
