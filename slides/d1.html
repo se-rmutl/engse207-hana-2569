@@ -1760,7 +1760,7 @@ docker run hello-world</pre>
   <div class="ttag"><i>5</i>cohesion และ coupling</div>
   <header>
    <p class="eyebrow">5.5 cohesion และ coupling กับการเลือกสถาปัตยกรรม</p>
-   <h2 class="title">ทุกรุ่นคือการแบ่งระบบอีกแบบ และมีราคา</h2>
+   <h2 class="title">ทุกรุ่นได้บางอย่าง และต้องจ่ายบางอย่าง</h2>
   </header>
   <table class="tb">
    <thead><tr><th>รุ่น</th><th>ได้อะไร</th><th>ต้องจ่ายอะไร</th></tr></thead>
@@ -1768,6 +1768,7 @@ docker run hello-world</pre>
     <tr><th>v1 Monolith</th><td>เริ่มง่าย แก้หลายตารางในรายการเดียวได้</td><td>กฎกระจาย ทุกส่วนรู้ชื่อตารางของกัน</td></tr>
     <tr data-s="1"><th>v2 Layered</th><td>กฎของเรื่องหนึ่งอยู่ที่เดียว คุยผ่าน service</td><td>ไฟล์มากขึ้น ต้องรู้หน้าที่ของแต่ละชั้น</td></tr>
     <tr data-s="1"><th>v3 N-Tier</th><td>หน้าเว็บรู้แค่ API ไม่รู้ฐานข้อมูล</td><td>รูปร่างของ API เปลี่ยนเองไม่ได้</td></tr>
+    <tr data-s="2"><th>v4 Cloud</th><td>แบ่งเท่า v3 แต่ย้ายขึ้นคลาวด์ เปิดใช้จากนอกเครื่องได้</td><td>ดูแลค่าตั้งและความลับ มีค่าใช้จ่าย</td></tr>
     <tr data-s="2"><th>v5 แยกบริการ</th><td>แต่ละบริการติดตั้งแยกได้</td><td>คุยผ่านเครือข่าย ช้าลง ล่มบางส่วนได้</td></tr>
     <tr data-s="2"><th>v6 Event-Driven</th><td>ผู้ส่งไม่ต้องรู้ว่าใครรับ</td><td>ตามว่าเหตุการณ์ไปถึงไหนยากขึ้น</td></tr>
    </tbody>
