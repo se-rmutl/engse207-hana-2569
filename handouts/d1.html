@@ -296,7 +296,7 @@ a1b2c3d (HEAD -&gt; main, <span class="ok">origin/main</span>) d1: นำระ�
 
   <h3 class="st" id="s-2-2"><span class="no">2.2</span>ตรรกะของระบบอยู่ที่ไหน<span class="who">ผู้อ่านโค้ด</span></h3>
   <p>นับสามอย่างใน <code>app/server.js</code>: เส้นทาง API คำสั่งไปฐานข้อมูล และกฎของงาน</p>
-<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">grep -n "^app\.\(get\|post\|patch\|delete\)" app/server.js     <span class="c"># เส้นทาง API</span>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">grep -nE "^app\.(get|post|patch|delete)" app/server.js     <span class="c"># เส้นทาง API</span>
 grep -c "query(" app/server.js                                 <span class="c"># จำนวนจุดที่ส่งคำสั่งไปฐานข้อมูล</span>
 grep -n "กฎ:" app/server.js                                     <span class="c"># กฎของงานที่เขียนกำกับไว้</span></pre></div>
   <div class="row"><b>ผลที่นับได้</b><div class="fill" data-k="m_count" style="--h:52px" contenteditable="true" data-ph="server.js มีเส้นทาง API … เส้น · ส่งคำสั่งไปฐานข้อมูล … จุด · กฎ … ข้อ"></div></div>
