@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th">
-<!-- ENGSE207 SEC 3 · ใบงานวันที่ 1 · ฉบับ 1.2 · 19 ธ.ค. 2569 (เพิ่มรูป 5 รูป · หมายเหตุทีมที่ทำล่วงหน้าใน 7.7) · ระบบเบิกอะไหล่ v1 Monolith
+<!-- ENGSE207 SEC 3 · ใบงานวันที่ 1 · ฉบับ 1.2 · 19 ธ.ค. 2569 (เพิ่มกล่อง Windows + WSL2 ใน 1.2 · เพิ่มรูป 5 รูป · หมายเหตุทีมที่ทำล่วงหน้าใน 7.7) · ระบบเบิกอะไหล่ v1 Monolith
      1.1: หมวด 5 ทดลองก่อน แล้วฟังเรื่องที่ 5 (หลังขั้น 5.7) · 5c ย้ายไป 5.8 · การ์ดคำสั่งอ้างขั้นใหม่ · H1 ครบ 5a–5c · ลิงก์ clone -->
 <head>
 <meta charset="utf-8">
@@ -108,7 +108,7 @@ figure.wf figcaption b{color:#16233a}
 .wf .zone{fill:#f7f9fc;stroke:#a9b8cc;stroke-width:1.4;stroke-dasharray:6 5}
 .wf .e{stroke:#13294b;stroke-width:1.8;fill:none}.wf .em{stroke:#5a6880;stroke-width:1.6;fill:none}.wf .er{stroke:#b3261e;stroke-width:1.8;fill:none}
 .wf .eo{stroke:#c95f1f;stroke-width:2;fill:none}.wf .eb{stroke:#2459a6;stroke-width:2;fill:none}.wf .et{stroke:#0f7f70;stroke-width:2;fill:none}.wf .dash{stroke-dasharray:6 5}
-.wf text,pre,code{font-variant-ligatures:none}
+.wf text,pre,pre *,code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
 @media print{.exp,.cp,figure.wf{break-inside:avoid}}
 
 /* ===== ป้ายหน้าต่าง Terminal (11 ธ.ค. 2569) ===== */
@@ -218,8 +218,17 @@ td .fill{--h:28px}
 git clone https://github.com/&lt;เจ้าของ&gt;/engse207-2569-s3-&lt;ชื่อทีม&gt;.git
 cd engse207-2569-s3-&lt;ชื่อทีม&gt;
 ls                                 <span class="c"># ต้องเห็น README.md docs individual templates</span></pre></div>
+  <div class="note"><b>notebook Windows + WSL2 ทำใบงานนี้ได้ครบ</b> ทุกคำสั่งในใบงานเป็นคำสั่งของ Linux จึงพิมพ์ใน Terminal ของ Ubuntu ได้เหมือนบน macOS ต่างกันแค่การตั้งค่าครั้งแรกด้านล่าง
+  <ul style="margin:4px 0 0;padding-left:20px">
+    <li><b>บอก Git ว่าเราเป็นใคร</b> (ครั้งเดียวต่อเครื่อง ทั้ง Windows และ macOS ถ้ายังไม่เคยตั้ง commit จะขึ้น <code>Please tell me who you are</code>): <code>git config --global user.name "ชื่อของเรา"</code> แล้ว <code>git config --global user.email "อีเมลที่ใช้กับ GitHub"</code></li>
+    <li><b>เปิดโปรแกรมแก้โค้ด</b> ที่โฟลเดอร์ repo ทีมสั่ง <code>code .</code> (VS Code ต้องมีส่วนขยาย WSL) มุมซ้ายล่างต้องขึ้น <b>WSL: Ubuntu</b> จึงเห็นไฟล์ชุดเดียวกับ Terminal</li>
+    <li><b>ใช้ git จาก Terminal ของ Ubuntu อย่างเดียว</b> ไม่ใช้ Git for Windows หรือ GitHub Desktop กับโฟลเดอร์เดียวกัน</li>
+    <li><b>push ครั้งแรกถามรหัสผ่าน</b> ใส่ชื่อผู้ใช้ GitHub และใช้ Personal access token แทนรหัสผ่าน เพราะ GitHub ไม่รับรหัสผ่านใน Terminal แล้ว (หรือใช้ <code>gh auth login</code> ถ้าติดตั้ง gh ไว้)</li>
+    <li><b>วางคำสั่งหลายบรรทัด</b> ใน Windows Terminal ใช้ Ctrl + Shift + V หรือคลิกขวา ถ้าขึ้นกล่องเตือนว่ามีหลายบรรทัด ให้กด Paste anyway</li>
+    <li><b>Docker</b> ใช้ Docker Desktop ที่เปิด WSL integration กับ Ubuntu แล้ว ส่วนเบราว์เซอร์ใช้ Chrome หรือ Edge ของ Windows เปิด <code>http://localhost:3000</code> ได้เลย</li>
+  </ul></div>
   <p><b>ตรวจรหัสทีมใน README</b> (ผู้ลงมือ คนเดียว) ระบบตรวจงาน REG ว่าบรรทัดแรกของ <code>README.md</code> มีรหัสทีม ส่งภายในวันที่ 1 เวลา 20:00 · รหัสทีมดูจากอีเมล “ENGSE207 2/2569 · สถานะทีม S3-Txx” ที่ได้หลังลงทะเบียน · ยังไม่ได้อีเมลให้ทำขั้นต่อไปก่อน แล้วกลับมาทำข้อนี้ก่อน 20:00</p>
-<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">head -1 README.md                  <span class="c"># ถ้ายังเห็น S3-T?? ให้แก้ใน VS Code ก่อน</span>
+<div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">head -1 README.md                  <span class="c"># ยังเห็น S3-T?? ให้แก้ใน VS Code (Windows: code .)</span>
 <span class="c"># แก้บรรทัดแรกเป็น # ENGSE207 · S3-T01 · ชื่อทีม แล้วเติมตารางข้อมูลทีม</span>
 git add README.md
 git commit -m "d1: รหัสทีมและข้อมูลทีมใน README"
@@ -498,7 +507,7 @@ nothing to commit, working tree clean</pre>
 <div class="twin t1"><span class="tl">Term 1 · คำสั่ง</span><pre class="code">git switch main &amp;&amp; git pull
 git switch -c d1-lab
 mkdir -p docs/labs
-<span class="c"># สร้างไฟล์ docs/labs/d1.md ใน VS Code วางข้อความ แล้วเพิ่ม log 2–3 บรรทัดที่เป็นหลักฐานในกรอบ ```text</span>
+<span class="c"># สร้างไฟล์ docs/labs/d1.md ใน VS Code (Windows เปิดด้วย code .) วางข้อความ แล้วเพิ่ม log 2–3 บรรทัดที่เป็นหลักฐานในกรอบ ```text</span>
 git status                         <span class="c"># ต้องเห็นเฉพาะ docs/labs/d1.md</span>
 git add docs/labs/d1.md
 git commit -m "d1: บันทึกแล็บวันที่ 1"

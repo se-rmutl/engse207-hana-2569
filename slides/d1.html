@@ -753,7 +753,7 @@ table.tb.sm{font-size:1.08rem}
 .wf .zone{fill:#f7f9fc;stroke:#a9b8cc;stroke-width:1.4;stroke-dasharray:6 5}
 .wf .e{stroke:#13294b;stroke-width:1.8;fill:none}.wf .em{stroke:#5a6880;stroke-width:1.6;fill:none}
 .wf .eo{stroke:#c95f1f;stroke-width:2;fill:none}.wf .eb{stroke:#2459a6;stroke-width:2;fill:none}.wf .et{stroke:#0f7f70;stroke-width:2;fill:none}
-.labs pre.cmd,.labs code{font-variant-ligatures:none}
+.labs pre.cmd,.labs code,.wf text{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
 </style>
 <script>(function(){try{var r=document.documentElement,s=localStorage.getItem('engse207-skin');if(s)r.dataset.skin=s;else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)r.dataset.skin='tokyo';else r.dataset.skin='github';}catch(e){}})();</script>
 </head>
@@ -1009,8 +1009,9 @@ table.tb.sm{font-size:1.08rem}
   </header>
   <table class="tb sm lab"><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ใคร</th></tr></thead><tbody><tr><th class="no">1.1</th><td>แบ่งบทบาท ผู้อ่านโค้ด · ผู้ลงมือ · ผู้ตรวจ</td><td class="who">ทุกคน</td></tr><tr><th class="no">1.2</th><td>โคลน repo ทีมไว้ที่ <code>~/engse207</code></td><td class="who">ทุกคน</td></tr><tr><th class="no">1.2</th><td>README บรรทัดแรกเป็นรหัสทีม แล้ว push (ทีมที่ยังไม่ทำ)</td><td class="who">ผู้ลงมือ</td></tr><tr><th class="no">—</th><td>ทดสอบ Docker ด้วย <code>docker run hello-world</code></td><td class="who">ทุกคน</td></tr></tbody></table><pre class="cmd">mkdir -p ~/engse207 &amp;&amp; cd ~/engse207
 git clone https://github.com/&lt;เจ้าของ&gt;/engse207-2569-s3-&lt;ชื่อทีม&gt;.git
+cd engse207-2569-s3-&lt;ชื่อทีม&gt; &amp;&amp; code .     # Windows: VS Code ผ่าน WSL
 docker run hello-world</pre>
-  <p class="take">เสร็จเมื่อ ทุกเครื่องมีโฟลเดอร์ repo ทีม และเห็น <b>Hello from Docker!</b></p>
+  <p class="take">เสร็จเมื่อ ทุกเครื่องมีโฟลเดอร์ repo ทีม และเห็น <b>Hello from Docker!</b> · Windows + WSL2 ทำได้ครบ ดูกล่องในใบงานขั้น 1.2</p>
  </div>
 </section>
 
