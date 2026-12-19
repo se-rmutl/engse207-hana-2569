@@ -1000,6 +1000,56 @@ table.tb.sm{font-size:1.08rem}
  </div>
 </section>
 
+<!-- ===================================================== ภาพรวมใบงาน (19 ธ.ค. 2569) -->
+<section class="slide labs" id="labintro" data-section="ใบงาน" data-title="ใบงานวันที่ 1 คืออะไร">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">ใบงานวันที่ 1 · ภาพรวมก่อนเริ่ม · เปิดได้ที่หน้าวิชา</p>
+   <h2 class="title">อ่านระบบเบิกอะไหล่ v1 จากของจริง แล้วเริ่มเอกสารของทีม</h2>
+  </header>
+  <table class="tb sm lab">
+   <thead><tr><th>หมวด</th><th>ทำอะไร</th><th>ได้อะไรกลับไป</th><th>ส่ง</th></tr></thead>
+   <tbody>
+    <tr><th class="no">1</th><td>นำ v1 เข้า repo ทีม แล้วเปิดให้รันได้</td><td>ใช้ Git กับ Docker Compose ให้ระบบของทีมรันบนเครื่องตัวเอง</td><td class="who">P01</td></tr>
+    <tr><th class="no">2</th><td>อ่านโครงสร้างจากของจริง</td><td>บอกได้ด้วยหลักฐานว่า v1 มีกี่ชิ้น และทำไมเป็น Monolith</td><td class="who">L1</td></tr>
+    <tr><th class="no">3</th><td>ทายก่อนรัน แล้วอ่าน status code</td><td>ใช้ Network คู่กับ log บอกว่าคำขอพลาดที่ฝั่งไหน</td><td class="who">L1</td></tr>
+    <tr><th class="no">4</th><td>ตามคำขอหนึ่งเส้น</td><td>ตามคำขอจากปุ่มถึงตาราง และเห็นว่าจ่ายของแก้สองตารางพร้อมกัน</td><td class="who">L1</td></tr>
+    <tr><th class="no">5</th><td>วัด cohesion และ coupling ของ v1</td><td>วัดผลกระทบของการเปลี่ยนเป็นตัวเลข เก็บบัตรวัด v1 ไว้เทียบวันที่ 2</td><td class="who">L1</td></tr>
+    <tr><th class="no">6</th><td>ส่งหลักฐานผ่าน Pull Request</td><td>ทำงานใน branch ให้เพื่อนตรวจก่อนรวมเข้า main</td><td class="who">L1 บน main</td></tr>
+    <tr><th class="no">7</th><td>จากแล็บสู่ระบบของทีม</td><td>เลือกระบบโจทย์ เขียน ARCH-01 ข้อ 1–2 และแบ่งบทบาททีม</td><td class="who">D03 · D02</td></tr>
+   </tbody>
+  </table>
+  <p class="take">เป้าหมาย: <b>อ่านสถาปัตยกรรมจากระบบที่รันจริงด้วยหลักฐาน</b> แล้วใช้วิธีมองเดียวกันกับระบบในโรงงานของทีม · หมวด 1–6 คือแล็บ หมวด 7 คือเอกสารของทีม</p>
+ </div>
+</section>
+
+<!-- ===================================================== ในห้อง และที่บ้าน -->
+<section class="slide labs" id="labhome" data-section="ใบงาน" data-title="ต้องได้ในห้อง และทำต่อที่บ้าน">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">ใบงานวันที่ 1 · ภาพรวมก่อนเริ่ม</p>
+   <h2 class="title">ต้องได้ในห้อง และงานที่ทำต่อที่บ้านได้</h2>
+  </header>
+  <div class="cols" style="--n:2;align-self:start">
+   <div class="col"><span class="h sm">ในห้อง</span><h3>ขั้นต่ำ ★ ทำตามลำดับนี้ก่อน</h3>
+    <p class="li">หมวด 1 · P01 อยู่บน main และเปิดระบบได้อย่างน้อย 2 เครื่อง</p>
+    <p class="li">หมวด 3 · ทดลอง 4 ข้อ มีคำทายที่เขียนก่อนกด และผลจริง</p>
+    <p class="li">หมวด 5 · จำนวนจุดที่ต้องแก้ ผล T1 T2 บัตรวัด v1 และ main สะอาด</p>
+    <p class="li">หมวด 6 · บันทึกแล็บอยู่บน main (ยังไม่ครบได้)</p>
+    <p class="li">หมวด 7 · เลือกระบบโจทย์แล้ว และ ARCH-01 ข้อ 1 มีร่าง</p>
+   </div>
+   <div class="col"><span class="h sm">ที่บ้าน</span><h3>ส่งก่อนเริ่มวันที่ 2 · ราว 1 ชั่วโมง</h3>
+    <p class="li">H1 เติมบันทึกแล็บให้ครบ: log และคำอธิบาย 3a 3b 4a 5a 5b 5c (L1)</p>
+    <p class="li">H2 เติม team charter ให้ครบทุกส่วน (D02)</p>
+    <p class="li">H3 แก้ ARCH-01 ข้อ 1–2 ให้คนนอกโรงงานอ่านเข้าใจ (D03)</p>
+    <p class="li">H4 ทุกคนเติม A9-log ของตัวเอง แถววันที่ 1 (A9L)</p>
+    <p class="li" style="color:var(--muted)">ข้อที่ไม่ทันในห้อง เช่น 2a 4a และ 7.5 เติมที่บ้านได้</p>
+   </div>
+  </div>
+  <p class="take">งานที่บ้านไม่ต้องรัน Docker · ทุกข้อทำใน branch แล้วเปิด Pull Request · ถ้าเหลือเวลาในห้อง เริ่มงาน H ได้เลย</p>
+ </div>
+</section>
+
 <!-- ===================================================== หน้าแล็บ lab1a -->
 <section class="slide labs" id="lab1a" data-section="ใบงาน" data-title="เตรียมทุกเครื่องให้พร้อมก่อนเปิดระบบ">
  <div class="slide-inner">
@@ -2060,7 +2110,7 @@ docker run hello-world</pre>
   <button class="sb-btn" id="replay" type="button" title="เล่นจังหวะนี้ซ้ำ (R)">↻ เล่นซ้ำ</button>
   <span class="dots" id="dots" title="จังหวะในหน้านี้"></span>
   <button class="sb-btn" id="prev" type="button" aria-label="ก่อนหน้า">‹</button>
-  <span id="pageNo">1 / 65</span>
+  <span id="pageNo">1 / 67</span>
   <button class="sb-btn" id="next" type="button" aria-label="ถัดไป">›</button>
 </footer>
 </div>
