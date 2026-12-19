@@ -734,6 +734,25 @@ table.tb.sm{font-size:1.08rem}
 .dvmap li{align-items:flex-start;font-size:.85rem}
 @media (max-width:1000px){.shot,.map2{grid-template-columns:1fr}.dvmap{grid-template-columns:1fr 1fr}}
 .tb thead th{white-space:nowrap}
+/* หน้าแล็บ (19 ธ.ค. 2569) */
+.labs .tb.lab th.no{font-family:var(--font-mono);white-space:nowrap;width:5.6rem}
+.labs .tb.lab td.who{white-space:nowrap;color:var(--muted);font-size:.95rem}
+.labs pre.cmd{font:.98rem/1.55 var(--font-mono);background:#0f1a2c;color:#dbe6f6;border-radius:12px;padding:.8rem 1rem;margin:.8rem 0 .4rem;white-space:pre-wrap;word-break:break-all}
+.labs .labfig{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.5rem .6rem}
+.labs .labfig figure{margin:0}.labs .labfig figcaption{display:none}.labs .labfig svg{display:block;width:100%;height:auto}
+.labs .labfig .fn{margin:.2rem 0 0;text-align:center;font-size:.85rem;color:#5a6880}
+.labs .ask p{margin:.5rem 0 0;font:600 1.2rem/1.4 var(--font-display);padding:.4rem .8rem;border-left:4px solid var(--accent);background:var(--bg)}
+.labs .labg{align-items:center}
+.wf{font-family:"IBM Plex Sans Thai",sans-serif;font-size:13px;fill:#16233a}.wf text{font-variant-ligatures:none}
+.wf .b{font-weight:600;font-size:14px}.wf .s{font-size:12px;fill:#5a6880}.wf .m{font-family:"JetBrains Mono",monospace;font-size:11.5px;fill:#13294b}
+.wf .mw{font-family:"JetBrains Mono",monospace;font-size:11.5px;fill:#dbe6f6}.wf .mg{font-family:"JetBrains Mono",monospace;font-size:11.5px;fill:#7ee787}
+.wf .o{font-weight:700;fill:#c95f1f}.wf .r{font-weight:700;fill:#b3261e}.wf .g{font-weight:700;fill:#1f6b33}.wf .w{fill:#fff;font-weight:700}
+.wf .n{fill:#fff;stroke:#d7e0ec;stroke-width:1.5}.wf .nb{fill:#e5edfa;stroke:#2459a6;stroke-width:1.6}.wf .nt{fill:#def3ef;stroke:#0f7f70;stroke-width:1.6}
+.wf .no{fill:#fcece1;stroke:#c95f1f;stroke-width:1.6}.wf .nk{fill:#e3f1e6;stroke:#1f6b33;stroke-width:1.6}.wf .nv{fill:#efe9fb;stroke:#6a45c4;stroke-width:1.6}
+.wf .nr{fill:#fdecea;stroke:#b3261e;stroke-width:1.6}.wf .nd{fill:#0f1a2c}.wf .nn{fill:#13294b}.wf .ng{fill:#f3f6fb;stroke:#d7e0ec;stroke-width:1.2}
+.wf .zone{fill:#f7f9fc;stroke:#a9b8cc;stroke-width:1.4;stroke-dasharray:6 5}
+.wf .e{stroke:#13294b;stroke-width:1.8;fill:none}.wf .em{stroke:#5a6880;stroke-width:1.6;fill:none}
+.wf .eo{stroke:#c95f1f;stroke-width:2;fill:none}.wf .eb{stroke:#2459a6;stroke-width:2;fill:none}.wf .et{stroke:#0f7f70;stroke-width:2;fill:none}
 </style>
 <script>(function(){try{var r=document.documentElement,s=localStorage.getItem('engse207-skin');if(s)r.dataset.skin=s;else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)r.dataset.skin='tokyo';else r.dataset.skin='github';}catch(e){}})();</script>
 </head>
@@ -977,6 +996,20 @@ table.tb.sm{font-size:1.08rem}
   <p class="qa" data-s="3"><b>ไม่ใส่ข้อมูลนั้น</b>เขียนเป็นข้อมูลสมมติหรือค่าประมาณแทน แล้วถามผู้สอน หรือเปลี่ยนไปใช้ระบบตัวอย่างที่ผู้สอนเตรียมไว้</p>
  </div>
 </div>
+ </div>
+</section>
+
+<!-- ===================================================== หน้าแล็บ lab1a -->
+<section class="slide labs" id="lab1a" data-section="ใบงาน" data-title="เตรียมทุกเครื่องให้พร้อมก่อนเปิดระบบ">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">ใบงานวันที่ 1 · หมวด 1 ขั้น 1.1–1.2 · 20 นาที</p>
+   <h2 class="title">เตรียมทุกเครื่องให้พร้อมก่อนเปิดระบบ</h2>
+  </header>
+  <table class="tb sm lab"><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ใคร</th></tr></thead><tbody><tr><th class="no">1.1</th><td>แบ่งบทบาท ผู้อ่านโค้ด · ผู้ลงมือ · ผู้ตรวจ</td><td class="who">ทุกคน</td></tr><tr><th class="no">1.2</th><td>โคลน repo ทีมไว้ที่ <code>~/engse207</code></td><td class="who">ทุกคน</td></tr><tr><th class="no">1.2</th><td>README บรรทัดแรกเป็นรหัสทีม แล้ว push (ทีมที่ยังไม่ทำ)</td><td class="who">ผู้ลงมือ</td></tr><tr><th class="no">—</th><td>ทดสอบ Docker ด้วย <code>docker run hello-world</code></td><td class="who">ทุกคน</td></tr></tbody></table><pre class="cmd">mkdir -p ~/engse207 &amp;&amp; cd ~/engse207
+git clone https://github.com/&lt;เจ้าของ&gt;/engse207-2569-s3-&lt;ชื่อทีม&gt;.git
+docker run hello-world</pre>
+  <p class="take">เสร็จเมื่อ ทุกเครื่องมีโฟลเดอร์ repo ทีม และเห็น <b>Hello from Docker!</b></p>
  </div>
 </section>
 
@@ -1523,6 +1556,66 @@ table.tb.sm{font-size:1.08rem}
  </div>
 </section>
 
+
+<!-- ===================================================== หน้าแล็บ lab1b -->
+<section class="slide labs" id="lab1b" data-section="ใบงาน" data-title="นำ v1 เข้า repo เปิดระบบ แล้ว commit ทันที">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">ใบงานวันที่ 1 · หมวด 1 ขั้น 1.3–1.5 · 25 นาที</p>
+   <h2 class="title">นำ v1 เข้า repo เปิดระบบ แล้ว commit ทันที</h2>
+  </header>
+  <div class="g-5-7 labg"><div><table class="tb sm lab"><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ใคร</th></tr></thead><tbody><tr><th class="no">1.3</th><td>ดึงโค้ด v1 ด้วยปุ่มคัดลอกในใบงาน</td><td class="who">ผู้ลงมือคนเดียว</td></tr><tr><th class="no">1.4</th><td><code>up -d --build</code> · <code>ps</code> · <code>/api/health</code></td><td class="who">ผู้ลงมือ</td></tr><tr><th class="no">1.5</th><td><code>git add</code> ระบุชื่อไฟล์ · commit · push (P01)</td><td class="who">ผู้ลงมือ</td></tr></tbody></table></div><div class="labfig"><figure class="wf" id="fig-repo"><svg class="wf" viewBox="0 0 680 294" role="img" aria-label="ลำดับหมวด 1 ห้าจังหวะ clone repo ทีม ดึงโค้ด v1 จาก repo กลาง เปิดระบบ push P01 และสมาชิกคนอื่น pull"><defs><marker id="fan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#13294b"/></marker><marker id="fam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6880"/></marker><marker id="fao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c95f1f"/></marker><marker id="fat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7f70"/></marker><marker id="fab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2459a6"/></marker><marker id="far" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs><rect x="6" y="6" width="668" height="92" rx="10" class="zone"/><text x="18" y="24" text-anchor="start" class="s">GitHub</text><rect x="6" y="160" width="668" height="104" rx="10" class="zone"/><text x="18" y="178" text-anchor="start" class="s">เครื่องในทีม</text><rect x="24" y="32" width="250" height="56" rx="8" class="n"/><text x="149.0" y="56.0" text-anchor="middle" class="b">repo กลาง (อ่านอย่างเดียว)</text><text x="149.0" y="75.0" text-anchor="middle" class="m">bootcamp · tag v1-monolith</text><rect x="330" y="32" width="330" height="56" rx="8" class="nb"/><text x="495.0" y="56.0" text-anchor="middle" class="b">repo ทีม (private) · branch main</text><text x="495.0" y="75.0" text-anchor="middle" class="m">engse207-2569-s3-(ชื่อทีม)</text><rect x="24" y="186" width="376" height="66" rx="8" class="no"/><text x="212.0" y="215.0" text-anchor="middle" class="b">เครื่องผู้ลงมือ</text><text x="212.0" y="234.0" text-anchor="middle" class="m">③ 1.4 docker compose up → :3000</text><rect x="430" y="186" width="230" height="66" rx="8" class="nk"/><text x="545.0" y="215.0" text-anchor="middle" class="b">เครื่องสมาชิกคนอื่น</text><text x="545.0" y="234.0" text-anchor="middle" class="m">git pull → up → :3000</text><line x1="120" y1="90" x2="120" y2="182" class="e" marker-end="url(#fan)"/><text x="128" y="132" text-anchor="start" class="s">② 1.3 ดึงโค้ด v1 (curl)</text><line x1="350" y1="90" x2="350" y2="182" class="eb" marker-end="url(#fab)"/><text x="342" y="116" text-anchor="end" class="s">① 1.2 clone</text><line x1="385" y1="184" x2="385" y2="94" class="eo" marker-end="url(#fao)"/><text x="393" y="150" text-anchor="start" class="o">④ 1.5 push P01</text><line x1="560" y1="90" x2="560" y2="182" class="et" marker-end="url(#fat)"/><text x="568" y="132" text-anchor="start" class="s">⑤ 1.6 git pull</text><text x="340" y="284" text-anchor="middle" class="s">repo กลางให้ดึงอย่างเดียว ทีมไม่ push กลับ · โค้ด v1 เข้า repo ทีมครั้งเดียวด้วย commit P01</text></svg><figcaption><b>รูปที่ 1</b> หมวด 1 ในห้าจังหวะ ① โคลน repo ทีม ② ดึงโค้ด v1 จาก repo กลาง ③ เปิดระบบ ④ push P01 ขึ้น main ⑤ สมาชิกคนอื่นดึงไปเปิดบนเครื่องตัวเอง</figcaption></figure><p class="fn">เหมือนรูปที่ 1 ในใบงาน</p></div></div>
+  <p class="take">commit P01 <b>ก่อนแก้อะไรทั้งนั้น</b> · ไม่ใช้ <code>git add .</code> · คนอื่นดูจอผู้ลงมือ ทำ ⑤ หลังพักกลางวัน</p>
+ </div>
+</section>
+
+<!-- ===================================================== หน้าแล็บ lab1c -->
+<section class="slide labs" id="lab1c" data-section="ใบงาน" data-title="ทุกเครื่องเปิดระบบ แล้วอ่านโครงสร้างจากของจริง">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">ใบงานวันที่ 1 · ขั้น 1.6 และหมวด 2 · 30 นาที</p>
+   <h2 class="title">ทุกเครื่องเปิดระบบ แล้วอ่านโครงสร้างจากของจริง</h2>
+  </header>
+  <table class="tb sm lab"><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ใคร</th></tr></thead><tbody><tr><th class="no">1.6</th><td><code>git pull</code> แล้วทำขั้น 1.4 บนเครื่องตัวเอง</td><td class="who">สมาชิกคนอื่น</td></tr><tr><th class="no">2.1</th><td>ตาราง app · db · volume จาก <code>ps</code> และ compose</td><td class="who">ผู้อ่านโค้ด</td></tr><tr><th class="no">2.2</th><td>นับเส้นทาง API คำสั่ง SQL และกฎ ด้วย <code>grep</code></td><td class="who">ผู้อ่านโค้ด</td></tr><tr><th class="no">2a</th><td>สอง container ทำไมยังเป็น Monolith</td><td class="who">ทั้งทีม</td></tr></tbody></table>
+  <p class="take">อย่างน้อย <b>2 เครื่องต่อทีม</b> เห็นหน้าเหมือนรูปที่ 2 · คำตอบ 2a อ้างหลักฐานจากไฟล์หรือคำสั่ง</p>
+ </div>
+</section>
+
+<!-- ===================================================== หน้าแล็บ lab3 -->
+<section class="slide labs" id="lab3" data-section="ใบงาน" data-title="ทายก่อนกด แล้วอ่านผลจาก status code">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">ใบงานวันที่ 1 · หมวด 3 · 40 นาที</p>
+   <h2 class="title">ทายก่อนกด แล้วอ่านผลจาก status code</h2>
+  </header>
+  <div class="g-5-7 labg"><div><table class="tb sm lab"><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ใคร</th></tr></thead><tbody><tr><th class="no">3.1</th><td>จัดจอ Network (Fetch/XHR) และ Term 2 <code>logs -f app</code></td><td class="who">ทุกคน</td></tr><tr><th class="no">3.2</th><td>เขียนคำทาย E1–E4 ให้ครบก่อนกดอะไร</td><td class="who">ผู้อ่านโค้ด</td></tr><tr><th class="no">3.3</th><td>ทดลองทีละข้อ ดู Network คู่กับ log</td><td class="who">ผู้ลงมือ</td></tr><tr><th class="no">3.4</th><td>คำขอหยุดที่ไหน ใครเป็นผู้ตอบ (รูปที่ 4)</td><td class="who">ทั้งทีม</td></tr></tbody></table></div><div class="labfig"><figure class="wf" id="fig-screen"><svg class="wf" viewBox="0 0 680 256" role="img" aria-label="จัดหน้าจอ เบราว์เซอร์กับ DevTools Network ทางซ้าย Term 1 สำหรับพิมพ์คำสั่ง และ Term 2 เปิด log ทางขวา"><defs><marker id="fsn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#13294b"/></marker><marker id="fsm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6880"/></marker><marker id="fso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c95f1f"/></marker><marker id="fst" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7f70"/></marker><marker id="fsb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2459a6"/></marker><marker id="fsr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs><rect x="6" y="8" width="402" height="214" rx="9" class="n"/><rect x="6" y="8" width="402" height="24" rx="9" class="ng"/><text x="18" y="25" text-anchor="start" class="m">เบราว์เซอร์ · localhost:3000</text><rect x="18" y="40" width="378" height="78" rx="6" class="ng"/><text x="207" y="74" text-anchor="middle" class="b">หน้าเว็บ · ฟอร์มสร้างใบเบิก และบอร์ด</text><text x="207" y="96" text-anchor="middle" class="s">กดปุ่มที่นี่</text><rect x="18" y="126" width="378" height="88" rx="6" class="nb"/><text x="30" y="144" text-anchor="start" class="b">DevTools › Network › Fetch/XHR</text><text x="30" y="166" text-anchor="start" class="m">Name · Method · Status</text><text x="30" y="186" text-anchor="start" class="m">requisitions · GET · 200</text><text x="30" y="205" text-anchor="start" class="s">ดู Status และ Response ของคำขอ</text><rect x="420" y="8" width="254" height="100" rx="9" class="nd"/><text x="432" y="28" text-anchor="start" class="w">Term 1 · พิมพ์คำสั่ง</text><text x="432" y="54" text-anchor="start" class="mw">$ docker compose stop db</text><text x="432" y="74" text-anchor="start" class="mw">$ curl -s …/api/health</text><text x="432" y="94" text-anchor="start" class="mw">$ git status</text><rect x="420" y="122" width="254" height="100" rx="9" class="nd"/><text x="432" y="142" text-anchor="start" class="w">Term 2 · logs -f app (เปิดค้าง)</text><text x="432" y="168" text-anchor="start" class="mg">[api] GET /api/staff -&gt; 200</text><text x="432" y="188" text-anchor="start" class="mg">[api] GET /api/parts -&gt; 200</text><text x="432" y="208" text-anchor="start" class="mg">[api] GET /api/requisitions …</text><text x="340" y="246" text-anchor="middle" class="s">ทุกการทดลองดูสองที่พร้อมกัน: status ใน Network (ซ้ายล่าง) กับบรรทัด log ใน Term 2 (ขวาล่าง)</text></svg><figcaption><b>รูปที่ 3</b> จัดหน้าจอก่อนทดลอง · Term 1 ไว้พิมพ์คำสั่ง Term 2 เปิด log ค้างไว้ · จอเล็กให้แบ่งครึ่งซ้ายขวา หรือสลับหน้าต่างด้วย Alt + Tab</figcaption></figure><p class="fn">เหมือนรูปที่ 3 ในใบงาน</p></div></div>
+  <p class="take"><b>ห้ามกดจนกว่าคำทายครบสี่ข้อ</b> · หลัง E4 สั่ง <code>start db</code> ให้ health กลับเป็น 200</p>
+ </div>
+</section>
+
+<!-- ===================================================== หน้าแล็บ lab4 -->
+<section class="slide labs" id="lab4" data-section="ใบงาน" data-title="ตามคำขอสร้างใบเบิก จากปุ่มถึงแถวในตาราง">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">ใบงานวันที่ 1 · หมวด 4 · 40 นาที</p>
+   <h2 class="title">ตามคำขอสร้างใบเบิก จากปุ่มถึงแถวในตาราง</h2>
+  </header>
+  <table class="tb sm lab"><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ใคร</th></tr></thead><tbody><tr><th class="no">4.1</th><td>ตาราง ①–⑦ ไฟล์ · ส่วน · บรรทัด · หลักฐาน</td><td class="who">ผู้อ่านโค้ด · ผู้ตรวจ</td></tr><tr><th class="no">4.2</th><td>ดูแถวใหม่ในฐานข้อมูลด้วย <code>psql</code></td><td class="who">ผู้ลงมือ</td></tr><tr><th class="no">4.3</th><td>คลังและสถานะ ก่อนและหลังจ่ายของ RQ-0003</td><td class="who">ผู้ลงมือ</td></tr><tr><th class="no">4a</th><td>ไม่มี BEGIN · COMMIT แล้วล้มกลางทาง</td><td class="who">ทั้งทีม</td></tr></tbody></table>
+  <p class="take">เทียบกับภาพเจ็ดขั้นของเรื่องที่ 4 · หลักฐานแต่ละขั้นมาจาก Network log หรือหน้าจอ</p>
+ </div>
+</section>
+
+<!-- ===================================================== หน้าแล็บ lab5 -->
+<section class="slide labs" id="lab5" data-section="ใบงาน" data-title="นับก่อน แล้วลองแก้กฎที่เดียวใน branch ทิ้ง">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">ใบงานวันที่ 1 · หมวด 5 ขั้น 5.1–5.7 · 40 นาที</p>
+   <h2 class="title">นับก่อน แล้วลองแก้กฎที่เดียวใน branch ทิ้ง</h2>
+  </header>
+  <div class="g-5-7 labg"><div><table class="tb sm lab"><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ใคร</th></tr></thead><tbody><tr><th class="no">5.1–5.2</th><td>อ่านคำขอ 1–50 แล้วเขียนคำทาย</td><td class="who">ทั้งทีม</td></tr><tr><th class="no">5.3–5.5</th><td>นับด้วย <code>grep</code> ตามที่ใบงานถาม</td><td class="who">ผู้อ่านโค้ด · ผู้ตรวจ</td></tr><tr><th class="no">5.6</th><td>แก้เฉพาะส่วน 5.2 เป็น 1–20 แล้วลอง T1 T2</td><td class="who">ผู้ลงมือ</td></tr><tr><th class="no">5.7</th><td>คืนค่า กลับ main ลบ branch</td><td class="who">ผู้ลงมือ</td></tr></tbody></table></div><div class="labfig"><figure class="wf" id="fig-branch"><svg class="wf" viewBox="0 0 680 256" role="img" aria-label="branch ทิ้ง try-rule แตกจาก main ลองแก้ ทดลอง แล้วคืนค่า กลับ main และลบ branch main ไม่มี commit ใหม่"><defs><marker id="fbn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#13294b"/></marker><marker id="fbm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6880"/></marker><marker id="fbo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c95f1f"/></marker><marker id="fbt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7f70"/></marker><marker id="fbb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2459a6"/></marker><marker id="fbr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs><line x1="24" y1="46" x2="652" y2="46" class="e" marker-end="url(#fbn)"/><circle cx="70" cy="46" r="9" class="nn"/><text x="70" y="26" text-anchor="middle" class="b">commit P01</text><text x="660" y="30" text-anchor="end" class="b">main</text><circle cx="610" cy="46" r="9" class="nk" style="stroke-width:2"/><text x="610" y="74" text-anchor="middle" class="g">status: clean</text><text x="470" y="30" text-anchor="middle" class="s">ไม่มี commit ใหม่บน main</text><path d="M84,54 C92,90 104,112 122,122" class="eo" marker-end="url(#fbo)"/><text x="132" y="80" text-anchor="start" class="m">① git switch -c try-rule</text><rect x="120" y="96" width="420" height="96" rx="10" class="zone" style="stroke:#c95f1f"/><text x="132" y="112" text-anchor="start" class="o">branch try-rule (ทิ้ง) · ห้าม commit · ห้าม push</text><rect x="132" y="122" width="120" height="58" rx="8" class="no"/><text x="192.0" y="147.0" text-anchor="middle" class="b">② แก้ 5.2 → 1–20</text><text x="192.0" y="166.0" text-anchor="middle" class="m">บันทึกไฟล์</text><rect x="270" y="122" width="120" height="58" rx="8" class="n"/><text x="330.0" y="147.0" text-anchor="middle" class="b">③ ทดลอง T1 · T2</text><text x="330.0" y="166.0" text-anchor="middle" class="m">ดู Network</text><rect x="408" y="122" width="120" height="58" rx="8" class="nk"/><text x="468.0" y="147.0" text-anchor="middle" class="b">④ git restore</text><text x="468.0" y="166.0" text-anchor="middle" class="m">app/server.js</text><line x1="253" y1="151" x2="266" y2="151" class="e" marker-end="url(#fbn)"/><line x1="391" y1="151" x2="404" y2="151" class="e" marker-end="url(#fbn)"/><path d="M530,150 C580,140 604,100 608,60" class="et" marker-end="url(#fbt)"/><text x="672" y="206" text-anchor="end" class="m">⑤ git switch main</text><text x="672" y="224" text-anchor="end" class="m">⑥ git branch -D try-rule</text><text x="300" y="246" text-anchor="middle" class="s">nodemon โหลดโค้ดใหม่เองเมื่อบันทึก · ถ้า Term 2 ไม่ขึ้น restarting ให้ docker compose restart app</text></svg><figcaption><b>รูปที่ 5</b> ขั้น 5.6–5.7 · ลองแก้ใน branch ทิ้ง แล้วคืนค่าก่อนกลับ main · ระบบตรวจ P01 เทียบโค้ดบน main กับต้นฉบับ v1</figcaption></figure><p class="fn">เหมือนรูปที่ 5 ในใบงาน</p></div></div>
+  <p class="take"><b>หยุดหลัง 5.7</b> · <code>git status</code> ต้องขึ้น working tree clean ก่อนฟังเรื่องที่ 5</p>
+ </div>
+</section>
 <!-- ===================================================== เรื่องที่ 5 หน้าคั่น -->
 <section class="slide dv" id="d5" data-topic="5" data-section="cohesion และ coupling" data-title="หน้าเปิดเรื่องที่ 5">
  <div class="slide-inner">
@@ -1710,6 +1803,18 @@ table.tb.sm{font-size:1.08rem}
  </div>
 </section>
 
+
+<!-- ===================================================== หน้าแล็บ lab6 -->
+<section class="slide labs" id="lab6" data-section="ใบงาน" data-title="เก็บบัตรวัด v1 แล้วส่งบันทึกแล็บผ่าน Pull Request">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">ใบงานวันที่ 1 · ขั้น 5.8 และหมวด 6 · 30 นาที</p>
+   <h2 class="title">เก็บบัตรวัด v1 แล้วส่งบันทึกแล็บผ่าน Pull Request</h2>
+  </header>
+  <div class="g-5-7 labg"><div><table class="tb sm lab"><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ใคร</th></tr></thead><tbody><tr><th class="no">5.8</th><td>บัตรวัด C1 · C2 · K1 · T (คอลัมน์ v2 เว้นไว้)</td><td class="who">ทั้งทีม</td></tr><tr><th class="no">5c</th><td>อธิบายผลด้วย cohesion และ coupling</td><td class="who">ทั้งทีม</td></tr><tr><th class="no">6.1–6.2</th><td>คัดลอกบันทึกแล็บ · branch <code>d1-lab</code> · push</td><td class="who">ผู้ลงมือ</td></tr><tr><th class="no">6.3</th><td>เปิด PR · รีวิว Files changed · merge</td><td class="who">ผู้ตรวจ</td></tr></tbody></table></div><div class="labfig"><figure class="wf" id="fig-pr"><svg class="wf" viewBox="0 0 680 188" role="img" aria-label="ส่งงานผ่าน Pull Request หกขั้น branch d1-lab วางไฟล์ commit push เปิด PR รีวิวและ merge แล้วทุกคน pull"><defs><marker id="fpprn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#13294b"/></marker><marker id="fpprm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6880"/></marker><marker id="fppro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c95f1f"/></marker><marker id="fpprt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7f70"/></marker><marker id="fpprb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2459a6"/></marker><marker id="fpprr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs><rect x="6" y="8" width="388" height="128" rx="10" class="zone"/><text x="18" y="26" text-anchor="start" class="s">เครื่องของผู้ลงมือ</text><rect x="404" y="8" width="270" height="128" rx="10" class="zone"/><text x="416" y="26" text-anchor="start" class="s">GitHub</text><rect x="16" y="38" width="118" height="82" rx="8" class="n"/><text x="75.0" y="75.0" text-anchor="middle" class="b">① branch ใหม่</text><text x="75.0" y="94.0" text-anchor="middle" class="m">switch -c d1-lab</text><rect x="146" y="38" width="118" height="82" rx="8" class="no"/><text x="205.0" y="75.0" text-anchor="middle" class="b">② วางไฟล์</text><text x="205.0" y="94.0" text-anchor="middle" class="m">docs/labs/d1.md</text><rect x="276" y="38" width="108" height="82" rx="8" class="n"/><text x="330.0" y="75.0" text-anchor="middle" class="b">③ add · commit</text><text x="330.0" y="94.0" text-anchor="middle" class="m">push -u</text><rect x="414" y="38" width="120" height="82" rx="8" class="nb"/><text x="474.0" y="75.0" text-anchor="middle" class="b">④ Pull Request</text><text x="474.0" y="94.0" text-anchor="middle" class="s">Compare &amp; PR</text><rect x="546" y="38" width="124" height="82" rx="8" class="nk"/><text x="608.0" y="75.0" text-anchor="middle" class="b">⑤ รีวิว · Merge</text><text x="608.0" y="94.0" text-anchor="middle" class="s">ผู้ตรวจ</text><line x1="135" y1="79" x2="145" y2="79" class="e" marker-end="url(#fpprn)"/><line x1="265" y1="79" x2="275" y2="79" class="e" marker-end="url(#fpprn)"/><line x1="385" y1="79" x2="395" y2="79" class="e" marker-end="url(#fpprn)"/><line x1="535" y1="79" x2="545" y2="79" class="e" marker-end="url(#fpprn)"/><path d="M606,124 V160 H76 V128" class="em" stroke-dasharray="5 4" marker-end="url(#fpprm)"/><text x="340" y="178" text-anchor="middle" class="s">⑥ ทุกคน git switch main && git pull · ระบบนับเฉพาะไฟล์ที่อยู่บน main</text></svg><figcaption><b>รูปที่ 6</b> ส่งงานผ่าน Pull Request · งานอยู่ใน branch d1-lab จนกว่าผู้ตรวจจะ merge · ไฟล์ที่ยังอยู่ใน branch ระบบยังไม่นับ</figcaption></figure><p class="fn">เหมือนรูปที่ 6 ในใบงาน</p></div></div>
+  <p class="take">ไฟล์ที่ยังอยู่ใน branch <b>ระบบยังไม่นับ</b> · คนเปิด PR กับคนกด merge เป็นคนละคน</p>
+ </div>
+</section>
 <!-- ===================================================== เรื่องที่ 7 หน้าคั่น -->
 <section class="slide dv" id="d7" data-topic="7" data-section="ระบบโรงงานของทีม" data-title="หน้าเปิดเรื่องที่ 7">
  <div class="slide-inner">
@@ -1855,6 +1960,54 @@ table.tb.sm{font-size:1.08rem}
  </div>
 </section>
 
+<!-- ===================================================== หน้าแล็บ lab7a -->
+<section class="slide labs" id="lab7a" data-section="ใบงาน" data-title="เลือกระบบของทีม แล้วเขียน ARCH-01 ข้อ 1–2">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">ใบงานวันที่ 1 · หมวด 7 ขั้น 7.1–7.5 · 45 นาที</p>
+   <h2 class="title">เลือกระบบของทีม แล้วเขียน ARCH-01 ข้อ 1–2</h2>
+  </header>
+  <table class="tb sm lab"><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ใคร</th></tr></thead><tbody><tr><th class="no">7.1</th><td>เสนอสองระบบ ตรวจเกณฑ์สี่ข้อ เลือกหนึ่ง</td><td class="who">ทั้งทีม</td></tr><tr><th class="no">7.2</th><td>ข้อ 1 ระบบนี้คืออะไร</td><td class="who">เจ้าของเอกสาร ARCH</td></tr><tr><th class="no">7.3</th><td>ข้อ 2 ใคร ทำอะไร เมื่อไร มากแค่ไหน</td><td class="who">ทั้งทีม</td></tr><tr><th class="no">7.4</th><td>ตรวจว่าเป็นระบบจำลอง</td><td class="who">ผู้ตรวจ</td></tr><tr><th class="no">7.5</th><td>เชื่อมแล็บกับระบบของทีม (7b 7c)</td><td class="who">ทั้งทีม</td></tr></tbody></table>
+  <p class="take">บอกระบบที่เลือกให้ผู้สอนฟัง<b>ก่อน</b>เขียนข้อ 1 · ข้อ 3–5 ยังไม่ต้องเขียน</p>
+ </div>
+</section>
+
+<!-- ===================================================== หน้าแล็บ lab7b -->
+<section class="slide labs" id="lab7b" data-section="ใบงาน" data-title="แบ่งบทบาท แล้วส่งสามไฟล์ใน Pull Request เดียว">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">ใบงานวันที่ 1 · หมวด 7 ขั้น 7.6–7.7 · 30 นาที</p>
+   <h2 class="title">แบ่งบทบาท แล้วส่งสามไฟล์ใน Pull Request เดียว</h2>
+  </header>
+  <div class="g-5-7 labg"><div><table class="tb sm lab"><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ใคร</th></tr></thead><tbody><tr><th class="no">7.6</th><td>ตารางบทบาทในห้อง และรายช่วง</td><td class="who">ทั้งทีม</td></tr><tr><th class="no">7.7</th><td>สามปุ่มคัดลอก ลงสามไฟล์ใน <code>docs/</code></td><td class="who">เจ้าของเอกสาร ARCH</td></tr><tr><th class="no">7.7</th><td>branch <code>d1-docs</code> · PR · merge</td><td class="who">ผู้ดูแล repo</td></tr></tbody></table></div><div class="labfig"><figure class="wf" id="fig-docs"><svg class="wf" viewBox="0 0 680 220" role="img" aria-label="ขั้น 7.7 สามปุ่มคัดลอกลงสามไฟล์ใน docs แล้วส่งใน branch d1-docs เป็น Pull Request เดียว"><defs><marker id="fdn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#13294b"/></marker><marker id="fdm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6880"/></marker><marker id="fdo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c95f1f"/></marker><marker id="fdt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7f70"/></marker><marker id="fdb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2459a6"/></marker><marker id="fdr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs><rect x="10" y="14" width="170" height="46" rx="8" class="nv"/><text x="95.0" y="42.0" text-anchor="middle" class="b">คัดลอก ARCH-01 ข้อ 1–2</text><rect x="216" y="14" width="262" height="46" rx="8" class="n"/><text x="228" y="34" text-anchor="start" class="m">docs/arch-01-context.md</text><text x="228" y="52" text-anchor="start" class="s">วางทับตั้งแต่บรรทัดแรกถึงก่อน ## 3.</text><line x1="181" y1="37" x2="212" y2="37" class="e" marker-end="url(#fdn)"/><path d="M479,37 C500,37 500,99 514,99" class="em" marker-end="url(#fdm)"/><rect x="10" y="76" width="170" height="46" rx="8" class="nv"/><text x="95.0" y="104.0" text-anchor="middle" class="b">คัดลอกตารางบทบาท</text><rect x="216" y="76" width="262" height="46" rx="8" class="n"/><text x="228" y="96" text-anchor="start" class="m">docs/team-charter.md</text><text x="228" y="114" text-anchor="start" class="s">วางทับเฉพาะส่วนตารางบทบาท</text><line x1="181" y1="99" x2="212" y2="99" class="e" marker-end="url(#fdn)"/><path d="M479,99 C500,99 500,99 514,99" class="em" marker-end="url(#fdm)"/><rect x="10" y="138" width="170" height="46" rx="8" class="nv"/><text x="95.0" y="166.0" text-anchor="middle" class="b">คัดลอกบันทึกแล็บ</text><rect x="216" y="138" width="262" height="46" rx="8" class="n"/><text x="228" y="158" text-anchor="start" class="m">docs/labs/d1.md</text><text x="228" y="176" text-anchor="start" class="s">วางทับทั้งไฟล์ (มี 7b 7c แล้ว)</text><line x1="181" y1="161" x2="212" y2="161" class="e" marker-end="url(#fdn)"/><path d="M479,161 C500,161 500,99 514,99" class="em" marker-end="url(#fdm)"/><rect x="516" y="64" width="154" height="70" rx="8" class="nb"/><text x="593.0" y="95.0" text-anchor="middle" class="b">branch d1-docs</text><text x="593.0" y="114.0" text-anchor="middle" class="s">PR เดียว · ผู้ดูแล repo merge</text><text x="340" y="210" text-anchor="middle" class="r">มีไฟล์ใน docs/ อยู่แล้ว (ทำล่วงหน้า) ห้าม cp แม่แบบทับ · เปิดไฟล์เดิมแล้ววางเฉพาะส่วน</text></svg><figcaption><b>รูปที่ 7</b> ขั้น 7.7 · สามปุ่มบนใบงานลงสามไฟล์ใน docs/ แล้วส่งรวมใน Pull Request เดียว</figcaption></figure><p class="fn">เหมือนรูปที่ 7 ในใบงาน</p></div></div>
+  <p class="take">มีไฟล์ใน <code>docs/</code> อยู่แล้ว <b>ห้าม cp แม่แบบทับ</b> · เปิดไฟล์เดิมแล้ววางเฉพาะส่วน</p>
+ </div>
+</section>
+
+<!-- ===================================================== หน้าแล็บ labshow -->
+<section class="slide labs" id="labshow" data-section="ใบงาน" data-title="อ่าน ARCH-01 ให้คนนอกโรงงานฟัง">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">กิจกรรม · นำเสนอไขว้ · 25 นาที</p>
+   <h2 class="title">อ่าน ARCH-01 ให้คนนอกโรงงานฟัง</h2>
+  </header>
+  <div class="g-5-7 labg"><div><table class="tb sm lab"><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ใคร</th></tr></thead><tbody><tr><th class="no">1</th><td>ฉายข้อ 1 และตารางข้อ 2 · 3 นาที</td><td class="who">ทีมนำเสนอ</td></tr><tr><th class="no">2</th><td>ถามสองข้อด้านล่าง · 3 นาที</td><td class="who">ทีมถัดไป</td></tr><tr><th class="no">3</th><td>จดคำถามไว้แก้ในงาน H3</td><td class="who">ผู้ตรวจของทีม</td></tr></tbody></table><div class="ask"><p>① ฟังแล้วรู้ไหมว่า ระบบนี้ทำอะไร ให้ใคร</p><p>② มีอะไรที่อาจเป็นข้อมูลจริงของบริษัทไหม</p></div></div><div class="labfig"><figure class="wf"><svg class="wf" viewBox="0 0 680 184" role="img" aria-label="นำเสนอไขว้สามทีม"><defs><marker id="frn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#13294b"/></marker><marker id="frm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6880"/></marker><marker id="fro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c95f1f"/></marker><marker id="frt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7f70"/></marker><marker id="frb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2459a6"/></marker><marker id="frr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs><rect x="100" y="18" width="140" height="44" rx="8" class="nb"/><text x="170.0" y="45.0" text-anchor="middle" class="b">S3-T01</text><rect x="440" y="18" width="140" height="44" rx="8" class="nb"/><text x="510.0" y="45.0" text-anchor="middle" class="b">S3-T02</text><rect x="270" y="128" width="140" height="44" rx="8" class="nb"/><text x="340.0" y="155.0" text-anchor="middle" class="b">S3-T03</text><line x1="242" y1="40" x2="436" y2="40" class="eo" marker-end="url(#fro)"/><text x="340" y="32" text-anchor="middle" class="s">T01 นำเสนอ → T02 ถาม</text><line x1="500" y1="64" x2="400" y2="128" class="eo" marker-end="url(#fro)"/><text x="520" y="110" text-anchor="start" class="s">T02 นำเสนอ → T03 ถาม</text><line x1="280" y1="128" x2="180" y2="64" class="eo" marker-end="url(#fro)"/><text x="160" y="110" text-anchor="end" class="s">T03 นำเสนอ → T01 ถาม</text></svg><figcaption><b>รูป ข</b> นำเสนอไขว้ ARCH-01 · ทีมละ 3 นาที + ทีมผู้ถาม 2 คำถาม 3 นาที · ผู้สอนสรุป 1 นาทีต่อทีม</figcaption></figure></div></div>
+  <p class="take">ฟังแบบพนักงานใหม่ที่ไม่รู้จักแผนกนี้</p>
+ </div>
+</section>
+
+<!-- ===================================================== หน้าแล็บ labh -->
+<section class="slide labs" id="labh" data-section="ใบงาน" data-title="ทำงาน H ให้เสร็จในห้องให้มากที่สุด">
+ <div class="slide-inner">
+  <header>
+   <p class="eyebrow">งานหลังเรียน · ทำในห้อง · 30 นาที</p>
+   <h2 class="title">ทำงาน H ให้เสร็จในห้องให้มากที่สุด</h2>
+  </header>
+  <table class="tb sm lab"><thead><tr><th>ขั้น</th><th>ทำอะไร</th><th>ใคร</th></tr></thead><tbody><tr><th class="no">H1</th><td>เติมบันทึกแล็บ <code>docs/labs/d1.md</code> (L1)</td><td class="who">ผู้ลงมือ</td></tr><tr><th class="no">H2</th><td>เติม team charter ให้ครบ (D02)</td><td class="who">ทั้งทีม</td></tr><tr><th class="no">H3</th><td>แก้ ARCH-01 ข้อ 1–2 ตามคำถามที่ได้ (D03)</td><td class="who">เจ้าของเอกสาร ARCH</td></tr><tr><th class="no">H4</th><td>A9-log ของตัวเอง แถววันที่ 1 (A9L)</td><td class="who">ทุกคน</td></tr></tbody></table>
+  <p class="take">ทุกข้อทำใน branch แล้วเปิด Pull Request · ที่เหลือส่งก่อนเริ่มวันที่ 2</p>
+ </div>
+</section>
+
 <!-- ===================================================== งานของวัน -->
 <section class="slide" id="work" data-section="ปิดท้าย" data-title="งานของวันที่ 1">
  <div class="slide-inner">
@@ -1904,7 +2057,7 @@ table.tb.sm{font-size:1.08rem}
   <button class="sb-btn" id="replay" type="button" title="เล่นจังหวะนี้ซ้ำ (R)">↻ เล่นซ้ำ</button>
   <span class="dots" id="dots" title="จังหวะในหน้านี้"></span>
   <button class="sb-btn" id="prev" type="button" aria-label="ก่อนหน้า">‹</button>
-  <span id="pageNo">1 / 54</span>
+  <span id="pageNo">1 / 65</span>
   <button class="sb-btn" id="next" type="button" aria-label="ถัดไป">›</button>
 </footer>
 </div>
